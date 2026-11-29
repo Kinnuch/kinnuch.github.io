@@ -85,6 +85,8 @@ Press the up or down arrow in the list to select an adjacent entry in the curren
 
 ## 3. Entry fields (Edit mode)
 
+Use the × at the top right of a sense card to remove that sense. Use Undo to restore it or select Add sense below the list to continue editing.
+
 Choose Add sense below the last sense to focus the first definition of the new sense. Entries with pitch settings show the marks with the pronunciation and a compact sequence such as HL or LHH. **Phonology → Syllables & prosody → Prosody → Lexicon display style** offers Pitch overbars, Inline contour or Appended IPA tone letters. Overbars place high segments and falls above the actual IPA timing units without changing headwords or pronunciation data. Compare the existing Tsahun entries `wa55` (H) and `kwe51` (HL within one unit); see the [Phonology guide](/cerf/qonlang/en/phonology/) for configuration.
 
 | Field | Description |

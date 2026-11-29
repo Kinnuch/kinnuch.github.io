@@ -19,6 +19,8 @@ Right-click any glyph in a multiselection to change the category for all selecte
 
 ## 1. Creating a script and its basic properties
 
+To remove a newly created script, right-click its name in the tab bar and choose **Delete**. Use **Undo** in the notification to restore it.
+
 Use **New script** at the far right of the title bar, then set in the inspector:
 
 | Field | Description |

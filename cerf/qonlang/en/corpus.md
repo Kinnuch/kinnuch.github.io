@@ -88,6 +88,8 @@ When the deck gets tall and hides the translation and bubbles below, click **Col
 
 ## 2. Automatic analysis {#2-automatic-analysis}
 
+You can start a new sentence with an opening parenthesis, type the word, then close the parenthesis. A punctuation-only source can be saved. Automatic analysis produces tokens once the source contains tokenizable text.
+
 A sentence that hasn't been analysed yet is analysed when you select it; you can also click **Analyze** (fills in unconfirmed words only) or **Re-analyze all**.
 
 For each word, **confirmed analyses** come first: an analysis of the same word already confirmed in another sentence of the project. Then the word is cut into pieces, and each piece is looked up in:

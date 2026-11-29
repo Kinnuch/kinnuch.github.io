@@ -207,6 +207,8 @@ A paradigm with **Applies to all words** ticked in the inspector (initial mutati
 
 ## 7. Inspector: the test bench
 
+After adding Case to a Number paradigm, derive the forms again to clear obsolete generated forms belonging to that paradigm. An inherited singular rule can still generate the singular accusative. Individually entered or overridden forms remain editable in the entry.
+
 The switch to the right of the test bench title has two modes:
 
 - **Compare**: the search box matches the whole lexicon loosely (headword or definition); words bound to this paradigm come first. Click one to try it; the test bench runs whichever variant you are editing. Each slot shows the derived result and whether it matches the form stored in the lexicon; hover to see the step-by-step trace. Slot names use their gloss abbreviations where there are any; hover one for the full name.

@@ -82,6 +82,10 @@ Every page has a dismissible blue hint at the top saying which other pages use i
 
 ## Common conventions {#common-conventions}
 
+On the start page, hover over a project card and open its ellipsis, or right-click the card. Rename project updates the name stored in the project and keeps its file name. For supported desktop project files you can also move the file, show its location, remove the recent entry or move the file to the system trash. Check the destination before confirming a file operation. The changelog lists the latest ten versions and links to the full history.
+
+Flashcards show the complete first nonempty definition, including commas inside parentheses. Command and the minus key zoom out on the Mac desktop app.
+
 - **Three columns**: navigation on the left, the main area in the middle, the **Inspector** on the right. By default the inspector width follows the window (the main area keeps enough width for its content, the rest goes to the inspector); drag the divider to set your own width, and double-click it to go back. Clicking the current module again in the navigation bar keeps you where you are; clicking Theme or Settings again returns to the previous page.
 - **Grey hints inside boxes**: when an inspector box is too narrow for its hint, hover over it and the full hint appears as a tooltip.
 - **Everything can be undone**: `Ctrl+Z` undoes the last change to the project (editing a field, deleting an entry, writing derived forms, evolving the lexicon… each counts as one step), `Ctrl+Y` redoes it, up to 60 steps back. Deletions also show an **Undo** toast for 8 seconds. There are no "are you sure?" dialogs.

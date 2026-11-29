@@ -166,6 +166,8 @@ The copy button copies the current format directly. In the preview, the script l
 
 ### Importing and batch export
 
+When importing by line, choose the translation language, paste or load the originals and translations separately, then verify their row numbers in the preview. Leave an empty translation line for a sentence without a translation. Hover cards prioritize exact spellings with diacritics, so sed and śed can point to separate entries.
+
 Use line-by-line import to preview one sentence for each nonempty line of pasted text or a file. Windows CRLF, Unix and modern macOS LF, classic Mac CR and Unicode line breaks are supported. Pasting several lines into the sentence editor lets you preview them as new records or keep them in the current sentence. Quoted CSV and TSV fields retain embedded line breaks.
 
 Click **Root directory** in the path, then right-click a folder. Import targets the directory where the menu was opened; the root background targets `Default`. The live preview remains available, and confirmation uses the destination captured when the panel opened. Exporting from the root background includes every folder in this language. A directory’s **Include sentences in subfolders** switch explicitly selects direct sentences or its complete subtree. Existing formats are retained:

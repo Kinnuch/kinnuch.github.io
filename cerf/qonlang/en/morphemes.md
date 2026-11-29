@@ -23,6 +23,10 @@ Single morphemes and multiple selections can be copied, cut and pasted from the 
 
 ## 1. Fields
 
+Use the palette beside Type in the morpheme inspector to color each category, such as prefixes or suffixes. All badges of that type in the project use the chosen color. Reset restores the theme color.
+
+Choose a color when adding a morpheme tag, or edit the color of an existing tag. The list and card share the same badge colors, including tags of the same name in the lexicon.
+
 Press the up or down arrow in the list to select the previous or next morpheme and update the inspector.
 
 | Field | Description |

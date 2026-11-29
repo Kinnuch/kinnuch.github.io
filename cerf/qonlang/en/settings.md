@@ -29,6 +29,10 @@ Scan the code with WeChat, then enter and confirm the amount in WeChat. Contribu
 
 ## 1. Application (stored in the data folder, per computer)
 
+In application settings, search Shortcuts for a command to record, remove or reset a binding. Bindings are stored on this device. In ordinary lists, hold Ctrl and turn the wheel to scroll sideways. An ordinary wheel gesture stops at the vertical edge.
+
+Filter by Assigned, Assigned by me or Unassigned, and narrow the results by context. For example, assigning F9 to Zoom out also updates the desktop menu. The document editor has separate commands for inserting a web link, inserting a project link and opening the link at the caret.
+
 **Interface**
 
 | Item | Description |
@@ -80,6 +84,8 @@ An update check first looks at where GitHub's "latest release" page redirects to
 
 ## 2. Project (stored in the project file)
 
+Set the prefix marks for primary and secondary stress and save additional symbols for later selection. Languages can inherit the project setting or override it.
+
 **Current project** has four cards.
 
 **Basics**
@@ -106,6 +112,10 @@ An update check first looks at where GitHub's "latest release" page redirects to
 | Morpheme boundary symbols | Space-separated, `-` and `=` by default; treated as explicit boundaries when the corpus is tokenised. Adding `'` makes the apostrophe a boundary too, restoring the vowel dropped in a contraction (`t'am` = `ta` + `am`) |
 | Tokenization | How corpus text is split into words: **By whitespace** (default) / **By character** (for writing without spaces, as in Chinese or Japanese) / **Custom separator** (a JS regular expression; an invalid one falls back to whitespace) |
 | Symbols that count as letters | Symbols listed here are never stripped from the edges of a word as punctuation (the `'` of Arabic transliteration, for instance). Apostrophes that start or end a word in the lexicon are picked up automatically, so you rarely need to fill this in |
+
+**Stress symbols**
+
+Below Word splitting & gloss, choose the project’s primary, secondary and additional stress symbols. Each language can override the project symbols.
 
 **Paradigms**
 

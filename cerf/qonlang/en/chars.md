@@ -13,6 +13,8 @@ The character panel is a floating window (movable and resizable). Clicking a sym
 
 ## 1. Tabs
 
+The existing Latin section includes encoded superscript and subscript letters such as 𐞥 (q), 𐞪 (small-capital R) and ₓ. Digits and raised or lowered arithmetic signs are available in the tones and symbols sections. Each button inserts the actual Unicode character; glyph availability depends on the font. [Unicode character data](https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt)
+
 | Tab | Contents |
 |---|---|
 | Pulmonic consonants | The IPA chart by place × manner |

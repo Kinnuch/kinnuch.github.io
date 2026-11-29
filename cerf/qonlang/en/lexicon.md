@@ -83,6 +83,8 @@ Press the up or down arrow in the list to select an adjacent entry in the curren
 
 ## 3. Entry fields (Edit mode)
 
+Choose Add sense below the last sense to focus the first definition of the new sense. Entries with pitch settings show the marks with the pronunciation and a compact sequence such as HL or LHH. **Phonology → Syllables & prosody → Prosody → Lexicon display style** offers Pitch overbars, Inline contour or Appended IPA tone letters. Overbars place high segments and falls above the actual IPA timing units without changing headwords or pronunciation data. Compare the existing Tsahun entries `wa55` (H) and `kwe51` (HL within one unit); see the [Phonology guide](/cerf/qonlang/en/phonology/) for configuration.
+
 | Field | Description |
 |---|---|
 | Word | Entered in the primary orthography (formerly called "headword") |
@@ -121,6 +123,8 @@ In Edit mode, choose **Add morpheme slot**, name the slot, then explicitly selec
 To separate an initial or final morpheme from the headword, select that part in the headword box and choose **Split headword** beside the binding, or enter the part explicitly in the split panel, including its separator. Check **Remaining stem** and its name, then choose **Confirm stem** to save it as a named stem. The original headword is unchanged. Replacing a different value under an existing stem name requires confirmation. Keep alternating stems as separate named stems and bind an independent suffix separately, rather than treating the alternation and suffix as one fixed ending.
 
 ## 4. Etymology chains
+
+Drag a sense or etymology source by its handle to change its position. Compound suggestions compare both headwords and saved inflected forms. Choosing a form retains the source entry and the matching inflection.
 
 Click the headword at the top of the inspector to scroll to its exact entry, including when several entries have the same spelling. The current sort and filters compatible with the entry are preserved.
 

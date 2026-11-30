@@ -70,6 +70,8 @@ Glyph cards can be filtered by category; click a card to edit it in the inspecto
 
 ### Drawing pad {#glyph-pad}
 
+The glyph table, lexicon and corpus display saved drawings through a generated font. Joins and crossings form continuous ink, while enclosed counters stay open. Reopen the drawing pad to edit the original strokes and nodes.
+
 The pad shows the ascender, cap height, x-height, baseline (green) and descender; the grey area is the body box, the two vertical lines are the glyph's origin and advance width, and the dot under the right line can be dragged to change the advance (or type it into **Advance**). A glyph is made of **strokes** (lines drawn with the pen) and **outlines** (filled closed shapes: loaded from the font or dragged out with Shapes), layered together.
 
 **Loading from the font**: when a glyph has no drawing yet and the script's embedded font has this character, the pad loads its outline as soon as it opens, ready to edit. **Load from font** next to the title reloads it at any time, replacing what is on the pad (undoable). WOFF2 fonts can't be read.
@@ -116,7 +118,7 @@ The special part is the line `@glyphs`: it expands into **the mapping generated 
 
 Rules written **before** `@glyphs` run first; rules **after** it run last. That is how the different script types are handled:
 
-To map a halfwidth comma, put `,` alone in the glyph's transliteration field, or explicitly write `\, > target glyph` in the mapping rules. A lone comma is literal punctuation, while ordinary alternate-reading fields such as `a,b` retain their existing separator meaning. An unmapped comma is preserved. The same mapping reaches ordinary and vertical scripts, script tests/corpus previews and automatic corpus/phrasebook script lines. In syllable packing, commas are kept outside consonant-vowel packing. Ordinary hand-entered script overrides stay literal; scripts reading inspector codes continue to map hand-entered codes. This display change does not rewrite original sentences, tokens or chosen entries.
+To map a halfwidth comma, put `,` alone in the glyph's transliteration field, or explicitly write `\, > target glyph` in the mapping rules. A lone comma is literal punctuation, while ordinary alternate-reading fields such as `a,b` retain their existing separator meaning. Automatic writing omits an unassigned halfwidth or fullwidth comma from the source. To display the original comma, assign it to itself. The same mapping reaches ordinary and vertical scripts, script tests/corpus previews and automatic corpus/phrasebook script lines. In syllable packing, commas are kept outside consonant-vowel packing. Ordinary hand-entered script overrides stay literal; scripts reading inspector codes continue to map hand-entered codes. This display change does not rewrite original sentences, tokens or chosen entries.
 
 | Type | Typical approach |
 |---|---|

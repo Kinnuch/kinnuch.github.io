@@ -31,6 +31,8 @@ Scan the code with WeChat, then enter and confirm the amount in WeChat. Contribu
 
 In application settings, search Shortcuts for a command to record, remove or reset a binding. Bindings are stored on this device. In ordinary lists, hold Ctrl and turn the wheel to scroll sideways. An ordinary wheel gesture stops at the vertical edge.
 
+On macOS, place the caret in a text field or document editor to use ⌘A to select all text, ⌘C to copy, ⌘X to cut, ⌘V to paste, ⌘Z to undo and ⇧⌘Z to redo. Click an entry in the lexicon to use the list’s record shortcuts for copying, cutting and pasting entries.
+
 Filter by Assigned, Assigned by me or Unassigned, and narrow the results by context. For example, assigning F9 to Zoom out also updates the desktop menu. The document editor has separate commands for inserting a web link, inserting a project link and opening the link at the caret.
 
 **Interface**

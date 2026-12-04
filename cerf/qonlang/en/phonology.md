@@ -9,7 +9,7 @@ description: The Phonology page in Qonlang — phoneme inventory and features, c
 
 [← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/phonology/) · second item in the navigation bar
 
-The Phonology page has five sub-pages: **Phonemes**, **Classes**, **Orthography**, **Syllables & prosody** and **Phonotactics & generator**. Everything here belongs to the current language selected in the top bar.
+The Phonology page has five sub-pages: **Phonemes**, **General classes**, **Orthography**, **Syllables & prosody** and **Phonotactics & generator**. Everything here belongs to the current language selected in the top bar.
 
 ## 1. Phonemes
 
@@ -22,20 +22,24 @@ Each phoneme's **features** (type, voicing, place, manner, height, backness, rou
 
 **Spelling per orthography**: how each phoneme is spelled in each orthography (θ as th). Once filled in, these spellings count as one sound in the primary orthography: when **Syllables & prosody** tests spelled input, and when paradigms count sounds (infix positions, patterns, reduplication), th is not split into t and h; an orthography without "Orthography → IPA" rules also uses them to turn spelling into phonemes.
 
-## 2. Classes
+## 2. General classes
 
 Classes are the sets such as `V`, `C` and `{Vlong}` used in the rule language. There are two ways to build one:
 
 - **By members**: list the members directly. Without separators, the input is split by character; separate multi-character members with spaces or commas, as in `ts ng`.
 - **By feature**: choose conditions such as "type = vowel" or "voicing = voiced and manner = plosive". Members are computed from the inventory; while editing, **Refresh members from conditions** recomputes them.
 
-Click a class card or **Edit** to open its form; **Add class** opens a new form. The name, members and feature conditions stay in a draft until you click **Done**. **Cancel** or Esc discards the draft, and cancelling a new class leaves no empty class behind. **Delete** removes a class immediately; **Undo** in the notification restores its complete contents. Read-only projects cannot add, edit or delete classes.
+Click a class card or **Edit** to open its form. **Add general class or feature** first asks which type to create; choosing Class opens the class form. The name, members and feature conditions stay in a draft until you click **Done**. **Cancel** or Esc discards the draft, and cancelling a new class leaves no empty class behind. **Delete** removes a class immediately; **Undo** in the notification restores its complete contents. Read-only projects cannot add, edit or delete classes.
 
 **Create C / V** builds the two basic classes by type with one click.
 
-**Digraphs**: declare two letters such as `th` or `ng` as one unit, so rules match them as a single character and they are turned back into letters on output. The same table can also be edited in the rule list view of the Sound changes page.
+Choose **Feature** to enter its name, positive or negative sign, and complete members separated by spaces or commas. For example, define `[+back]` with `a o u`; rules can then use `V[+back]` with the existing general V class. The two signs can be listed separately; an undefined side is the complement of the other. Done commits the draft, Cancel or Esc leaves the project unchanged, and deleting a feature can be undone. Features are saved in the project, alongside classes.
 
-Classes and digraphs are made available automatically to sound-change rule sets, orthography rules and script mapping rules. A class of the same name declared inside a rule text overrides the one defined here.
+**Three scopes**: named classes and features in **Phonology → General classes** belong to the current language and are available to its orthographies, sound changes, paradigms, script rules and allomorph environments. **Temporary classes** at the top of a rule list manages named classes and features in this rule text only. Local declarations override general definitions here without changing another rule set, orthography or direction panel. An **inline class** such as `[ptk]` is written directly in one expression and does not create a reusable name.
+
+**Digraphs**: declare two letters such as `th` or `ng` as one unit, so rules match them as a single character and they are turned back into letters on output. A multigraph declared in a rule panel is temporary to that rule text and does not edit the language’s general table.
+
+General classes, features and multigraphs are supplied automatically to this language’s rules. Temporary named classes override them only in their own text; local feature declarations override the matching sign from that line onward. Editing a general feature does not remove another rule text’s local override.
 
 Keyboard `g` and IPA `ɡ` are equivalent in rules, transcription, search, segmentation and common word-form comparisons, including manually defined classes. If both occur as sources in a class or mapping, the first entry wins; numbered captures preserve the actual input glyph. Lemmas, phonemes, rule source and IDs are not rewritten, and class names and syntax remain distinct.
 
@@ -80,13 +84,13 @@ Type a few words into **Test** in the main area to see their syllables and stres
 
 ### Named sound-class templates <a id="named-class-templates"></a>
 
-First define the named classes and their complete members in **Classes**, then enable syllabification and choose **Template** in Syllables & prosody. For example, temporarily define `I = k tʰ` and `F = ai aŋ` in a project copy. These are test units, not lexicon entries. `{I}{F}` requires both an initial and a rime: the test string `kaitʰaŋ` has boundaries `kai.tʰaŋ`, while `ai` alone does not match. With `(I)F`, the initial is optional and `aikai` divides as `ai.kai`.
+First define the named classes and their complete members in **General classes**, then enable syllabification and choose **Template** in Syllables & prosody. For example, temporarily define `I = k tʰ` and `F = ai aŋ` in a project copy. These are test units, not lexicon entries. `{I}{F}` requires both an initial and a rime: the test string `kaitʰaŋ` has boundaries `kai.tʰaŋ`, while `ai` alone does not match. With `(I)F`, the initial is optional and `aikai` divides as `ai.kai`.
 
 A one-letter class can be written directly. Braces enclose a complete class name; they do not make it optional. With longer names, `({Initial}){Final}` makes the whole initial group optional through the outer parentheses, while Final remains required. A template needs a required nucleus or rime. Without a required V/N, the last required class is the rime and earlier classes form the onset. Plain C/V/N templates keep the existing algorithm and cluster exceptions; a successful named-class template uses its whole-member boundaries.
 
 Members match as complete units: `tʰ` and `aŋ` are not split inside the template. Connected input prefers longer whole members while checking that the remainder can still match the complete template. It can try a shorter valid path when the longer choice would block the rest. Use separators such as `·` to state an intended boundary when more than one division is reasonable.
 
-Below the template, Qonlang lists whole-member counts and reports undefined classes, empty classes, incomplete brackets or a missing required part. Resolve those diagnostics; an unknown class is not silently treated as C/V. Input that does not match the members shows a warning and retains every segment with default syllabification. The language’s stress is shown separately. About this example in the built-in Aelith and Tsahun projects includes the exercise without changing their default language data. Restore the copy’s template and temporary classes afterward.
+Below the template, Qonlang lists whole-member counts and reports undefined classes, empty classes, incomplete brackets or a missing required part. Resolve those diagnostics; an unknown class is not silently treated as C/V. Input that does not match the members shows a warning and retains every segment with default syllabification. The language’s stress is shown separately. About this example in the built-in Aelith and Tsahun projects includes the exercise without changing their default language data. Restore the copy’s template and trial class definitions afterward.
 
 **Template lengths and consonant clusters**: a template such as `CVC` limits maximum onset and coda lengths; it does not require a final consonant in every syllable. A single consonant between nuclei starts the next syllable, as in `mexa → me.xa`. Two consonants default to one per side: `hasta → has.ta`. Longer clusters divide as evenly as possible, with the extra unit on the right for odd lengths: the test string `astra → as.tra` when the template allows two onset and two coda units. Count complete phonemes or declared multigraph units. Template mode does not silently apply the generator’s onset list.
 

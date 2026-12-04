@@ -89,7 +89,7 @@ A built-in catalogue of 31 fonts that are **free for commercial use** (OFL / Apa
 - Scripts: Noto Sans Runic, Noto Sans Old Turkic, Noto Sans Symbols 2
 - Monospace: JetBrains Mono, Fira Code, Noto Sans Mono
 
-Downloads show their progress; on networks in mainland China you can enter a GitHub accelerator prefix (such as `https://ghfast.top/`). You can also **Add from local file** (TTF / OTF / WOFF / WOFF2); the font family name is read from the file and registered. Just type an installed font's name into a font slot to use it.
+Downloads show their progress; on networks in mainland China you can enter a GitHub accelerator prefix (such as `https://ghfast.top/`). You can also **Add from local file** (TTF / OTF / WOFF / WOFF2); the font family name is read from the file and registered. Just type an installed font's name into a font slot to use it. To stop one download, click **Cancel** below that font’s progress indicator. You can retry later while other fonts continue downloading.
 
 ## 7. Connections to other modules
 

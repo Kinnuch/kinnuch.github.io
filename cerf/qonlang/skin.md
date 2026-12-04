@@ -89,7 +89,7 @@ description: 千语集「主题」页：十套配色预设与自定义预设、�
 - 文字：Noto Sans Runic、Noto Sans Old Turkic、Noto Sans Symbols 2
 - 等宽：JetBrains Mono、Fira Code、Noto Sans Mono
 
-下载有进度显示；国内网络可以填一个 GitHub 加速前缀（如 `https://ghfast.top/`）。也可以**从本地文件添加**自己的字体（TTF / OTF / WOFF / WOFF2），软件会读出字体家族名注册。已安装的字体名直接填进字体槽即可。
+下载有进度显示；国内网络可以填一个 GitHub 加速前缀（如 `https://ghfast.top/`）。也可以**从本地文件添加**自己的字体（TTF / OTF / WOFF / WOFF2），软件会读出字体家族名注册。已安装的字体名直接填进字体槽即可。 下载期间可在对应字体的进度下点击「取消」，停止这一项后仍可重试；其他字体可以继续下载。
 
 ## 7. 与其他模块的关系
 

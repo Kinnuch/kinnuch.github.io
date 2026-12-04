@@ -9,17 +9,26 @@ description: The Settings page in Qonlang — application settings grouped into 
 
 [← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/settings/) · at the very bottom of the navigation bar
 
-From top to bottom, the Settings page has four parts — **Application (this computer)**, **Current project**, **Data** and **About** — each grouped into cards.
+The six sections are Project settings, General settings, Analysis settings, MCP and plugins, Shortcuts, and Other settings. Their navigation stays at the top as you scroll. Selecting a section highlights it immediately and brings it into view. General settings are also available on the start page; open a project to use project settings.
+
+## Analysis settings {#analysis-settings}
+
+When a supported discrete graphics adapter is detected, **GPU acceleration for segmentation** is enabled automatically. Select **Balance CPU and GPU** to compare timings across several workloads. The result shows how many candidate spans trigger GPU processing. If the CPU is faster across the tested range, analysis stays on the CPU. Cancelling a calibration keeps the previous result. You can run it again after a device or driver change.
+
+Recommendations use the device’s logical core count, available parallelism, and total memory. The web app uses the information exposed by the browser and picks conservative values when information is missing. Each slider marks the recommendation. A red message and a confirmation dialog appear when you raise a value above it. Settings apply to the next analysis on this device. Restore one slider or all sliders to automatic at any time.
+
+| Setting | Effect |
+|---|---|
+| Segmentation beam width | Paths kept at each position. A wider beam explores more alternatives. |
+| Maximum word length for splitting | Measured in Unicode code points, including combining marks. Longer words still receive whole-word lookup. |
+| Maximum pieces per split | Components allowed in one automatically proposed split. |
+| Guessed split candidates | Number of automatic segmentations considered. Confirmed analyses, exact homographs and their senses, and stored inflections are retained separately. |
+| Virtual inflection budget | Unstored paradigm slots attempted when building the index for a language. Stored headwords, stems and inflections remain searchable. |
+| Lexicon search batch | Entries scanned before the interface handles other work. Smaller batches let you scroll more often during a search. The completed search includes every match. |
 
 ## Shared account {#shared-account}
 
-Open **Settings** on the start page, or **Settings → Application** while editing a project, to register, sign in, sign out or change your nickname. Qonlang and Qonsona use the same account, with separate sign-ins in each app.
-
-Usernames use 3–32 English letters, numbers or underscores and are case-insensitive; passwords use 10–128 characters. Signing in to Qonlang is optional. Local projects remain editable offline. Account requests do not upload or cloud-sync projects, lexicons or language content; Qonsona collections and leaderboards use the shared account service.
-
-The public account service uses HTTPS for registration, sign-in, sign-out and nickname changes. Local projects, study-pack export and offline editing remain available without a connection.
-
-The main process encrypts credentials using system secure storage. When it is unavailable, the app indicates a temporary session and you will need to sign in again after closing the app. Going offline does not block local editing. Offline sign-out removes local credentials and clearly reports whether remote revocation has been confirmed.
+The sign-in interface is hidden in this version.
 
 ## Support development {#support-development}
 
@@ -29,7 +38,9 @@ Scan the code with WeChat, then enter and confirm the amount in WeChat. Contribu
 
 ## 1. Application (stored in the data folder, per computer)
 
-In application settings, search Shortcuts for a command to record, remove or reset a binding. Bindings are stored on this device. In ordinary lists, hold Ctrl and turn the wheel to scroll sideways. An ordinary wheel gesture stops at the vertical edge.
+In General settings → Folder view, choose a default layout and select the metadata to show: tags, creation time, file size, or type. The help icon beside File size explains how size is calculated.
+
+In application settings, search Shortcuts for a command to record, remove or reset a binding. Bindings are stored on this device. In ordinary lists, hold Ctrl and turn the wheel to scroll sideways. Once a range or several records are selected, Ctrl+wheel scrolls vertically so you can find more records to add.
 
 On macOS, place the caret in a text field or document editor to use ⌘A to select all text, ⌘C to copy, ⌘X to cut, ⌘V to paste, ⌘Z to undo and ⇧⌘Z to redo. Click an entry in the lexicon to use the list’s record shortcuts for copying, cutting and pasting entries.
 
@@ -51,7 +62,16 @@ Filter by Assigned, Assigned by me or Unassigned, and narrow the results by cont
 |---|---|
 | Autosave interval | In seconds; 0 turns it off. The crash-recovery snapshot every 5 seconds is independent of this |
 | Backups to keep | Before each save, the previous file is copied to that project's folder under `Backups/`. The oldest backups are trimmed per project, so projects with the same name in different folders each keep their own backups |
-| Reopen last project on launch | |
+| Reopen last project on launch | Reopen the last module and working position in that project. |
+| Default project save folder | Choose the folder under General settings → Saving & startup. The first save of a new project starts there. Save As for an existing project opens its current folder first. With no preference, a new project starts in the system Documents folder. |
+
+### Undo and redo {#undo-redo}
+
+The top-bar **Undo** and **Redo** buttons, or their global shortcuts, restore the data and return to the module, language and object where the operation occurred. The edited field is scrolled into view and briefly highlighted, including a specific sense of an entry. Creation and deletion return to a valid selection for the restored state rather than selecting a record that no longer exists.
+
+Continuous editing at the same location still merges over about 400 milliseconds. Changes made after switching modules, languages or objects form separate steps, with up to 60 steps retained. Editing after undo starts a new branch and removes the old redo branch. Saving keeps the history; closing, reopening or switching projects, or loading a recovery snapshot, clears it. History is not stored in the project file.
+
+These are the application’s global commands. Native text undo inside an input or document editor still affects only that editor and does not navigate. Automatic location scrolls and highlights without forcing keyboard focus into a text field, so global undo and redo can continue normally.
 
 **Updates**
 
@@ -78,7 +98,7 @@ Window and panel sizes (inspector width, lexicon column widths, the chosen theme
 
 The notice shows this version's release notes (in Chinese when the interface is Chinese, otherwise in English), with a line below reminding you that the installer comes from GitHub, which can be slow or unreachable on some networks. Click **Download & install**:
 
-1. The installer is downloaded inside the app; nothing happens until you click. Before the actual download starts (an incremental update first works out what to fetch), and while the downloaded file is being checked, the notice says **Verifying…**; the progress bar only appears once downloading really starts. **An installed Windows version only downloads the parts that differ from the previous version** (usually just a megabyte or two for small changes), and checks the reassembled file against the checksum on the Release. If it doesn't match, the Release lacks update information, or anything goes wrong along the way, it switches to downloading the full installer automatically — so what gets installed is always identical to the installer on the Release. This applies from the update after an installed 0.8.1 release onwards; older versions and locally built packages still download the full installer. **macOS** downloads the full zip for your chip (the native build if you are running the Intel build on Apple silicon) and checks it against the sha256 that GitHub computes for the file. How each download went is recorded in `update.log` in the data folder;
+1. The installer is downloaded inside the app; nothing happens until you click. Before the actual download starts (an incremental update first works out what to fetch), and while the downloaded file is being checked, the notice says **Verifying…**; the progress bar only appears once downloading really starts. **An installed Windows version only downloads the parts that differ from the previous version** (usually just a megabyte or two for small changes), and checks the reassembled file against the checksum on the Release. If it doesn't match, the Release lacks update information, or anything goes wrong along the way, it switches to downloading the full installer automatically — so what gets installed is always identical to the installer on the Release. This applies from the update after an installed 0.8.1 release onwards; older versions and locally built packages still download the full installer. **macOS** downloads the full zip for your chip (the native build if you are running the Intel build on Apple silicon) and checks it against the sha256 that GitHub computes for the file. How each download went is recorded in `update.log` in the data folder; Select **Cancel** during verification or download to stop. You can restart the download later.
 2. Once downloaded, the current project is saved first (installing closes the app; your project files are never touched): a project that has been saved before is saved in place; a project that has never been saved asks for a location with **Save as**, and cancelling asks "This resets the update progress. Continue?" — continue to skip the install this time, or cancel to get the **Save as** dialog again;
 3. Windows **installs silently and reopens automatically**, using your previous install folder and options. **macOS** unpacks the zip, checks that it is a complete new version, and after quitting replaces Qonlang in its original location with the new one and **reopens automatically** (if the replacement fails, the old app is put back; this applies from the update after 0.8.3 is installed). If Qonlang sits somewhere it can't be replaced — opened directly from the dmg or from the Downloads folder (macOS moves such apps to a read-only temporary location), or in a folder without write permission — it downloads the dmg instead and opens it, and the notice tells you to drag Qonlang into Applications to replace the old one; after that it is the same as [Getting started · Installing and launching](/cerf/qonlang/en/getting-started/#1-installing-and-launching) (including the Gatekeeper workaround). On Linux, the folder containing the downloaded package is opened.
 
@@ -88,7 +108,7 @@ An update check first looks at where GitHub's "latest release" page redirects to
 
 Set the prefix marks for primary and secondary stress and save additional symbols for later selection. Languages can inherit the project setting or override it.
 
-**Current project** has four cards.
+Project settings groups basics, languages and fonts, segmentation and gloss, stress symbols, paradigms, export and clearing content.
 
 **Basics**
 

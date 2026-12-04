@@ -74,6 +74,12 @@ When the run reaches that line, the rules of that set between **Proto** and **Mo
 
 ### 4.1 What a rule text can contain
 
+Leave the spelling empty and enter an internal symbol such as `ts` to treat it as one unit. In the rule text, write `|ts`. A rule matching a single `s` skips the second letter inside that unit. The surviving unit is displayed as `ts` after the rules run.
+
+**Three scopes**: named classes and features in **Phonology → General classes** belong to the current language and are available to its orthographies, sound changes, paradigms, script rules and allomorph environments. **Temporary classes** at the top of a rule list manages named classes and features in this rule text only. Local declarations override general definitions here without changing another rule set, orthography or direction panel. An **inline class** such as `[ptk]` is written directly in one expression and does not create a reusable name.
+
+Click **Add temporary class or feature**, then choose **Class** or **Feature** in the panel; the question mark explains the current panel’s scope. Existing feature chips show their declaration line and open the editor without moving the original inline declaration. A new temporary feature is inserted before the first actual rule, cancelling leaves no empty declaration, and the footer no longer has a second Add feature action.
+
 ```
 ; a semicolon starts a comment that runs to the end of the line; a # at the start of a line is also a comment (for old files)
 V=aeiou                 ; compact class without separators: split by character
@@ -109,9 +115,11 @@ For overlapping matches, the leftmost start wins; at the same start, the first r
 
 In the list, choose **Add simultaneous group**, then use **Add rule** in its header. **Group with the next rule** wraps adjacent ordinary rules. Click the name to rename it. **Ungroup** removes only the markers and keeps the rules; the trash button deletes the group and its contents. Undo restores either operation. The source markers `-( Name` and `-)` stay in sync with the list.
 
+Drag a simultaneous-group heading to move its complete rules and comments together; comment lines can also move independently. Drop an ordinary rule before a group heading, before any member, or above the group’s end line to append it. Empty groups accept rules too. Holding near the scrolling list’s top or bottom edge scrolls automatically; moving away stops scrolling. A complete group stays outside other groups to avoid unsupported nesting. Existing arrow controls remain available.
+
 Groups cannot be nested. Place stages, stress rules and references outside them; classes and features retain their existing syntax. Testing up to any member executes the whole group. The trace labels each group and uses the same before/after forms for its members, rather than implying a sequential cascade.
 
-Keyboard `g` and IPA `ɡ` are equivalent in literal rules, environments, exceptions, named or temporary classes and numbered classes. Thus `g > k` also changes an input `ɡ`; numbered captures preserve the actual input glyph. If a correspondence table lists both spellings, the first source entry wins. Explicit replacement text is output as written. Class names, syntax, IDs and original word forms are not rewritten.
+Keyboard `g` and IPA `ɡ` are equivalent in literal rules, environments, exceptions, named or inline classes and numbered classes. Thus `g > k` also changes an input `ɡ`; numbered captures preserve the actual input glyph. If a correspondence table lists both spellings, the first source entry wins. Explicit replacement text is output as written. Class names, syntax, IDs and original word forms are not rewritten.
 
 ### 4.2 A rule
 
@@ -121,8 +129,8 @@ target > replacement / left0_right0 , left1_right1 , … - leftExc_rightExc , le
 
 | Part | Description |
 |---|---|
-| Target | May contain classes, ad-hoc classes `[abc]` and optional parts `()`. Empty means insertion |
-| Replacement | May contain classes (including ad-hoc ones such as `[bdg]`); the first class in the target and the classes in the replacement correspond by position (`V > {Vlong}` turns the nth vowel into the nth long vowel); members may repeat, so when two sounds merge into one, write the shared member twice (`{A}=t d s` against `{B}=r r z`) to keep the positions lined up. A numbered class such as `C1` outputs the sound matched by the same number. Empty means deletion. `\` is metathesis (more than two characters are reversed as a whole). `2` is gemination |
+| Target | May contain classes, inline classes `[abc]` and optional parts `()`. Empty means insertion |
+| Replacement | May contain classes (including inline ones such as `[bdg]`); the first class in the target and the classes in the replacement correspond by position (`V > {Vlong}` turns the nth vowel into the nth long vowel); members may repeat, so when two sounds merge into one, write the shared member twice (`{A}=t d s` against `{B}=r r z`) to keep the positions lined up. A numbered class such as `C1` outputs the sound matched by the same number. Empty means deletion. `\` is metathesis (more than two characters are reversed as a whole). `2` is gemination |
 | Environment | `_` marks where the target is; left and right may be empty but `_` can't be left out. No `/` means any environment. Separate several environments with `,`; they are applied **one after another** (the second environment sees the word as already changed by the first) |
 | Exception | Introduced by `-`; positions that match an exception are left unchanged. Separate several exceptions with `,`; a position matching any of them is left unchanged |
 
@@ -136,7 +144,7 @@ target > replacement / left0_right0 , left1_right1 , … - leftExc_rightExc , le
 
 a and b can be any kind of replacement: class correspondence (`[ptk] > [bdg]?[fθx] / V_V`), `\` metathesis, `2` gemination, or empty for deletion; metathesis inside and gemination outside is written `\?2`. "Inside" means matching any one of the environments and not falling in an exception; every other position counts as outside. Both branches look at the word as it was before this rule and are applied in one go; where both branches match the same spot, the inside branch wins. Target and replacement can each contain only one `?`; a `?` inside an environment still means "anywhere in between". To write a literal question mark, use `\?`.
 
-**Complete members in ad-hoc classes**: spaces or unescaped dots can separate multi-character members. With `V=aeiou`, for example, `[ī ū ȳ] > [ij.uw.yj] / _Vː` changes `īaː` to `ijaː`. `[ptk]` still reads characters individually; `[a-z]` and `[^aeiou]` remain range and negated character groups. Escape a literal dot in a member as `\.`.
+**Complete members in inline classes**: spaces or unescaped dots can separate multi-character members. With `V=aeiou`, for example, `[ī ū ȳ] > [ij.uw.yj] / _Vː` changes `īaː` to `ijaː`. `[ptk]` still reads characters individually; `[a-z]` and `[^aeiou]` remain range and negated character groups. Escape a literal dot in a member as `\.`.
 
 **Adjacent class segments**: matching numbers of top-level `_` separators can divide the target and replacement into segments. Every target segment must be a class, each replacement segment must contain a corresponding class with the same number of members, and at least one segment must be a feature with explicitly listed members. The segments match next to each other and are replaced independently by member position; these separator underscores are not characters in the word. For example:
 
@@ -158,7 +166,7 @@ This changes `apʰs` to `aːps`, preserving the vowel actually matched. List the
 | `(x)` | Optional |
 | `x\|y` | One of several, e.g. `#\|C_` |
 | `?` | Anywhere in between: `_?m` means there is an m somewhere after (only in environments; a `?` in the target or replacement separates the inside / outside branches) |
-| `[xyz]` | Ad-hoc class |
+| `[xyz]` | inline class |
 | `V`, `{Name}` | Class reference: any member of the class, each occurrence independent (`_CC` is any two consonants) |
 | `C1`, `C2`, `V1`… | Numbered classes: **the same number within one rule means the same sound** (`_C1C1` is the same consonant doubled; `C1C2` are two consonants that may or may not be the same) |
 | `@name` | Morpheme reference (by gloss, or by form without hyphens); its members are all of its allomorphs. `@name` can also be used in the replacement |
@@ -228,6 +236,8 @@ When the stress position on the Phonology page's Syllables & prosody is set to *
 
 ### 4.6 Features {#features}
 
+**Class–feature intersection**: a feature bracket immediately after a named class filters the same complete member. Define `V=aeiou` and `[+back]=a o u`, then `V[+back] > ə` changes `aeiou` to `əeiəə`; it does not match two adjacent sounds. Long-named classes such as `{Long}[+back]` and numbered classes such as `V1[+back]` work too. Successive brackets, or several features in one bracket, intersect. A negative feature takes its complement within that class. Undefined features produce a diagnostic and match nothing, as does an empty intersection. Features remain scoped by line; complete multiletter members are not split. Target and replacement intersections map by their filtered original member order and should have equal member counts. An unfiltered reference to the original class in the replacement, as in `V[+back] > V`, preserves the actual captured member. Standalone `[+back]`, existing class notation and numbered captures retain their meaning. To match **two adjacent units**, explicitly separate them with a dot: `V.[+back]` matches one vowel followed by one feature member; `{Long}.[+back]` works likewise. This dot consumes and outputs no character. Existing rules that intended that two-unit sequence should use this explicit spelling.
+
 A line `[+name] = member member …` defines a feature; members are separated by spaces (`ph` is one member). From that line on, `[+name]` in a rule means "any sound with this feature" and `[-name]` any sound without it.
 
 | Notation | Meaning |
@@ -238,7 +248,7 @@ A line `[+name] = member member …` defines a feature; members are separated by
 | `[+asp] > [-asp] / _C` | an aspirate before a consonant becomes the matching plain stop (both sides listed, mapped by position) |
 | `i > / [+voice -nasal]_#` | several features in one bracket intersect |
 
-Features differ from classes in scope: a class holds for the whole rule text, while a feature **takes effect from its line** and can be redefined further down — say a change turns ph into f; add a line `[+asp] = th kh` after it. A bracket is a feature only when it holds `+name` / `-name`; `[ptk]`, `[^aeiou]` and `[a-z]` are still ad-hoc classes.
+Within a rule text, a named class holds throughout, while a local feature **takes effect from its line** and can be redefined further down — say a change turns ph into f; add a line `[+asp] = th kh` after it. A bracket is a feature only when it holds `+name` / `-name`; `[ptk]`, `[^aeiou]` and `[a-z]` are still inline classes.
 
 ### 4.7 Example
 
@@ -266,7 +276,7 @@ V > ə / σ(C)(C)_ - ˈ(C)(C)_   ; unstressed vowels reduce
 | Goal | Rule |
 |---|---|
 | Drop word-final vowels | `V > / _#` |
-| Voice voiceless stops between vowels | `[ptk] > [bdg] / V_V` (ad-hoc classes correspond by position) |
+| Voice voiceless stops between vowels | `[ptk] > [bdg] / V_V` (inline classes correspond by position) |
 | Merge two sounds into one | Define `{A}=t d` and `{B}=r r`, then write `{A} > {B} / V_V`: both t and d become r between vowels (r is written twice) |
 | Front / back vowel harmony | Define `Back=aou` and `Front=eöü` first, then write `A > a / Back?_` and `A > e / Front?_` (`A` is an archiphoneme placeholder) |
 | Simplify double consonants | `C1C1 > C1` |
@@ -297,12 +307,14 @@ After picking the files, you first confirm the rule set name and file format in 
 
 The **Evolve lexicon** button at the bottom opens a panel that runs **every entry of the source language** through the current rule set into the **target language**, creating etymology links automatically. Headwords containing spaces are evolved word by word (just like the test bench); the `ˈ` marks added by stress rules in the rule set are not carried into the new headwords.
 
+After choosing **Preview** or **Write to target**, select **Cancel** below the progress bar to stop it. Cancelling before the batch is applied preserves the lexicon as it was before the run.
+
 | Option | Description |
 |---|---|
 | Source language / Target language | Default to the first and last stages that are bound to a language |
 | Start stage / Stop stage | If the input is already in the form of the start stage, the rules before it are skipped; derivation stops at the stop stage |
 | Input field | The headword, a stem slot, or **the source language's morpheme list** (use this when the root list lives on the Morphemes page) |
-| Part of speech | Only process one part of speech |
+| Part of speech | Only process one part of speech. Options show its name first, falling back to an abbreviation or an unnamed label |
 | Copy senses and tags | New words take the source word's definitions |
 | Update lemmas of derived words | When re-running after changing rules, only update the headwords instead of creating duplicates |
 | Create even when the lemma collides | Words in the target language with the same spelling but no etymology link are skipped by default |
@@ -313,4 +325,5 @@ The workflow is **Preview** (a table listing input, output, the existing word in
 
 - Classes and digraphs can come from the Phonology page; `@morpheme` references come from the Morphemes page.
 - Once stages are bound to languages, both the paradigm step that runs sound changes and lexicon evolution use them.
+- In [Lexicon](/cerf/qonlang/en/lexicon/) → Add compound, a join step can **Apply sound changes to the combined result** using an existing rule set. This final phase can match across the two sources. New deletion, insertion or separator steps are automatically placed before it; multiple whole-word rule sets run in order. For the functional test strings `ab` + `pa`, the assembled `abpa` becomes `appa` with `b > p / _p`. No selected rule set means no change; invalid rules show diagnostics and block creation. The final headword remains editable, both real source references are retained, and the source entries are unchanged.
 - Orthography rules and script mapping rules use the same syntax but are stored separately.

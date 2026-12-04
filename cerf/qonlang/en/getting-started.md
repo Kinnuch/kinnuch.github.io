@@ -9,8 +9,6 @@ description: Installing Qonlang, the start page, starter templates, the project 
 
 [← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/getting-started/)
 
-Settings contains an optional [shared-account panel](/cerf/qonlang/en/settings/#shared-account). Qonlang and Qonsona use the same account; signing in does not control access to local projects.
-
 ## 1. Installing and launching {#1-installing-and-launching}
 
 All the installers are on [GitHub Releases](https://github.com/Kinnuch/Qonlang/releases). GitHub can be slow or unreachable on some networks, so please make sure you can reach it before downloading.
@@ -62,7 +60,7 @@ When the interface isn't Chinese, the documents in the example projects (**About
 
 Each example card has **Open** and **Make a copy**. **Open** is for trying things out: change anything, but it can't be saved — the top bar shows an **Example** badge and **Make a copy** where Save would be, `Ctrl+S` only shows a hint, nothing is marked as unsaved, and closing never asks. **Make a copy** (on the example card, or in the top bar once opened) asks where to save a copy, and that copy is your own normal project that saves as usual.
 
-The six buttons at the bottom are Buy me a coffee, Changelog (the repository's `CHANGELOG.md`, or the English `CHANGELOG.en.md` when the interface isn't Chinese), Developer, Friends, Credits and Rule syntax, each shown in the right-hand panel when clicked (when the start page opens, that panel shows the changelog); the **Developer** panel starts with **Report a problem** and **Copy diagnostics** (see [Settings · About](/cerf/qonlang/en/settings/#6-about)); to their left is **User guide**, which is this site.
+The start page offers **User guide**, **Rule syntax**, **FAQ** and **Changelog**. FAQ is immediately to the right of Rule syntax and currently opens an empty panel. The right panel opens with the ten most recent changelog entries and a link to the full history. Open **Developer** to report a problem or copy diagnostics. [Settings · About](/cerf/qonlang/en/settings/#6-about)
 
 Three more sit at the bottom left: **Language** (the interface language), **Theme** (light or dark, and [Theme](/cerf/qonlang/en/skin/) presets) and **Settings** (the **Application** half of [Settings](/cerf/qonlang/en/settings/) — everything that isn't about a project) — all available without opening a project.
 
@@ -74,7 +72,7 @@ Three more sit at the bottom left: **Language** (the interface language), **Them
 - **Backups**: before every save, the previous file is copied to `Backups/` in the data folder; the last 20 are kept by default.
 - **Close protection**: if there are unsaved changes when you close the window or click 千 in the navigation bar to go back to the start page, a prompt lets you save or discard.
 - **Checking for changes made elsewhere**: before saving (autosave included), Qonlang checks whether the file was changed by another program since you opened or last saved it — another Qonlang window, a cloud-sync folder and so on. If it was, you are asked first: **Overwrite** replaces those changes with what you have now; **Save as…** saves to another file and leaves the original alone; **Don’t save yet** writes nothing this time and pauses autosave, and `Ctrl+S` lets you choose again.
-- **Two copies of Qonlang at once**: that's fine; the one opened second first tells you **Qonlang is already open**. Please edit a project in only one window; each window keeps its own crash-recovery snapshot, so they don't overwrite each other.
+- **Multiple views of one project**: use the module windows described below to edit the same project together. Separately launching another copy of Qonlang still opens an independent session and shows **Qonlang is already open**; avoid editing the same file in those separate sessions.
 - **Format promise**: from 1.0 on, every later version can open project files saved since 1.0 (read-only copies included).
 
 ## 4. A suggested order for building a language
@@ -94,9 +92,23 @@ None of this order is enforced — you can go back to any page at any time, and 
 
 ## 5. The top bar
 
-- The **project name** and a **Saved / Unsaved** badge, followed by the **search box** (its placeholder follows the current module, and it clears when you switch pages).
+- The **project name** and a **Saved / Unsaved** badge, followed by the **search box** (its placeholder follows the current module, and each module keeps its own search).
 - **Current language** drop-down: most pages only show data for the current language; choose **All languages** to see the whole project. New content in the Corpus, Phrasebook, Docs and similar pages belongs to the current language by default.
 - Buttons for saving (**Make a copy** for an example project, see above), showing the inspector and closing the project.
+
+### Working positions and module windows {#working-positions}
+
+Qonlang remembers each module’s selection, sub-page, filters, search and scroll position. When you return to a module or reopen the project, you can continue from that position. Docs also keeps each document’s editing view, cursor, selection and editor scroll. These positions are stored locally for this project; they do not add data to its `.laim.json` file. Save the project as usual to keep changes to document text and other content.
+
+Select a module on the left to return to its last working position.
+
+On desktop, drag a module from the sidebar to a point outside the window, or right-click it and choose **Open module in new window**. The detached window contains the module, its search field and its editing controls.
+
+Select **Dock in main window** or drag the detached module title into the main window to return directly to that module. Search, selection, cursor, scroll position and translation workbench drafts follow the view. If both windows have different drafts, you can cancel or explicitly replace the main draft. Use the workbench’s **Add to corpus** or **Update** action to save a draft into a project record.
+
+These module windows edit the same open project, including changes that have not been saved yet. Save, project Undo and Redo work across the windows; ordinary text editing keeps its native undo behavior. Closing a module window keeps its edits in the project. Closing the main window while module windows remain leaves the project available there; closing the last window still asks how to handle unsaved content. **Close project** in the main window closes its related module windows together.
+
+If two windows change the same field before synchronization completes, the editing window keeps its input and asks whether to **Keep my changes** or **Use latest content**. The latter discards all unsynced changes in that window. If the main window becomes unavailable, use **Export recovery copy** before closing the disconnected view. Opening module windows is a desktop feature; the web version still remembers working positions in its local browser storage.
 
 ## 6. The web version
 

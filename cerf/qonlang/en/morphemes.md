@@ -15,6 +15,8 @@ The list works like the lexicon (see [Common conventions](/cerf/qonlang/en/#comm
 
 Next to the title are two modes, **View / Edit**: View shows a read-only card (form, type, gloss, meaning, allomorphs, etymology, the entries that use it); Edit is the field-by-field form, just like in the lexicon. Double-click a row in the table to open it in the inspector directly in Edit mode.
 
+When a search returns no morphemes, or only a few without an exact form match, use the create button beneath the results. A plain-text query prefills the new form. With other filters, enter the form in the new record.
+
 `Ctrl`-click (`⌘` on macOS) to select individual rows, or `Shift`-click to select a range. With several selected, use the red **Delete** button, press `Delete`, or right-click a selected row to delete the group. Right-clicking outside the group selects and deletes only that row. Filtering or switching languages removes selections no longer in the current list. In text boxes, `Delete` still edits text; read-only projects cannot delete items. Batch deletion follows the single-morpheme behaviour: it does not delete entries, corpus analyses or paradigms that refer to the morphemes. Those references remain unchanged, and Undo restores the original morpheme IDs and order.
 
 After selecting several morphemes, right-click a selected row to delete the selection or clear it.
@@ -33,7 +35,7 @@ Press the up or down arrow in the list to select the previous or next morpheme a
 |---|---|
 | Form | The morpheme itself. Mark an affix's position with hyphens: `-lar` (suffix), `ka-` (prefix), `-in-` (infix); clitics use `=` |
 | Second part / position | The second half of a circumfix, an infix's insertion point, or a `C₁aC₂aC₃`-style pattern |
-| Type | root / prefix / suffix / infix / circumfix / clitic / pattern / particle — just a label; pick whatever fits |
+| Type | The available types are root, prefix, suffix, infix, circumfix, clitic, pattern and particle. Choose **Other** when none fits. Types are also available in list filters and badge colours. |
 | Gloss | The abbreviation shown in interlinear glosses, e.g. `PL`, `LOC`, `1SG` |
 | Meaning | Definitions in several languages (in the project's gloss-language order) |
 | Allomorphs | Any number of "form + environment" pairs, with environments written in the rule language's environment notation (e.g. `_#`, `V_`, `Back?_`); each row can also say **Only with these values** and be chosen by grammatical values (see [Choosing by grammatical values](#allo-values)). Paradigm generators referring to the morpheme pick a row automatically |

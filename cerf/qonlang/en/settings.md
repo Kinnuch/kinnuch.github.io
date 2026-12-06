@@ -15,7 +15,9 @@ The six sections are Project settings, General settings, Analysis settings, MCP 
 
 When a supported discrete graphics adapter is detected, **GPU acceleration for segmentation** is enabled automatically. Select **Balance CPU and GPU** to compare timings across several workloads. The result shows how many candidate spans trigger GPU processing. If the CPU is faster across the tested range, analysis stays on the CPU. Cancelling a calibration keeps the previous result. You can run it again after a device or driver change.
 
-Recommendations use the device’s logical core count, available parallelism, and total memory. The web app uses the information exposed by the browser and picks conservative values when information is missing. Each slider marks the recommendation. A red message and a confirmation dialog appear when you raise a value above it. Settings apply to the next analysis on this device. Restore one slider or all sliders to automatic at any time.
+With a project open, select a language under **Affix search order**, then check the prefixes, suffixes, infixes or circumfixes you want to try first. Use the arrows to order the selected types. A preferred split needs an attested headword, stem, stored inflected form or root after removing the affix. Confirmed analyses, explicit boundaries and exact whole-word matches still take precedence. Clear the checkboxes to restore the standard order. Each language’s choice is saved in the project.
+
+Recommendations use the device’s logical core count, available parallelism, and total memory. The web app uses the information exposed by the browser and picks conservative values when information is missing. Each slider marks the recommendation. A red message and a confirmation dialog appear when you raise a value above it. The six limits in the table below are stored on this device and apply to the next analysis. Restore one slider or all sliders to automatic at any time.
 
 | Setting | Effect |
 |---|---|
@@ -144,6 +146,7 @@ Below Word splitting & gloss, choose the project’s primary, secondary and addi
 | Setting | Description |
 |---|---|
 | Complex mode: slots with more dimensions stand on their own | Off by default (simple mode): a slot with more dimensions (`polarity.tense.person`) that has no setup continues from the one with fewer (`polarity.tense`). Ticked, each slot stands alone and an empty one produces no form. See [Paradigms · Simple and complex mode](/cerf/qonlang/en/paradigms/#simple-mode) |
+| Filter the paradigms page by the current language | Off by default. Turn it on to see language-specific and shared paradigms for the top-bar selection. With it off, set the applicable language in the paradigm inspector. |
 
 ## 3. Exporting as a folder or as one CSV
 

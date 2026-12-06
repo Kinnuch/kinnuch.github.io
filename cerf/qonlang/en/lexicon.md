@@ -62,6 +62,8 @@ The language on an external etymology source identifies the donor. For example, 
 
 ## 2. The list {#2-the-list}
 
+When a search returns no entries, or only a few without an exact headword match, use the create button beneath the results to open a new entry for editing. A plain-text query prefills the headword. When searching other fields or using a regular expression, enter the headword yourself.
+
 Press the up or down arrow in the list to select an adjacent entry in the current sort and filter order. Switch between viewing and editing in the selected entry’s inspector.
 
 - Search headwords, definitions, inflected forms and pronunciations; or search a single field: `word=` (headword), `gloss=` (definition), `form=` (inflected form), `stem=` (stem), `ipa=` (pronunciation), `pos=` (part of speech), `tag=` (tag), `register=` (register), `etym=` (etymology), `note=` (notes), `script=` (script), `feature=` (a grammatical dimension value — a dimension's name works as a field too, e.g. `gender=fem`), `dialect=` (dialect), or `/regex/` — see [Common conventions](/cerf/qonlang/en/#common-conventions). Header sorting and funnel filters are also described in [Common conventions](/cerf/qonlang/en/#common-conventions); the filterable columns here are initial letter, part of speech, tags, each dimension and dialects, plus language for **All languages**. To sort by last modification, tick **Updated** under **Columns** first and then click its column name.
@@ -109,7 +111,7 @@ Choose Add sense below the last sense to focus the first definition of the new s
 | Affects stress | Off by default. When ticked, **Pass part of speech** and **Pass special stress** appear: with the part of speech passed, stress-rule entries written `<part of speech>` choose by this word's part of speech; with special stress passed, pick the syllable the stress falls on (Syllable no. / From the end, no. / Unstressed), and rules containing `@` use it (see [stress rules](/cerf/qonlang/en/sound-changes/#stress-rules)). The pronunciation is re-derived right away |
 | Script form | One per script; empty means generated from the mapping rules |
 | Images | Any number of images with captions. The standard size is set in **Settings → Entry image size** (default 320×240): images of that size are kept as they are, images with the same aspect ratio are scaled, and anything else opens a crop dialog (drag the selection, zoom with the wheel or slider). PNG / GIF are stored losslessly, JPEG / WebP are re-encoded at high quality in their own format. In View mode the first image appears to the right of the headword and the rest as thumbnails |
-| Relations | A kind (synonym / antonym / see also / root / compound / derivation / sound change / borrowing / custom…) + a target word. Picking an entry as an etymology source adds a relation of the same name automatically. Choosing **Custom** in the kind drop-down opens a box next to it, and what you type counts only **when you press Enter or leave the box** (it no longer disappears after the first letter) |
+| Relations | A kind (synonym / antonym / see also / root / compound / derivation / sound change / borrowing / custom…) + a target word. Synonyms and antonyms appear on both entries. Editing or removing either end updates the other end. Existing one-way synonym and antonym links are completed when opening an older project. Picking an entry as an etymology source adds a relation of the same name automatically. Choosing **Custom** in the kind drop-down opens a box next to it, and what you type counts only **when you press Enter or leave the box** (it no longer disappears after the first letter) |
 | Tags, Notes | Tags can be dragged onto another tag to change their order |
 
 **Circumfixes** among morpheme sources are written "first half…second half" (e.g. `e…ce`) in chains, entry cards, the Source column and the relation graph.
@@ -140,6 +142,8 @@ Click the headword at the top of the inspector to scroll to its exact entry, inc
 
 Open the arrow beside **Add entry**, choose **Add compound**, and select two existing entries. To adjust the join, click **Add step**, then choose the operation and edit its settings inside the new row. Add further rows with the button below. The available operations include removing units, inserting sounds, setting the separator and applying a custom tweak to either source. Custom rules use [paradigm tweak syntax](/cerf/qonlang/en/paradigms/#53-tweaks). For example, `ab > ba / _#` on the left source changes `cab` to `cba` before it joins the right source. Check each result in the preview. You can also edit the final spelling. Its etymology keeps links to both sources. You can enter the definition and part of speech now or later. For an existing entry, choose **Compound** as the etymology type to see possible combinations of entries and morphemes in the current language. Select a suggestion or enter sources manually.
 
+Use **Swap the two entries** between the sources to reverse their order and inspect the preview. **Continue compounding** saves the result and makes it the first source in the next round. Select a new second entry to continue.
+
 When creating a compound, you can apply a sound-change rule set to the joined word after adjusting the boundary. Select the rule set and its stages to match across the join. The preview shows the result after the listed steps. The relation graph combines equivalent links from etymology and explicit relations while preserving distinct meanings or directions. In Aelith, the etymology and matching forward derivation relation for `kaso → kasolu` draw one derivation line. The two distinct sources of `telikaso` remain separate.
 
 Etymology is no longer a single "proto-form" box but a chain:
@@ -149,7 +153,7 @@ Etymology is no longer a single "proto-form" box but a chain:
 ```
 
 1. First pick the **type**: root, compound, derivation, sound change, borrowing, inherited, unknown, or type your own.
-2. The type decides where sources are picked from: a root is looked up among **morphemes** (shown with a leading `*`), a compound takes A + B from the **lexicon**, and a borrowing uses a custom source (language + form + meaning).
+2. The type decides where sources are picked from: a root is looked up among **morphemes** (shown with a leading `*`), a compound takes A + B from the **lexicon**, and a borrowing uses a custom source (language + form + meaning). For **Inherited**, the source picker offers records from the current language’s parent and earlier ancestors. A language with no parent has no eligible source in this picker.
 3. To record historical intermediate forms, add **stages** — as many as you like, in chronological order.
 4. Picking an entry as a source puts the word into the relation graph automatically; **morphemes** have the same etymology editor, so morphemes and entries form one connected graph.
 

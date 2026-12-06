@@ -106,11 +106,11 @@ Each language can define any number of **dialect** labels (they also work as reg
 
 The **Current language** drop-down in the top bar decides whose data most pages show:
 
-- Phonology, Script, Lexicon, Morphemes, the paradigm test bench, Corpus, Phrasebook and Docs show only the current language (Docs also shows project-wide pages).
+- Phonology, Script, Lexicon, Morphemes, Corpus, Phrasebook and Docs show only the current language (Docs also shows project-wide pages).
 - With **All languages**, the lexicon and morpheme lists show entries of every language with an extra Language column, which the header funnel can filter.
 - New entries, sentences, phrases and doc pages belong to the current language by default.
 
-When you open the Languages page, the tree selects the current language automatically. Clicking a language in the tree (or in the lineage shown in the inspector) also switches the **Current language** in the top bar to it, and changing the current language in the top bar selects it in the tree.
+When you open the Languages page, the tree selects the current language automatically. Clicking a language in the tree (or in the lineage shown in the inspector) also switches the **Current language** in the top bar to it, and changing the current language in the top bar selects it in the tree. The lexicon, morpheme and corpus lists use that selection when you open them. Project settings let you choose whether the paradigms page follows it too.
 
 ## 5. Connections to other modules
 

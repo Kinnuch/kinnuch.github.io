@@ -90,7 +90,7 @@ The pad shows the ascender, cap height, x-height, baseline (green) and descender
 | **Nodes** | Click an outline or stroke to show its nodes: squares are on-curve points and small circles are control points; drag them to reshape, and Delete removes the selected node |
 | **Eraser** | Locally erase ink with a circular brush: click or drag; the circle shows its range. The independent **Eraser diameter** slider ranges from 10–220 font units, default 60. Works on strokes, closed shapes and loaded font outlines. Releasing the pointer completes one undoable erase action; **Save** writes the result back to the glyph |
 
-To remove an entire object, switch to **Select**, select the stroke or outline, and press Delete or choose **Delete**.
+To remove particular objects, switch to **Select**, select strokes or outlines, then press Delete or choose **Delete selection**. **Clear canvas** in the upper toolbar asks for confirmation and clears all strokes and outlines on the current canvas. Both operations can be undone in the drawing editor.
 
 The actions row under the tools applies to the selection, or to the whole glyph when nothing is selected (its left end says **n selected** or **Whole glyph**):
 
@@ -99,7 +99,7 @@ The actions row under the tools applies to the selection, or to the whole glyph 
 - **Reverse**: reverses outline direction — use it when a hole is filled or a shape has turned into a hole; for strokes it reverses the point order.
 - **Outline**: turns filled outlines into strokes along their edges (a hollow glyph), using **Weight**.
 - **Bold**: one-click bold, thickening each side by the number of font units typed next to it (strokes get heavier, outlines grow outward and holes shrink).
-- **Duplicate (offset down-right)** and **Delete** need a selection.
+- **Duplicate (offset down-right)** and **Delete selection** need a selection.
 
 Ctrl+Z undoes and Ctrl+Y or Ctrl+Shift+Z redoes, for the pad's own steps only; the bin button **Clear all** starts over. Scroll to zoom, drag with the middle button to pan, and click the percentage button to reset the view. Nothing is written back until **Save**; clicking outside the pad (or pressing Esc with nothing selected) closes it without saving.
 
@@ -116,6 +116,8 @@ Click the first glyph and Shift-click the last to select a range. Copy with Ctrl
 ## 4. Mapping rules
 
 The rule language is the same as on the Sound changes page (see [Rule language](/cerf/qonlang/en/sound-changes/#rule-language)), with a list view and a source view.
+
+The list shows the glyph-table mapping as a highlighted block. Place rules above it to change the transcription before lookup, or below it to process the resulting glyphs. Use `@glyphs` in source. The spelling `@glyph` is also accepted. Older rules without a marker apply the glyph table last.
 
 The special part is the line `@glyphs`: it expands into **the mapping generated from the glyph table** — one `transliteration > character` rule per glyph with a transliteration, sorted by transliteration length, longest first (`th` before `t`, so the short one doesn't eat the long one). You can inspect the expansion under **Automatic mapping** at the bottom of the page (the glyphs on the right are shown in the script's font). Transliterations containing symbols that mean something in rules (`?` `.` `#` `*`), or capital letters that share a name with a class, get a backslash in front when expanded (`\? > ⸮`) so they are matched literally — giving a glyph to a question mark no longer turns entire words into that glyph.
 

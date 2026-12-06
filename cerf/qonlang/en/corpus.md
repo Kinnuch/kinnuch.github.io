@@ -37,11 +37,11 @@ Close the analysis panel using × to keep the current sentence selected. Click t
 
 ## 1. Sentence cards {#1-sentence-cards}
 
-When the source uses another orthography, select it between the source and translation fields. In the public Aelith example `ilen ve dovar goelde`, select the scholarly transcription. The analyzer applies its spelling-to-IPA rules and then the primary IPA-to-spelling rules to look up the final word as `gölde`. The card and exported source keep the original text. Languages with one orthography use it automatically.
+When the source uses another orthography, select it between the source and translation fields. In the public Aelith example `ilen ve dovar goelde`, select the scholarly transcription. The analyzer applies its spelling-to-IPA rules and then the primary IPA-to-spelling rules to look up the final word as `gölde`. The card and exported source keep the original text. Languages with one orthography use it automatically. Additional spellings previously entered on a sentence are retained when you save an older project.
 
 The gallery centers the complete sentence with faded previews of adjacent cards. Use the left and right arrows to browse the text, translation and available source information. Masonry arranges cards of different heights in columns. Click a card in any of the three views to select it. In list and masonry views, hover over the card or move keyboard focus to its controls to reveal **Edit**. In the gallery, **Edit** stays in the lower-right corner. On touch screens the button is also available without hovering. Choose it to open the interlinear editor. In the list and masonry views, use the lower-right triangle to expand or collapse a long card.
 
-The list shows one card per sentence: the script line (if a script is defined; when the script transcribes from an inspector module, it is written word by word from the lexicon — see [Script](/cerf/qonlang/en/script/)), the original text (shown as written, punctuation and spaces included; each word can be hovered / clicked), the gloss line (shown once everything is confirmed), translations, source and tags, and a badge counting confirmed words. Press a card and drag it onto another to move it there. Select a card to edit its text, translations, spellings in other orthographies, source, tags, extra lines and notes in the inspector. Extra lines can have any label and are included in exports. The inspector also contains the export controls.
+The list shows one card per sentence: the script line (if a script is defined; when the script transcribes from an inspector module, it is written word by word from the lexicon — see [Script](/cerf/qonlang/en/script/)), the original text (shown as written, punctuation and spaces included; each word can be hovered / clicked), the gloss line (shown once everything is confirmed), translations, source and tags, and a badge counting confirmed words. Press a card and drag it onto another to move it there. Select a card to edit its text, translations, source orthography, source, tags, extra lines and notes in the inspector. Extra lines can have any label and are included in exports. The inspector also contains the export controls.
 
 **Range selection and batch deletion**: click a card, then `Shift`-click another to select a continuous range in the current list. `Ctrl` (`⌘` on macOS) adds or removes individual cards; `Ctrl/⌘ + Shift` adds a range. Selection is scoped to the current folder and search results. Changing the filter clears the old range rather than including hidden sentences. Delete using the selection toolbar, the context menu or `Delete`; one Undo restores the original IDs and order. Internal links retain the same literal references as single deletion and resolve again when sentences are restored. Read-only projects cannot delete sentences.
 
@@ -90,6 +90,8 @@ When the deck gets tall and hides the translation and bubbles below, click **Col
 
 ## 2. Automatic analysis {#2-automatic-analysis}
 
+Different languages can favour different splits. To try particular affixes first, choose the language and their order in [Analysis settings](/cerf/qonlang/en/settings/#analysis-settings).
+
 You can start a new sentence with an opening parenthesis, type the word, then close the parenthesis. A punctuation-only source can be saved. Automatic analysis produces tokens once the source contains tokenizable text.
 
 A sentence that hasn't been analysed yet is analysed when you select it; you can also click **Analyze** (fills in unconfirmed words only) or **Re-analyze all**.
@@ -135,7 +137,7 @@ Every word gets some candidates, and the first is selected by default. Words tha
 
 ## 3. The interlinear editor
 
-Each word gets a small card with, from top to bottom: the original word, its segmentation (`kaso-da`), the gloss (`house-LOC`), the candidate drop-down, confirm ✓, **Refresh candidates**, and, when nothing is found, **New lexeme** (creates an entry in the lexicon and confirms it).
+Each word gets a small card with, from top to bottom: the original word, its segmentation (`kaso-da`), the gloss (`house-LOC`), the candidate drop-down, confirm ✓, **Refresh candidates**, and, when nothing is found, **New lexeme**. This opens a form with the surface text prefilled. You can edit the headword, enter definitions and optionally select relation types and target entries. Confirm to create the entry and link the token while retaining the sentence as written.
 
 - Both the segmentation and the gloss boxes can be edited; your edit becomes a custom analysis and moves to the top. The separator is shown as you wrote it, `-` or `=` (where you didn't write one it follows the morpheme type: clitics use `=`).
 - Hovering the gloss box shows the full names of the abbreviations (from the abbreviation list).

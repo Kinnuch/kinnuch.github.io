@@ -46,7 +46,9 @@ Fifteen colours, saved separately for the current theme (light / dark): page bac
 
 ## 4. Font slots {#4-font-slots}
 
-Each font slot has a size control. At 100%, text uses its original size. **Sentence text size** scales all the text in a sentence card, including examples under lexicon entries. Qonlang keeps the sentence size you set in 1.0.0.
+Each font slot has a size control. At 100%, text uses its original size. **Corpus text size** scales all the text in a sentence card, including examples under lexicon entries. An existing percentage from the former **Sentence text size** setting carries over.
+
+**Bold corpus source text** is on by default. It affects the original line of a corpus card, surface words in the interlinear editor and the original text of lexicon examples. Set **Bold style** to **Automatic** to use the current font’s bold weight. Choose **Custom bold font** and set **Bold font** to use a separate typeface. Turn off **Bold corpus source text** to restore normal weight. The theme preview shows the result. These choices are saved with the theme and included in theme imports and exports.
 
 | Slot | Affects |
 |---|---|

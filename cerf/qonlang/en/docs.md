@@ -27,8 +27,10 @@ Right-click a folder or record to **Copy**, **Cut** or **Paste**. Selected recor
 
 The left column lists pages in nested folders (the current language's pages plus pages for the whole project), and the middle is the editor, with three views: **Edit**, **Split** (editor on the left, preview on the right) and **Preview**. Doc pages open in Preview by default, and a new page opens straight in Edit. The top-bar search finds titles or content across folders and shows each result's directory. The inspector sets the title, language, folder, tags and export. Enter document tags here to show them in the shared directory’s Details view.
 
-In split view, scroll the preview to a passage you want to consult. It keeps its position as you edit the source on the left. Links in the preview inherit the surrounding heading or paragraph’s font, size and weight. Hover over a word in either preview to see the same entry, morpheme, segmentation or candidate cards as in Corpus. Clicking a project link still opens its target.
+In split view, scroll the preview to the passage you want to consult. It keeps its position as you edit the source on the left. Links in the preview inherit the surrounding heading or paragraph’s font, size and weight.
 
+
+In Edit, Preview or either side of Split view, drag across a word or extend the selection with Shift and the arrow keys to open its word card. The text stays selected for copying. When a word occurs more than once in a sentence, lookup uses the confirmed analysis at the selected position. Select an entire multiword dictionary entry to look it up. Selecting unrelated words or a passage across paragraphs leaves an ordinary copy selection. Select the full label of a project link to an entry or morpheme to see its target, or click once to follow it. Lookup is on by default. Turn off **Show a word card when selecting text in documents** in **Settings → General settings** to disable it. Corpus keeps its hover cards.
 Legacy pages and pages without a directory appear in **Default**. **New folder** creates a subfolder in the current directory. A folder's menu creates children, renames, moves or deletes it. Drag documents into a folder or choose their destination in the inspector; drag folders into another folder or use their Move command. A folder cannot move into itself or its descendants. The tree is shared by the project: language filtering changes which documents are shown, without changing their folder membership. Deleting a folder promotes its immediate documents and subfolders to its parent (top-level documents return to Default), preserving every document ID and body. Conflicting promoted folder names receive a number; **Undo** in the notification restores the original names and locations.
 
 Project links, command-palette results and corpus backlinks reveal a document's actual folder and show its actual path. **Back** restores the previous folder, document and reading view.
@@ -81,6 +83,8 @@ Sentence links prefer the document's language. When multiple identical sentences
 - **Markdown**: the title as a level-one heading; Markdown content is kept as written and HTML content is converted by its basic structure.
 - **HTML**: exports the safe preview with its built-in stylesheet and an escaped title, without user-supplied CSS, scripts or automatically loaded resources.
 - **PDF**: A4; the desktop app writes the file directly, the web version goes through the print dialog.
+
+Single-document HTML and print/PDF use the project’s **Text line height (multiplier)**. Markdown and source-file exports retain the document text.
 
 **Settings → Export as folder** writes document source as `docs/<title>.md` or `.html`. `docs.json` preserves IDs, languages, formats and folder memberships; `project.json` preserves the folder tree. Logical folders are stored in this metadata while source files retain their existing naming under `docs/`. Older folders containing only `docs/*.md` are restored as project-wide documents in Default. Folder HTML files contain editable original source; safe filtering is applied when previewing or exporting HTML/PDF in the app.
 

@@ -175,6 +175,8 @@ Inflected forms have three views, chosen at the right of the heading (always vis
 - **Table**: the first dimension supplies rows, the second columns, and later dimensions separate tables. Edit cells directly in Edit mode. Headers and values are centered horizontally and vertically. A left-aligned caption above each table reads **Paradigm · Variant**. Both names use a smaller, bold interface font. A paradigm with only one set of forms omits the variant name; one with several sets names the selected variant. View mode, Edit mode and hover cards share this layout. Long variant names are ellipsized within the width already required by the cells below, without widening the table; hover for the full stored name.
 - **Tree**: branching dimension by dimension, with the forms as leaves; branches can be collapsed.
 
+For a script with specific spellings, enter or clear a full-form or word-initial spelling in the list, table, tree or custom slots. You can also let one entry retain a fixed spelling across its inflections for a particular script. An explicit spelling on an individual slot takes precedence and stays with that slot when its form is re-derived. For spellings tied to a form or sense, a homograph in corpus text must have a unique match or a confirmed analysis.
+
 The view you pick is also used by **hover cards and the entry cards in the start-page gallery** (they only show it, they don't offer the switch).
 
 Where a dimension value has a **gloss abbreviation** (set under Parts of speech & dimensions), the slot names, row and column headers and branch points in all three views use it (`SG.NOM`, `PL.ACC`); hover one to see the full name. The inflected-form list in Edit mode does the same. Values without an abbreviation keep their names.

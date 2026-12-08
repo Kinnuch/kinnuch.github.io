@@ -71,6 +71,18 @@ Each glyph has:
 
 Glyph cards can be filtered by category; click a card to edit it in the inspector.
 
+
+### Positioning glyphs as marks {#mark-placement}
+
+In **Script → Glyphs**, select a glyph and find **Mark placement** in the inspector. Choose **Above**, **Below**, **Overlay**, **Left** or **Right**. Choose **Ordinary glyph** to let it occupy its own position again. After rule mapping or syllable packing produces the final text, consecutive marks attach to the preceding base. A mark at the start of a line or after whitespace retains its own character.
+
+Horizontal and vertical offsets use em and scale with the font size. Positive horizontal values move right, and positive vertical values move down. Try `ka↑↓` in the public Aelith example’s inscription script. The arrows map to a dot `˙` and a low line `ˍ`, both attached to the same `a` glyph, `ᚨ`. Selecting and copying the text retains its characters in the original order.
+
+### Letter spacing and kerning pairs {#glyph-spacing}
+
+Open **Preview** or **Mapping rules**, then find **Letter spacing and kerning** in the inspector. **Default letter spacing (em)** applies to adjacent base glyphs in this script. Positive values spread them apart and negative values bring them closer. Under **Kerning pairs**, enter or select two base glyphs in reading order, enter the adjustment, then click the plus button to save the pair. The adjustment is added to the default spacing. Reversing the glyphs makes a different pair. Delete the pair or set its adjustment to zero to restore the default. Marks stay with their base, with no extra tracking inside the group.
+
+In the Aelith inscription example, default spacing is `0.04 em` and the `ᚲ → ᚨ` pair adds `−0.12 em`, bringing those two bases `0.08 em` closer than their original spacing. These settings control the project’s rendered text and preserve both its Unicode characters and the kerning tables of existing font files.
 ### Drawing pad {#glyph-pad}
 
 The glyph table, lexicon and corpus display saved drawings through a generated font. Joins and crossings form continuous ink, while enclosed counters stay open. Reopen the drawing pad to edit the original strokes and nodes.
@@ -213,6 +225,10 @@ The remaining settings are things the software can't infer and you need to tell 
 | Base vowel of a long vowel | e.g. `á=a`, telling the software which plain vowel a vowel with a diacritic is based on |
 
 The packing logic: a short vowel between two grid cells is written twice; a voiceless sound appears across two cells while a voiced one appears only once; word-initial voiceless sounds and consonants with no vowel to pack with get the killer; in the headword part before a middle dot, the killer and long-vowel marks may be omitted. **Without a killer reading**, a word-final consonant with no vowel to pack with is simply written as the consonant itself, without borrowing a vowel — so the preview doesn't grow an extra vowel out of nowhere.
+
+Enable **Choose glyphs from the current segment, left to right** when the project needs packing to consume text in that order. You can list readings allowed to lose their vowel, a glyph reading for a noninitial segment, and how a vowel changes before a cluster. The project’s glyph table must contain the chosen readings. An explicitly delimited initial or final cluster can use an eligible CVC glyph followed by the cancellation mark. When the consonants need separate glyphs, packing can prefer the vowel of that syllable.
+
+To assign spellings to punctuation, spaces, boundaries or mathematical signs, add ordered Unicode regular expressions and output glyphs under **Symbol mappings (first match wins)**. A blank output omits a match. If one match produces several glyphs, each retains the same source range. You can still apply [mark placement](#mark-placement) or [letter spacing](#glyph-spacing) to the resulting glyphs.
 
 The Kessar script of Theusrin (瑟乌丝林语) is configured this way following the "Writing rules" chapter of its grammar. Checked against the spellings of 414 words in that grammar, about 60% match exactly; most of the rest are cases where the grammar writes a whole root with its inherent-sound glyph — that is lexical information, and can be filled in by hand in the entry's **Script form** to override.
 

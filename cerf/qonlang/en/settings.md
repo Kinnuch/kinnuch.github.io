@@ -128,6 +128,7 @@ Project settings groups basics, languages and fonts, segmentation and gloss, str
 | Definition languages | Comma-separated language codes such as `zh, en`. Multilingual text — senses, dimension names, morpheme meanings and so on — is shown and falls back in this order |
 | Languages to write definitions in | Which languages get an input box in multilingual fields such as definitions, translations and names, comma-separated (`zh, en`). Empty means only the current interface language; languages that already have text are always shown |
 | Font for language data | A project-level font (headwords, IPA, etc.), also used by dictionary exports; empty means the default |
+| Sense number suffix | In the project’s **Languages & fonts** settings, enter the text to append to each number. For example, `) ` gives `1) ` and `2) `. Leave it blank for bare numbers, or choose **Reset to default** to restore the usual numbering. |
 | Text line height (multiplier) | Enter a multiple of the font size in Project settings. For example, `1.5` gives a line height of 1.5 em. Clear the field to restore the default. It applies to custom-script text, corpus and phrase text, and document reading and editing. Dictionary HTML, interlinear HTML, and single-document HTML and print/PDF also use it. |
 | Entry image size | Every image is cropped to this pixel size (default 320×240); after changing it, newly imported images use the new size and existing ones are unchanged |
 

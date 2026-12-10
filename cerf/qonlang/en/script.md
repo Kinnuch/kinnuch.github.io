@@ -85,10 +85,16 @@ On the **Script** page, scroll to the bottom of the inspector for the whole scri
 
 In the Aelith inscription example, default spacing is `0.04 em` and the `ᚲ → ᚨ` pair adds `−0.12 em`, bringing those two bases `0.08 em` closer than their original spacing. These settings control the project’s rendered text and preserve both its Unicode characters and the kerning tables of existing font files.
 
-To adjust a group at once, select a glyph in the glyph table. In **Kerning groups**, choose an existing group or choose **New kerning group…** and name it. **Both positions** uses the same group on either side. Enable **Separate first and second groups** to assign different groups according to reading order. Back in **Kerning pairs** for the whole script, either side can be an **Individual glyph** or a group. A glyph–glyph match takes precedence, followed by glyph–group, group–glyph and finally group–group.
+To adjust several glyphs together, select a glyph in the table and choose an existing group in the **Kerning groups** field in the inspector. To create a group, select **New kerning group…**, enter the **Group name** in the field that appears, and choose **Add** or **Cancel**. These controls follow the same layout as the other inspector fields. By default, the group applies to either position. Select **Separate first and second groups** to set **As first glyph** and **As second glyph** independently in reading order. Back in **Kerning pairs** for the whole script, either side can be an **Individual glyph** or a group. A glyph–glyph match takes precedence, followed by glyph–group, group–glyph and finally group–group.
 ### Drawing pad {#glyph-pad}
 
-Choose **Import tracing image** to place a reference beneath your strokes. The image is scaled proportionally, converted to grayscale and shown at 32% opacity. Toggle **Show tracing image** as you compare the reference with your drawing. The reference lasts for the current drawing session. Saving keeps the strokes and outlines you drew. To turn the image itself into a character, use **Import glyph from image** in the glyph table.
+Choose **Import tracing image** to place a reference beneath your strokes. The image is scaled proportionally, converted to grayscale and displayed at 32% opacity.
+
+1. After import, the **Ink** layer stays active so you can start drawing. To align the reference, switch to **Tracing image**. Drag inside the frame to move the image, drag a corner to resize it, or use the round handle above the frame to rotate it. **Lock proportions** is on by default. Turn it off to adjust width and height independently, or hold Shift while dragging a corner to scale proportionally.
+2. For precise alignment, use **Horizontal offset**, **Vertical offset**, **Width (%)**, **Height (%)** and **Rotation (°)**. Positive offsets move the image right or up in font units. Positive angles rotate it clockwise. With the reference selected, the arrow keys move it by 10 font units, or 50 with Shift. **Reset tracing image** restores the original position, size and angle.
+3. Switch back to **Ink** to continue drawing. Turning off **Show tracing image** also returns you to **Ink**. Showing it again restores the position, size and angle you set. Each layer has its own undo and redo history, including undo for **Reset tracing image**.
+
+The reference lasts for the current drawing session. Saving and font export keep only the strokes and outlines you drew. To turn the image itself into a character, choose **Import glyph from image** in the glyph table.
 
 The glyph table, lexicon and corpus display saved drawings through a generated font. Joins and crossings form continuous ink, while enclosed counters stay open. Reopen the drawing pad to edit the original strokes and nodes.
 

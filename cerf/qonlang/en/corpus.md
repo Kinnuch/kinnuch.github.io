@@ -92,6 +92,8 @@ When the deck gets tall and hides the translation and bubbles below, click **Col
 
 ## 2. Automatic analysis {#2-automatic-analysis}
 
+After configuring a model in the desktop analysis settings, manually analyze a sentence to combine its suggestions with local candidates. A proposed split must reproduce the original word. Valid syntax results show the part of speech, dependency label and head under each word.
+
 Different languages can favour different splits. To try particular affixes first, choose the language and their order in [Analysis settings](/cerf/qonlang/en/settings/#analysis-settings).
 
 You can start a new sentence with an opening parenthesis, type the word, then close the parenthesis. A punctuation-only source can be saved. Automatic analysis produces tokens once the source contains tokenizable text.

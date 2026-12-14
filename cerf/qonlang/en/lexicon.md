@@ -19,6 +19,8 @@ Copy or cut one or more selected entries from the toolbar, context menu or with 
 
 ## 1. Sub-pages and modes {#1-sub-pages-and-modes}
 
+In the inspector, kerned script forms and combining marks appear inside the editable field. Click the result to edit the underlying characters. Clear the override to use automatic transliteration again.
+
 - **Entries**: the list plus the inspector.
 - **Statistics** (pick a language in the top bar first): layout and interaction are described in [Common conventions](/cerf/qonlang/en/#common-conventions). It shows the total number of entries; the number and share with a definition / pronunciation / etymology / inflected forms / images / relations; entries that do and don't occur in the corpus; the number of senses; average word length; identical headwords; recent additions. Distributions are by part of speech, tag, initial letter, word length, etymology type, dialect and each dimension (part of speech, tag, initial letter and dimensions are clickable and filter the list); the ranking shows the entries used most in the corpus, and clicking one jumps to it.
 - **Parts of speech & dimensions**: define parts of speech (name, abbreviation, bound paradigms, stem slots, the components of a compound part of speech) and grammatical dimensions (such as "number: singular / plural" or "case: nominative / accusative / locative", each value with a name and abbreviation). All of this is project data; the software presets no terminology.

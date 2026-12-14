@@ -17,6 +17,8 @@ You choose what the symbols in a sound change represent. They can stand for soun
 
 ## 1. Rule sets
 
+In the chain graph, curves show changes and dashed lines connect retained sounds. Mergers and splits sit between their branches. Selecting a correspondence highlights the same pair in the reverse table and traces its path through the graph.
+
 The tab bar at the top lists every rule set in the project; click to switch, and press and drag to reorder. **New rule set** creates an empty one; **Import** reads Yinbianji's three files, Lexicanter pronunciation rules, Zompist SCA² or plain text (see section 6); **Export** saves the current rule set, or saves every rule set as its own `.txt` in a folder. Rename, write notes or delete (undoable) in the inspector.
 
 **Tab groups**: like tab groups in a browser, a group's tabs have a coloured group label in front of them; click the label to collapse or expand the group (a collapsed group still shows the tab you are on, and the label shows how many tabs it holds).

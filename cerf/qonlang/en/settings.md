@@ -13,6 +13,10 @@ The six sections are Project settings, General settings, Analysis settings, MCP 
 
 ## Analysis settings {#analysis-settings}
 
+In the desktop app, enable **Use an external model**, enter the complete Chat Completions endpoint, model name and any required API key, then save. Use HTTPS for a remote service. A local server may use `http://localhost:PORT/v1/chat/completions`. The app stores the key encrypted on this computer. This option is off by default.
+
+Manual analysis sends the current sentence, word forms, and the splits and glosses of up to eight local candidates per word to your chosen service. Analysis while typing stays local. The external weight defaults to 50%. At 0% only local analysis runs. Higher weights favor the model’s segmentation suggestions. Ties keep the local choice. The model can also supply parts of speech, dependency relations and heads. Local results remain available if you cancel or the service fails.
+
 When a supported discrete graphics adapter is detected, **GPU acceleration for segmentation** is enabled automatically. Select **Balance CPU and GPU** to compare timings across several workloads. The result shows how many candidate spans trigger GPU processing. If the CPU is faster across the tested range, analysis stays on the CPU. Cancelling a calibration keeps the previous result. You can run it again after a device or driver change.
 
 With a project open, select a language under **Affix search order**, then check the prefixes, suffixes, infixes or circumfixes you want to try first. Use the arrows to order the selected types. A preferred split needs an attested headword, stem, stored inflected form or root after removing the affix. Confirmed analyses, explicit boundaries and exact whole-word matches still take precedence. Clear the checkboxes to restore the standard order. Each language’s choice is saved in the project.

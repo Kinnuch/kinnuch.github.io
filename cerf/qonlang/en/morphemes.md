@@ -47,7 +47,11 @@ The list only shows morphemes of the current language (with an extra Language co
 
 ## 2. Writing allomorphs
 
-The environment is exactly the environment part of the [rule syntax](/cerf/qonlang/en/sound-changes/#rule-language), where `_` is the morpheme itself: a suffix looks at the end of the stem before it (`V_` after a vowel), a prefix at the start of the stem after it (`_d` before d, `_Vr` before "vowel + r"). `_CC` is **any two** consonants, while `_C1C1` is **the same consonant doubled** (the same number means the same sound). It doesn't matter if the class is written in IPA (`k` in `C`) while the stem is spelled (`c`): the environment is compared against both the spelling and the pronunciation derived from the primary orthography. The **?** next to Allomorphs and **Syntax help** next to the title are always there to look up the notation.
+The environment is exactly the environment part of the [rule syntax](/cerf/qonlang/en/sound-changes/#rule-language), where `_` is the morpheme itself: a suffix looks at the end of the stem before it (`V_` after a vowel), a prefix at the start of the stem after it (`_d` before d, `_Vr` before "vowel + r"). `_CC` is **any two** consonants, while `_C1C1` is **the same consonant doubled** (the same number means the same sound). The **?** next to Allomorphs and **Syntax help** next to the title are always there to look up the notation.
+
+Choose the matching basis separately for each allomorph. **Spelling only** tests the written stem, including when the pronunciation pipeline references the same affix. **IPA only** uses the stored lemma pronunciation or a reading derived from the primary orthography. The pronunciation pipeline tests the current IPA directly. **Either** keeps the previous behavior and is the default for old entries. Grammatical conditions and priority still apply.
+
+For example, if written `y` represents /j/ and `ü` represents /y/, set the suffix `di` with environment `[iyuɛɔa]_` to IPA only and use `id` as its default. The two results are `bapiyid` /bapijid/ and `dubüdi` /dubydi/.
 
 When a suffix has different forms in different environments (vowel harmony, consonant assimilation), don't create several morphemes — write allomorphs under one morpheme:
 

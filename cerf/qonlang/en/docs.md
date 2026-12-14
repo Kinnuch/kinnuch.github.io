@@ -35,7 +35,11 @@ Legacy pages and pages without a directory appear in **Default**. **New folder**
 
 Project links, command-palette results and corpus backlinks reveal a document's actual folder and show its actual path. **Back** restores the previous folder, document and reading view.
 
-The toolbar above the editor inserts common syntax at the cursor: bold, italic, heading, list, `[[ ]]` link, table and code block.
+Choose **Import documents** immediately to the left of **New page**. Select one or more UTF-8 Markdown or HTML files. You can select linked CSS files in the same batch. Review the pages in the inspector, uncheck any to skip and confirm. Imported pages use the current directory and language. Links between files in the same import can point to another page or an anchor.
+
+In **Edit** or **Split**, choose **Embed** and search the project. Lexemes and morphemes link to their records. Sentences and phrases show their content in place. A sound change can show a particular rule, or the forms before and after a test word passes through it. Other targets include languages, phonemes, orthographies, scripts, paradigms and documents. Select a reference in the preview to open its source.
+
+Choose **Superscript** or **Subscript** to change the selected text or to keep typing in that mode. Choose the active button again to return to the baseline. Switching between them changes the mode directly. Both Markdown and HTML support paired `<sup>` and `<sub>` tags.
 
 Set each page's **Body format** in the inspector. Markdown remains the default. **Settings → App → Default format for new documents** can select HTML for future pages created in Documents on this device; existing, imported and example documents are unaffected. Changing a page's format changes its interpretation without rewriting its source; changing back restores the original interpretation.
 
@@ -53,7 +57,7 @@ Set each page's **Body format** in the inspector. Markdown remains the default. 
 | Horizontal rule | `---` |
 | **Project links** | `[[name]]`, `[[prefix:name]]`, `[[prefix:name#sub]]`, each of which can end with `\|displayed text`. See below |
 
-Markdown uses a minimal syntax and displays raw HTML as text. HTML format supports safe text structure such as headings, paragraphs, lists, tables, bold, italic and code. User-supplied CSS, scripts, media, forms, embedded pages and automatically loaded network resources are removed. The input is never executed as a web page; event handlers, styles and forged project navigation attributes are discarded. Ordinary HTTP(S) links open externally only when clicked. HTML text nodes can contain `[[project links]]`; attributes and code do not participate.
+Open **Custom CSS** in the inspector to style this page. Use `body`, element names, classes and IDs, for example `body { font-size: 18px; line-height: 1.7 }`. The preview, HTML and PDF use the page styles. Markdown treats general HTML as text except for the paired superscript and subscript tags. HTML supports headings, lists, tables and project references. Scripts, forms, embedded pages and remote assets are excluded. Ordinary web links open only on a click.
 
 ### Project links {#links}
 
@@ -81,7 +85,7 @@ Sentence links prefer the document's language. When multiple identical sentences
 ## 3. Export
 
 - **Markdown**: the title as a level-one heading; Markdown content is kept as written and HTML content is converted by its basic structure.
-- **HTML**: exports the safe preview with its built-in stylesheet and an escaped title, without user-supplied CSS, scripts or automatically loaded resources.
+- **HTML** exports the formatted body, embedded content and scoped CSS. Scripts and automatically loaded remote resources are excluded.
 - **PDF**: A4; the desktop app writes the file directly, the web version goes through the print dialog.
 
 Single-document HTML and print/PDF use the project’s **Text line height (multiplier)**. Markdown and source-file exports retain the document text.

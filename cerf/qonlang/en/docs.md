@@ -17,6 +17,10 @@ The Docs page holds **Markdown or HTML pages inside the project**: grammar notes
 
 Click **Root directory** in the path to browse folders. The small triangle immediately to its left opens or closes the entire sidebar. The sidebar starts closed. Select a folder to see its contents. Open a sentence, phrase or document to go to its page. Switch between **Icons** and **Details**, and choose tags, creation date, file size and type in **Settings → Root directory**. Size estimates the UTF-8 record data, excluding separate attachments and disk allocation. Older records without a creation date show “—”.
 
+The four filter buttons beside **Icons** and **Details** show **All**, **Corpus**, **Phrasebook** or **Docs**. The default is **All**. Folder counts and sizes in this view follow the filter. All folders remain available, including empty ones.
+
+Open **Folders** in the inspector to browse while keeping the current page in the center. Choose **Page** to edit its details. In the left sidebar, **Recently opened** lists the last 32 pages you visited on this device. Expand **Tags** to find pages across folders. Each page appears under all its tags, or under **Untagged** if it has none. The sidebar shows each page’s tags beside its title.
+
 **Root directory** and `Default` are distinct. The root view lists `Default` alongside top-level folders; open `Default` to see unassigned records. `Default` is not the parent of other top-level folders. Folder counts include sentences, phrases and documents in that folder and every descendant; the root count covers the whole project. Tree arrows expand or collapse a branch without changing its count. Breadcrumbs start at Root directory and let you return through the hierarchy.
 
 `Default` cannot contain folders. Create, move or paste folders in Root directory, or drag them onto its root icon. Records can still be dropped into `Default`. Pasting records without folders at the root opens `Default` to show where they landed.
@@ -26,6 +30,17 @@ Right-click a folder or record to **Copy**, **Cut** or **Paste**. Selected recor
 ## 1. Layout
 
 The left column lists pages in nested folders (the current language's pages plus pages for the whole project), and the middle is the editor, with three views: **Edit**, **Split** (editor on the left, preview on the right) and **Preview**. Doc pages open in Preview by default, and a new page opens straight in Edit. The top-bar search finds titles or content across folders and shows each result's directory. The inspector sets the title, language, folder, tags and export. Enter document tags here to show them in the shared directory’s Details view.
+
+### Visual and Source modes {#editing-modes}
+
+In **Visual**, select text and use the toolbar to see the result in place. Choose **Source** to edit the markup. Both modes use the same document and preserve its Markdown or HTML format. The editor starts in Visual mode and remembers your choice.
+
+- **Headings and paragraphs**. Choose one of six heading levels, bulleted or numbered lists, or a code block. Select text to change its weight, style, font, size, color or highlight.
+- **Tables**. Move over the grid and click to choose a size, or type the dimensions. The row count includes the header. Headers and borders start enabled. A table can have up to 500 rows, 100 columns and 10,000 cells in total. Place the caret in a cell or select a rectangle, then choose the table icon to align text, toggle borders, insert or remove rows and columns, or merge and split cells. Merging cannot cross the header boundary or cut through an existing merged cell.
+- **Images and formulas**. Choose a PNG, JPEG, GIF or WebP file up to 8 MB. The image is stored in the project. For math, enter a TeX expression such as `x^2 + y^2`, check the preview and confirm. Formulas render offline.
+- **Links and embeds**. Use the chain icon for project or web links. Embed can display an entire sentence in the document. Hover over an embedded lexeme or morpheme to see its card. After opening a record from the preview, use **Back** to return to the same reading position.
+
+Use [Theme → Document toolbar](/cerf/qonlang/en/skin/#document-toolbar) to reorder or hide buttons. The inspector button in the top right keeps the same open or closed state across modules.
 
 In split view, scroll the preview to the passage you want to consult. It keeps its position as you edit the source on the left. Links in the preview inherit the surrounding heading or paragraph’s font, size and weight.
 
@@ -47,7 +62,7 @@ Set each page's **Body format** in the inspector. Markdown remains the default. 
 
 | Syntax | How to write it |
 |---|---|
-| Headings | `#` to `#####` |
+| Headings | `#` to `######` |
 | Lists | `- item`, `1. item` |
 | Quotes | `> text` |
 | Code blocks | Surrounded by three backticks |
@@ -57,7 +72,7 @@ Set each page's **Body format** in the inspector. Markdown remains the default. 
 | Horizontal rule | `---` |
 | **Project links** | `[[name]]`, `[[prefix:name]]`, `[[prefix:name#sub]]`, each of which can end with `\|displayed text`. See below |
 
-Open **Custom CSS** in the inspector to style this page. Use `body`, element names, classes and IDs, for example `body { font-size: 18px; line-height: 1.7 }`. The preview, HTML and PDF use the page styles. Markdown treats general HTML as text except for the paired superscript and subscript tags. HTML supports headings, lists, tables and project references. Scripts, forms, embedded pages and remote assets are excluded. Ordinary web links open only on a click.
+Enter styles in the **Custom CSS** field in the inspector. Use `body`, element names, classes and IDs, for example `body { font-size: 18px; line-height: 1.7 }`. Visual mode, the preview, HTML and PDF use the page styles. Markdown supports the limited HTML used by the toolbar for text styling, tables, embedded images and formulas. HTML supports headings, lists, tables and project references. Scripts, forms, embedded pages and remote assets are excluded. Ordinary web links open only on a click.
 
 ### Project links {#links}
 
@@ -78,7 +93,7 @@ Prefixes are accepted **in both languages** (`[[语素:-lAr]]` is the same as `[
 
 Clicking jumps to that module and highlights the entry. A link that resolves to nothing is drawn with a dashed underline, and hovering it says which kind was not found (when the name matches but the part after `#` doesn't, it still links to the parent).
 
-The **Insert link** button on the toolbar saves you remembering the syntax: pick a kind, search the name, press Enter. Rule sets list their stages and paradigms list their slots alongside.
+Click the chain icon, choose **Project link**, select a kind, search for the name and press Enter. Rule sets list their stages and paradigms list their slots alongside.
 
 Sentence links prefer the document's language. When multiple identical sentences remain at the same level, no arbitrary target is chosen; set the document's language correctly. **Documents mentioning this sentence** in the corpus inspector links back to the document and scrolls to and highlights the mention in Preview. Multiple documents have separate titles and language labels. Plain text is listed as **Complete sentence** when a full paragraph, paired quotation marks or an HTML `<q>` element contains the exact original: at least eight characters, with word spacing, final sentence punctuation or a sufficiently long Han-script sentence. For example, `We use “ilenler kasoda jatdu.” here` and HTML `<p>We use <q>ilenler kasoda jatdu.</q> here</p>` both match the complete quoted sentence. Curly or straight quotation marks, Japanese corner quotation marks and `«…»` are supported. Short words, code, HTML attributes and merely similar substrings are excluded. Use `[[sentence:original text]]` for a reliable explicit link, including short sentences.
 

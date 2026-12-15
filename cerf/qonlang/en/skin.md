@@ -78,6 +78,12 @@ The look of the read-only entry card in the lexicon's inspector is set here, and
 - **Preview**: the preview in the inspector on the right contains a real entry card (using the word in the project with the most complete senses, etymology, inflected forms, relations and so on; a built-in sample when the project has no entries yet), so changes to size and order are visible immediately. Hovering a row on the left draws a dashed outline around that block in the preview card (no outline if this word has nothing in that block), and the preview card scrolls into view when you start dragging or moving a slider.
 - Your own **inspector modules** are not in this list — they follow the senses and etymology according to their own **position** setting (see [Lexicon](/cerf/qonlang/en/lexicon/)). Hiding senses or etymology leaves these independent modules in their original positions. Images also remain independent; hiding the headword gives the first image its own space so it does not overlap other content.
 
+## Document toolbar {#document-toolbar}
+
+Choose **Document toolbar** between **Entry card** and **Font library**. Drag a tool or use its arrows to move it. Clear **Show** to hide a button. The preview above the list reflects each change. Reset restores the original order and visibility.
+
+These preferences apply on this device in both Visual and Source modes. Existing images, formulas and tables remain visible when their buttons are hidden.
+
 ## 6. Font library
 
 A built-in catalogue of 31 fonts that are **free for commercial use** (OFL / Apache), each downloadable to the data folder with one click (they remain after restarting). Each one carries a **preview** line: Latin fonts show `The quick brown fox jumps over the lazy dog`, CJK fonts add four dense Han characters after it, scripts with no Latin glyphs (runes, Old Turkic) show the same sentence transliterated into them, and symbol fonts show a row of common symbols. **That line is always drawn in the font itself** — a small subset of every catalogue font (just the characters this preview line uses, a few KB each) ships with the app, so you see what a font really looks like before downloading it; once installed, the full font takes over. Fonts with a common Chinese name carry it in grey under the English one.

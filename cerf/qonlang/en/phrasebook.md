@@ -25,7 +25,13 @@ Select a phrase to switch between **Phrase** and **Folders** in the inspector. B
 
 `Default` cannot contain folders. Create, move or paste folders in Root directory, or drag them onto its root icon. Records can still be dropped into `Default`. Pasting records without folders at the root opens `Default` to show where they landed.
 
-Right-click a folder or record to **Copy**, **Cut** or **Paste**. Selected records also use the page toolbar and `Ctrl/⌘+C`, `Ctrl/⌘+X` and `Ctrl/⌘+V`. Copying a folder includes its subtree and all three record types; pasted copies receive new IDs while retaining their analyses and existing lexeme/morpheme references. Cut moves the original objects only after a successful paste, so cancellation or failure leaves them intact. Whole-record clipboard operations stay within the current open project session. Copy again after reopening the project or restarting the app. Copy, cut and paste follow focus between the central list and the folder inspector. Selected text still uses normal text editing. Read-only projects cannot change folders or records.
+**Select several items in the inspector.** Click checkboxes, Ctrl-click (⌘-click on macOS) to toggle individual items, or Shift-click to select a range. Drag from empty space with the left mouse button to draw a selection rectangle. Drag toward an edge to scroll. Ctrl/⌘+A selects all items at this level under the current filter, including those below the viewport. Esc clears the selection. The built-in `Default` folder cannot be selected.
+
+Right-click the selection or use the toolbar above it to copy, cut, paste, move, export or delete. You can select folders, sentences, phrases and documents together. Moving or deleting a batch can be undone in one step. Deleting a folder moves unselected contents up one level. Only records you explicitly select are deleted.
+
+Choose **Export selected** to save one JSON file or **Separate files**. Folder exports include the full subtree, regardless of the current filter. Separate files go into a new directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each page has an HTML file. Markdown pages also include their source and any associated CSS. A mixed JSON export is a directory snapshot. JSON containing only sentences or only phrases uses the corresponding module’s import format.
+
+Copy, cut and paste follow the focused area. Record clipboard operations stay within the open project session. To paste after reopening a project or restarting the app, copy the items again. Text selection and editing work as usual. Read-only projects cannot change records.
 
 ## 1. Layout
 

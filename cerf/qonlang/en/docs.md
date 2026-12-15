@@ -25,7 +25,13 @@ Open **Folders** in the inspector to browse while keeping the current page in th
 
 `Default` cannot contain folders. Create, move or paste folders in Root directory, or drag them onto its root icon. Records can still be dropped into `Default`. Pasting records without folders at the root opens `Default` to show where they landed.
 
-Right-click a folder or record to **Copy**, **Cut** or **Paste**. Selected records also use the page toolbar and `Ctrl/⌘+C`, `Ctrl/⌘+X` and `Ctrl/⌘+V`. Copying a folder includes its subtree and all three record types; pasted copies receive new IDs while retaining their analyses and existing lexeme/morpheme references. Cut moves the original objects only after a successful paste, so cancellation or failure leaves them intact. Whole-record clipboard operations stay within the current open project session. Copy again after reopening the project or restarting the app. Copy, cut and paste follow focus between the central list and the folder inspector. Selected text still uses normal text editing. Read-only projects cannot change folders or records.
+**Select several items in the inspector.** Click checkboxes, Ctrl-click (⌘-click on macOS) to toggle individual items, or Shift-click to select a range. Drag from empty space with the left mouse button to draw a selection rectangle. Drag toward an edge to scroll. Ctrl/⌘+A selects all items at this level under the current filter, including those below the viewport. Esc clears the selection. The built-in `Default` folder cannot be selected.
+
+Right-click the selection or use the toolbar above it to copy, cut, paste, move, export or delete. You can select folders, sentences, phrases and documents together. Moving or deleting a batch can be undone in one step. Deleting a folder moves unselected contents up one level. Only records you explicitly select are deleted.
+
+Choose **Export selected** to save one JSON file or **Separate files**. Folder exports include the full subtree, regardless of the current filter. Separate files go into a new directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each page has an HTML file. Markdown pages also include their source and any associated CSS. A mixed JSON export is a directory snapshot. JSON containing only sentences or only phrases uses the corresponding module’s import format.
+
+Copy, cut and paste follow the focused area. Record clipboard operations stay within the open project session. To paste after reopening a project or restarting the app, copy the items again. Text selection and editing work as usual. Read-only projects cannot change records.
 
 ## 1. Layout
 
@@ -50,7 +56,9 @@ Legacy pages and pages without a directory appear in **Default**. **New folder**
 
 Project links, command-palette results and corpus backlinks reveal a document's actual folder and show its actual path. **Back** restores the previous folder, document and reading view.
 
-Choose **Import documents** immediately to the left of **New page**. Select one or more UTF-8 Markdown or HTML files. You can select linked CSS files in the same batch. Review the pages in the inspector, uncheck any to skip and confirm. Imported pages use the current directory and language. Links between files in the same import can point to another page or an anchor.
+Choose **Import documents** immediately to the left of **New page**. Select one or more UTF-8 Markdown or HTML files. You can select linked CSS files in the same batch. Review the pages in the inspector, uncheck any to skip and confirm. Imported pages use the current directory and language. Links between files in the same import can point to another page or an anchor. When you select multiple files, a progress bar shows the number processed, including CSS files and unreadable files. Canceling discards the entire preview batch. The project changes only when you confirm.
+
+To reopen HTML exported by Qonlang 1.3.0 or later, select the original exported file. The importer restores page CSS, classes, anchors, relative links and supported embedded fonts. Links to project records work when their targets exist in the destination project. If you already imported a file with incorrect formatting in 1.3.0, import the original HTML again and compare the two pages before removing the old copy.
 
 In **Edit** or **Split**, choose **Embed** and search the project. Lexemes and morphemes link to their records. Sentences and phrases show their content in place. A sound change can show a particular rule, or the forms before and after a test word passes through it. Other targets include languages, phonemes, orthographies, scripts, paradigms and documents. Select a reference in the preview to open its source.
 
@@ -71,6 +79,10 @@ Set each page's **Body format** in the inspector. Markdown remains the default. 
 | Links | `[text](https://…)`, opened in the external browser |
 | Horizontal rule | `---` |
 | **Project links** | `[[name]]`, `[[prefix:name]]`, `[[prefix:name#sub]]`, each of which can end with `\|displayed text`. See below |
+
+### Page style {#page-style}
+
+In the page inspector, choose **Page style** to preview Classic book, Research paper, Ruled notebook, Technical manual, Modern magazine or Night reading on the current page. Select **Apply** to save it. The original CSS remains available. Choose **No template** to restore it, or use the code button to convert the template to editable CSS. Once converted, the CSS is part of your custom styles.
 
 Enter styles in the **Custom CSS** field in the inspector. Use `body`, element names, classes and IDs, for example `body { font-size: 18px; line-height: 1.7 }`. Visual mode, the preview, HTML and PDF use the page styles. Markdown supports the limited HTML used by the toolbar for text styling, tables, embedded images and formulas. HTML supports headings, lists, tables and project references. Scripts, forms, embedded pages and remote assets are excluded. Ordinary web links open only on a click.
 

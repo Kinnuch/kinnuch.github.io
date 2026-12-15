@@ -62,11 +62,15 @@ To reopen HTML exported by Qonlang 1.3.0 or later, select the original exported 
 
 In **Edit** or **Split**, choose **Embed** and search the project. Lexemes and morphemes link to their records. Sentences and phrases show their content in place. A sound change can show a particular rule, or the forms before and after a test word passes through it. Other targets include languages, phonemes, orthographies, scripts, paradigms and documents. Select a reference in the preview to open its source.
 
-Choose **Superscript** or **Subscript** to change the selected text or to keep typing in that mode. Choose the active button again to return to the baseline. Switching between them changes the mode directly. Both Markdown and HTML support paired `<sup>` and `<sub>` tags.
+Choose **Superscript** or **Subscript** to change the selected text or to keep typing in that mode. Choose the active button again to return to the baseline. Switching between them changes the mode directly. The toolbar writes `x^2^` and `H~2~O` in Markdown, and `x<sup>2</sup>` and `H<sub>2</sub>O` in HTML.
 
 Set each page's **Body format** in the inspector. Markdown remains the default. **Settings → App → Default format for new documents** can select HTML for future pages created in Documents on this device; existing, imported and example documents are unaffected. Changing a page's format changes its interpretation without rewriting its source; changing back restores the original interpretation.
 
 ## 2. Supported syntax
+
+In both **Visual** and **Source**, the toolbar follows the page’s **Body format**. A new Markdown table uses pipes (`|`). An HTML table uses `<table>`, `<tr>` and cells. Opening an older page does not rewrite its source. Existing HTML tables in Markdown pages can still be previewed.
+
+The following examples apply to Markdown pages.
 
 | Syntax | How to write it |
 |---|---|
@@ -80,11 +84,30 @@ Set each page's **Body format** in the inspector. Markdown remains the default. 
 | Horizontal rule | `---` |
 | **Project links** | `[[name]]`, `[[prefix:name]]`, `[[prefix:name#sub]]`, each of which can end with `\|displayed text`. See below |
 
+### Markdown tables {#markdown-tables}
+
+If a table disappeared in Preview in version 1.3.1, check **Source** first. If its rows are still there, open the page in 1.3.2 or later and switch to **Preview**. You can scroll through the full table without retyping it.
+
+For a two-column table, paste the following into **Source** and choose **Split** or **Preview**. The first and last pipes on each line are optional when a separator row follows the header.
+
+```text
+Column | Example
+:--- | ---:
+A | 1
+B | 2
+```
+
+In Markdown, alignment applies to the whole column. Use `:---` for left, `:---:` for center and `---:` for right. To show a literal pipe inside a cell, type `\|`. Leave a blank line between a table and the next paragraph or table. HTML lets you align individual cells.
+
+**Qonlang extensions.** The toolbar uses `[text]{style="color:#087d74"}` for text styling and `$x^2$` for math. It stores images as `![description](data:…)` and uses double brackets for project links and embeds. Turning off the header or borders adds an attribute line such as `{: .no-header .no-border }` below the table. A merged cell can look like `[A]{colspan=2}`, with the covered cell left empty.
+
+Other Markdown readers may display some extensions as plain text. Export HTML or PDF when you want to share the formatted page.
+
 ### Page style {#page-style}
 
 In the page inspector, choose **Page style** to preview Classic book, Research paper, Ruled notebook, Technical manual, Modern magazine or Night reading on the current page. Select **Apply** to save it. The original CSS remains available. Choose **No template** to restore it, or use the code button to convert the template to editable CSS. Once converted, the CSS is part of your custom styles.
 
-Enter styles in the **Custom CSS** field in the inspector. Use `body`, element names, classes and IDs, for example `body { font-size: 18px; line-height: 1.7 }`. Visual mode, the preview, HTML and PDF use the page styles. Markdown supports the limited HTML used by the toolbar for text styling, tables, embedded images and formulas. HTML supports headings, lists, tables and project references. Scripts, forms, embedded pages and remote assets are excluded. Ordinary web links open only on a click.
+Enter styles in the **Custom CSS** field in the inspector. Use `body`, element names, classes and IDs, for example `body { font-size: 18px; line-height: 1.7 }`. Visual mode, the preview, HTML and PDF use the page styles. On HTML pages the toolbar uses HTML tags, including `<span style="…">`, `<img>`, `<a href="…">`, `<span data-qon-formula="…">` and `<a data-qon-inline="…">` for project links and embeds. Scripts, forms, embedded pages and remote assets are excluded. Ordinary web links open only on a click.
 
 ### Project links {#links}
 

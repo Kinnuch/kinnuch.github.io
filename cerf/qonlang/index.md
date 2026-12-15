@@ -39,16 +39,16 @@ description: 千语集（Qonlang）是给所有造语者的桌面工作台：词
 | 语言 | 语系树、每门语言的基本信息、方言 | [语言](/cerf/qonlang/languages/) |
 | 音系 | 音位表、音类、正字法转写、音节与韵律、配列与造词 | [音系](/cerf/qonlang/phonology/) |
 | 文字 | 自定义书写系统：字形表、字体、转写→文字映射、括号处理、竖排 | [文字](/cerf/qonlang/script/) · [附标与 RIME 入门](/cerf/qonlang/script/#script-starter) |
-| 音变 | 规则集、阶段快照、测试台、整库演化 | [音变](/cerf/qonlang/sound-changes/) |
+| 音变 | 规则集、阶段快照、音变链图和双向对照、测试台、整库演化 | [音变](/cerf/qonlang/sound-changes/) |
 | 语素 | 词根、词缀、附着词、异体形、统计 | [语素](/cerf/qonlang/morphemes/) |
 | 词库 | 词条、义项、词源、关系图、统计、CSV / Lexicanter 导入、词典导出 | [词库](/cerf/qonlang/lexicon/) |
 | 构形 | 语法维度、槽位、流水线生成器、推导一致性检查、项目一致性 | [构形](/cerf/qonlang/paradigms/) |
-| 语料 | 例句、自动 gloss、行间编辑器、查重合并、统计、导出 | [语料](/cerf/qonlang/corpus/) |
-| 短语 | 分类短语、变体、发音 | [短语](/cerf/qonlang/phrasebook/) |
-| 文档 | 项目内 Markdown 页面 | [文档](/cerf/qonlang/docs/) |
-| 主题 | 配色预设、字体槽、字体库 | [主题](/cerf/qonlang/skin/) |
+| 语料 | 例句、自动 gloss、行间编辑器、文件夹检视器、查重合并、统计、导出 | [语料](/cerf/qonlang/corpus/) |
+| 短语 | 分类短语、变体、发音、文件夹检视器 | [短语](/cerf/qonlang/phrasebook/) |
+| 文档 | Markdown 和 HTML 的可视化与源码编辑、导入、嵌入和排版 | [文档](/cerf/qonlang/docs/) |
+| 主题 | 配色预设、字体槽、词条卡、文档工具栏、字体库 | [主题](/cerf/qonlang/skin/) |
 | 字符 | IPA 字符面板与附标组合 | [字符面板](/cerf/qonlang/chars/) |
-| 设置 | 界面语言、主题、自动保存、项目设置、导出文件夹 | [设置](/cerf/qonlang/settings/) |
+| 设置 | 界面语言、主题、自动保存、外部模型分析、项目设置、导出文件夹 | [设置](/cerf/qonlang/settings/) |
 | 插件与 MCP | 给千语集写插件；自带的「界面翻译」把界面翻成自己的语言；让 Claude 这类 LLM 客户端接进来 | [插件与 MCP](/cerf/qonlang/extending/) |
 
 ## 一张图看懂模块之间的联动

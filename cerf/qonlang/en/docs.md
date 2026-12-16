@@ -15,7 +15,7 @@ The Docs page holds **Markdown or HTML pages inside the project**: grammar notes
 
 **Project-wide folders**: Corpus, Phrasebook and Docs now share one nested folder tree. Creating, renaming or moving a folder on one page updates the same directory on the other two. Existing corpus and document folders retain their contents and hierarchy; unassigned records appear in `Default`. Conflicting legacy folder names receive a number rather than being merged. Moving a record does not change its language.
 
-In Corpus, Phrasebook or Docs, click **Root directory** in the path to browse folders in the right inspector. The small triangle immediately to its left opens or closes the entire sidebar. The sidebar starts closed. Select a folder to see its contents. Open a sentence, phrase or document to go to its page. Switch between **Icons** and **Details**, and choose tags, creation date, file size and type in **Settings → Root directory**. Size estimates the UTF-8 record data, excluding separate attachments and disk allocation. Older records without a creation date show “—”.
+In Corpus, Phrasebook or Docs, click **Root directory** in the path to browse folders in the right inspector. The small triangle immediately to its left opens or closes the entire sidebar. The sidebar starts closed. Select a folder to see its contents. Open a sentence, phrase or document to go to its page. Switch between **Icons** and **Details**, and choose tags, creation date, file size and type in **Settings → Root directory**. Size estimates the UTF-8 record data, excluding separate attachments and disk allocation. Older records without a creation date show “—”. The batch toolbar stays directly below the inspector title as you scroll.
 
 The four filter buttons beside **Icons** and **Details** show **All**, **Corpus**, **Phrasebook** or **Docs**. The default is **All**. Folder counts and sizes in this view follow the filter. All folders remain available, including empty ones.
 
@@ -109,7 +109,31 @@ In the page inspector, choose **Page style** to preview Classic book, Research p
 
 Enter styles in the **Custom CSS** field in the inspector. Use `body`, element names, classes and IDs, for example `body { font-size: 18px; line-height: 1.7 }`. Visual mode, the preview, HTML and PDF use the page styles. On HTML pages the toolbar uses HTML tags, including `<span style="…">`, `<img>`, `<a href="…">`, `<span data-qon-formula="…">` and `<a data-qon-inline="…">` for project links and embeds. Scripts, forms, embedded pages and remote assets are excluded. Ordinary web links open only on a click.
 
+### Headings and bookmarks {#document-targets}
+
+Select the text readers should click and choose **Link to a heading or bookmark**. Keep **This document** as the destination or choose another document. Search for a heading, select it and confirm. Folder and language help distinguish documents with the same title. Repeated headings show their individual addresses. If you leave the link text blank, Qonlang uses the destination name.
+
+To point inside a paragraph, place the caret there and choose **Insert bookmark**. Give it a unique name such as `document-targets`. Go back to the starting passage and link to that bookmark. A named bookmark also gives you a fixed address if you plan to rename a heading.
+
+Click link text in Preview, Visual or Source mode to follow it. To edit the label, hold Alt (Option on Mac) and click, or drag to select text. Clicking an address or tag attribute in Source mode just positions the caret. You can also place the caret inside a link and press Alt + Enter to open it. **Back** returns to the passage you were reading. When switching between Edit, Split and Preview, Qonlang tries to keep the same passage in view.
+
+In Markdown, `[]{#document-targets}` creates a bookmark and `[See example](#document-targets)` links to it. A heading can also end in `{#document-targets}`. HTML supports `<h2 id="document-targets">Example</h2>` and `<a href="#document-targets">See example</a>`. Cross-document links store a document ID and require a project that contains the destination.
+
+### Footnotes and sidenotes {#document-notes}
+
+Place the caret after the passage, choose **Footnote** or **Sidenote**, enter your explanation and confirm. In Preview, click a footnote number to go to the end of the document, then click the return arrow to go back to the passage. Sidenotes appear beside the text and flow with it in narrow windows. In Visual mode, raised footnote labels and sidenote labels with a colored edge identify the note type even when their numbers match. Hover over a marker or use Tab to focus it and read the note. Press Escape to close the preview. Click the marker or press Enter to edit or delete the note.
+
+In Markdown, use `[^1]` in the text and put `[^1]: Further explanation` on its own line. For a sidenote, use `[^side-1]` and `[^side-1]: Note in the margin`. Match each reference to its definition. On HTML pages, the toolbar writes inline elements with `data-qon-note` and `data-note-id` attributes.
+
+### Project scripts in documents {#document-scripts}
+
+Select a passage and choose **Font**. The top of the list shows the project's scripts and their languages. Select a script to apply the same mapping rules as the lexicon, including extra rules before automatic glyph mapping. When several scripts share a font, select the script by name. For older documents that specify only a typeface, Qonlang prefers a unique match in the current language.
+
+Source mode keeps the original spelling. You can edit that spelling directly in Visual mode. The mapped text returns when you leave the editing area. Code and formulas stay unchanged. Copying text gives you the original spelling. An HTML export keeps both the displayed glyphs and the original spelling for re-import.
+
 ### Project links {#links}
+
+The **Insert link** picker stores the record ID, so the link survives a rename. Older and handwritten links use names and prefer the document language. If several records match, choose the intended record again with **Insert link**.
 
 Without a prefix a name is looked up as a **lexeme** first, as before (so existing pages keep working), then as a morpheme, doc page, phrase, sentence, language, paradigm, rule set and script. With a prefix only that kind is searched:
 

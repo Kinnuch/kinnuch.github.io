@@ -171,25 +171,124 @@ MCP（Model Context Protocol）是 LLM 客户端接外部工具的通用协议�
 
 工具查的是**眼下打开的那个项目**——换项目不用改配置。设置页下方有「最近的调用」，LLM 做过什么一目了然。
 
-### 九个工具 {#mcp-tools}
+### 128 个内置工具 {#mcp-tools}
 
-| 工具 | 做什么 | 主要参数 |
+从 1.3.4 起，千语集桌面版提供 **128 个内置 MCP 工具**，其中 68 个用于读取或试算，60 个用于写入、执行操作或访问需确认的信息。原有 9 个工具的名称和调用方式保留。更新后如果客户端仍显示旧清单，请重启千语集，并让客户端重新连接或刷新工具列表。
+
+在「设置 → MCP → 工具清单」搜索工具名称或用途，可以筛选「读取与试算」「操作与写入」「始终确认」。不用自己写参数，可以这样告诉 AI：
+
+> 先查当前工程，找出没有释义的词。只列出结果，不要修改。
+>
+> 在文档中查找这个词出现的段落，再给我看添加旁注的方案。
+>
+> 把两篇文档复制到指定文件夹。先告诉我会复制哪些内容，等我确认再执行。
+
+| 模块 | 可以做什么 | 工具名称 |
 |---|---|---|
-| `project_info` | 项目概况：语言（各自多少词条、正字法、文字、方言）、词类、语法维度、音变与构形 | — |
-| `search_lexicon` | 按[搜索语法](/cerf/qonlang/#通用操作习惯)找词条 | `query`、`languageId`、`limit` |
-| `get_entry` | 一条词条的全部：义项、词干、屈折形、发音、词源、关系、标签 | `id` 或 `lemma` |
-| `run_sound_changes` | 跑一套音变，给出逐阶段的形式 | `words`、`ruleSetId` 或 `ruleSetName`、`fromStage`、`toStage` |
-| `gloss_sentence` | 分词 + 逐词 gloss（不写进语料） | `text`、`languageId` |
-| `derive_forms` | 按构形推出全部槽位（含推导轨迹，不写回词条） | `lexemeId` 或 `lemma`、`paradigmId` |
-| `add_entry` ✎ | 新建词条 | `lemma`、`definition`、`languageId`、`pos`、`tags` |
-| `update_entry` ✎ | 改词条（只改传了的字段） | `id`、`lemma`、`definition`、`tags`、`notes` |
-| `add_sentence` ✎ | 加一句语料并自动分析 | `text`、`translation`、`source` |
+| 工程与窗口 | 查看状态和最近工程，新建、打开、保存、关闭、写恢复快照、撤销、重做，或切换模块并定位记录。 | `workspace_status`、`list_recent_projects`、`open_project`、`create_project`、`save_project`、`close_project`、`snapshot_project`、`undo`、`redo`、`navigate` |
+| 应用偏好与学习包 | 设置主题、字符收藏、文档工具栏、课程、级别和学习包显示项。导出工程、学习包或单篇文档时由你选择存放位置。 | `get_preferences`、`update_preferences`、`get_study_settings`、`update_study_settings`、`export_project` |
+| 查询与批量操作 | 查看字段与引用。按 ID 读取、添加、修改、删除或排序，预演一批操作后再提交。 | `list_collections`、`describe_collection`、`record_references`、`get_project_settings`、`update_project_settings`、`preview_changes`、`apply_changes`、`list_records`、`get_record`、`create_record`、`update_record`、`delete_record`、`reorder_record` |
+| 词库与词源 | 查词和附例，管理词条、词源、词间关系及义项关联。修改高级字段请用 update_record。 | `project_info`、`search_lexicon`、`get_entry`、`add_entry`、`update_entry`、`delete_entry`、`find_entry_examples`、`get_entry_graph`、`compare_related_entries`、`get_entry_etymology`、`set_entry_sources`、`set_entry_relation`、`set_sense_example` |
+| 语言与音系 | 编辑语言、转换拼写和 IPA、分析音节重音和声调、检查配列、生成候选词、批量计算发音。 | `list_languages`、`get_language`、`add_language`、`update_language`、`delete_language`、`convert_orthography`、`analyze_phonology`、`analyze_tones`、`check_phonotactics`、`generate_words`、`preview_pronunciations`、`apply_pronunciations` |
+| 音变与演化 | 管理规则集，检查或转换规则，比较修改前后结果，查看各阶段对应，向目标语言生成词条。 | `list_rule_sets`、`get_rule_set`、`add_rule_set`、`update_rule_set`、`delete_rule_set`、`validate_sound_rules`、`convert_sound_rules`、`run_sound_changes`、`preview_sound_changes`、`sound_chain`、`preview_evolution`、`apply_evolution` |
+| 语素与构形 | 编辑异体形、构形和生成步骤。试算、核对手填词形、反推或批量写回。 | `list_morphemes`、`get_morpheme`、`add_morpheme`、`update_morpheme`、`delete_morpheme`、`list_paradigms`、`get_paradigm`、`add_paradigm`、`update_paradigm`、`delete_paradigm`、`derive_forms`、`preview_paradigm`、`apply_paradigm`、`reconcile_paradigm`、`reverse_derive` |
+| 文字与字形 | 管理文字、试写和查看映射。字形、附标、笔画、字偶与部件可按集合编辑。字体分块返回。 | `list_scripts`、`get_script`、`add_script`、`update_script`、`delete_script`、`transcribe_script`、`glyph_mapping`、`export_script_font` |
+| 语料、短语和译文工作台 | 查询和编辑原文、译文及词块，切换分析、手动拆词、逐条或批量确认。工作台按已有数据给出候选与拼接草稿，需自行核对语法。 | `list_sentences`、`get_sentence`、`add_sentence`、`update_sentence`、`delete_sentence`、`list_phrases`、`get_phrase`、`add_phrase`、`update_phrase`、`delete_phrase`、`search_corpus`、`search_phrases`、`gloss_sentence`、`get_text_analysis`、`preview_reanalysis`、`reanalyze_texts`、`set_token_analysis`、`confirm_text_analysis`、`compare_sentences`、`translation_workbench` |
+| 文档 | 管理正文、格式与 CSS，查找段落和引用，插入标题链接、标记、脚注与旁注。 | `list_documents`、`get_document`、`add_document`、`update_document`、`delete_document`、`inspect_document`、`preview_document`、`list_document_targets`、`edit_document_range`、`insert_document_reference`、`insert_document_anchor`、`edit_document_note` |
+| 目录、导入与统计 | 浏览、复制或移动目录与记录，预览和提交导入、分批导出、查看统计、数据质量与同源对照。 | `browse_directory`、`manage_directory`、`preview_import`、`import_data`、`export_data`、`language_stats`、`check_data`、`compare_cognates` |
 
-带 ✎ 的会改项目。语言、音变、构形这些参数**填 id、名字、缩写都认**；找不到时工具会把项目里有哪些列出来。
+### 查看和编辑工程数据 {#mcp-records}
+
+先调用 `workspace_status` 查看当前窗口，再用 `project_info`、`list_collections` 取得工程、语言和集合信息。`describe_collection` 接受集合名，返回创建时的必填字段、默认值和嵌套格式。工程资料、工程设置另用 `meta` 和 `settings` 查询。
+
+34 个可管理集合按用途分组如下。
+
+- 语言与音系　`languages`、`languageGroups`、`stages`、`dialects`、`phonemes`、`classes`、`features`、`digraphs`、`orthographies`、`tones`、`pitchPatterns`、`clusterSplits`。
+- 文字　`scripts`、`glyphs`、`components`、`glyphPresets`。
+- 词库、语素、音变与构形　`lexemes`、`senses`、`images`、`posList`、`categories`、`categoryValues`、`customFields`、`morphemes`、`morphemeSlots`、`ruleSets`、`paradigms`、`variants`。
+- 内容与导出　`sentences`、`phrasebook`、`docs`、`folders`、`abbreviations`、`exportTemplates`。
+
+通用工具使用 `collection` 选择集合。新建子记录要传 `ownerId`，例如新建字形时传所属文字的 ID。使用 `id` 定位记录，缩写表用 `abbr`，多合字母用 `from`。查询列表可传 `offset` 和 `limit`，按返回的 `nextOffset` 翻页。读取长文档、字形或大字段时，若返回 `chunk`，按下一偏移量拼接，再根据 `encoding` 读取纯文本或解析 JSON。
+
+新建和修改记录时，`data` 里只写要改的字段。多语言文本按语言代码填写，例如 `{"zh":"说明","en":"Description"}`。对象默认逐层合并，数组整体替换。用 `replaceFields` 指定需要整体替换的对象字段，`unset` 删除可选字段。词条高级字段可通过 `update_record` 修改。源代码定位和分片按 UTF-16 代码单元计数。
+
+### 批量预演与提交 {#mcp-batch}
+
+下面的示例先新建文件夹，再把新文档放进去。把参数交给 `preview_changes` 即可预演，工程不会改变。
+
+```json
+{
+  "operations": [
+    {
+      "action": "create",
+      "collection": "folders",
+      "as": "folder",
+      "data": {
+        "name": "语法笔记"
+      }
+    },
+    {
+      "action": "create",
+      "collection": "docs",
+      "data": {
+        "title": "音系入门",
+        "format": "markdown",
+        "markdown": "## 音位表",
+        "folderId": {
+          "$ref": "folder"
+        }
+      }
+    }
+  ]
+}
+```
+
+核对后，将相同的 `operations` 连同返回的 `projectId`、`revision` 交给 `apply_changes`。可在同一批中用 `as` 和 `$ref` 引用新建的记录，预演时的临时 ID 不供后续批次使用。每批最多 100 项，其中一项失败则整批不写入。写入后可以一次撤销。
+
+删除前可用 `record_references` 检查引用。默认拒绝删除有引用的记录。明确选用 `onReferences: "detach"` 时可解除部分关联，仍无法清理的关联会阻止操作。文档中可能保留失效链接。删除文件夹会把未删除的内容移到上级。
+
+用 `browse_directory` 预演复制或移动，传入 `action`、`items` 和 `targetFolderId`。确认后把原参数和返回的工程 ID、版本交给 `manage_directory`。详情见[文档 MCP 操作](/cerf/qonlang/docs/#mcp-document-tools)。
+
+### 批量导入、导出与检查 {#mcp-exchange}
+
+**先预览，再导入。** 请把内容直接交给 `preview_import`。它会在临时副本里试导入，返回列映射、最多 8 条样例和新增、更新、跳过的数量。工具不会读取本机路径或下载网址。省略 `languageId` 时使用当前语言，多语言表格请按语言分批提交。
+
+例如，想把下面的测试行加到词库，可以先用这些参数调用 `preview_import`。
+
+```json
+{"target":"lexemes","format":"csv","text":"lemma,notes\nTEST_01,import check"}
+```
+
+请核对 `sample`、`created`、`updated` 和 `skipped`。确定要写入时，取返回的三个字段调用 `import_data` ✎，把下例中的占位符换成实际值。
+
+```json
+{"target":"lexemes","languageId":"<languageId>","previewId":"<previewId>"}
+```
+
+没有可写入的记录时，`previewId` 为空。每个工程保留最近 4 份有效预览，10 分钟后过期。提交成功、工程内容变化或切换工程后，请重新预览。
+
+| 数据 | 导入方式 | `export_data` 可用格式 |
+|---|---|---|
+| 词条 `lexemes` | 默认追加。显式传入 `overwriteExisting: true` 时，按词头和提供的词类唯一匹配，合并非空字段。匹配有歧义时另建词条并报告 | `csv`、`tsv`、`lines`、`markdown`、`html` |
+| 语素 `morphemes` | 表格里的形式列可用 `form` 作表头，手动映射时选 `lemma` | `csv`、`tsv`、`lines` |
+| 例句 `sentences`、短语 `phrasebook` | 自动跳过原文为空或重复的记录。也能读回千语集导出的对应 JSON | `csv`、`tsv`、`lines`、`json`。例句另支持 `leipzig`、`markdown`、`html`、`latex` |
+| 文档 `docs` | 在 `documents` 中传入形如 `{"name":"intro.md","content":"# Intro"}` 的对象，或在 `text` 中传入它们组成的 JSON 数组。HTML 仅导入安全的静态正文 | `json`，包含文件名与正文 |
+
+前三行都支持 CSV、TSV 和逐行文本（`lines`）。表格默认有表头，逐行文本默认没有。识别不准时，请用 `hasHeader` 指明是否有表头，再按列顺序传入 `columns`，如 `["lemma","definition:en","","tags"]`，空字符串表示跳过这一列。每批最多 500 条数据、80 列或 40 篇文档，输入内容合计不超过 256000 个 UTF-16 代码单元。
+
+**导出文本。** 用 `{"target":"sentences","format":"markdown","limit":20}` 调用 `export_data` 可导出前 20 条例句的行间注释，也可以用 `ids` 选定记录。每批最多 500 条，每次最多返回 64000 个 UTF-16 代码单元。若 `nextStart` 不为空，保持其它参数不变，将其作为 `start` 继续请求，按顺序拼接各段 `text`。本批完成后，把 `nextOffset` 作为 `offset` 并去掉 `start` 取下一批。每批都是独立的文件内容。
+
+**核对数据。** 以下查询都不会修改工程。
+
+- 用 `{"target":"sentences"}` 调用 `language_stats` 查看语料统计，再加上 `"breakdown":"unresolved"` 查看未识别的词形。词库和语素的可用分组也列在结果的 `breakdowns` 中。
+- 用 `{"target":"lexemes","kind":"noDefinition"}` 调用 `check_data` 查缺释义的词条，也可以查重复、缺译文、未分析的例句和部分失效引用。结果附记录 id，便于逐条核对。
+- 用 `{"lexemeId":"<id>"}` 调用 `compare_cognates`，按已记录的词源列出同源组。把某组的 `root.key` 作为 `rootKey` 再查，即可查看成员、词源路径、构成和拼写对应。最多列 12 组，每组最多 40 个词。
+
+以上列表用 `offset` 和 `limit` 翻页。默认每页 20 条，最多 100 条。
 
 ### 写操作与安全 {#mcp-safety}
 
-- **写操作默认先问一下**：弹一个框写明工具名和参数，你点确定才会动。嫌烦可以在设置里关掉「写操作先问一下」。
-- 所有改动都走正常的编辑路径：**进撤销栈**（`Ctrl+Z` 能退回）、顶栏会标「未保存」，什么时候保存仍然由你决定。
-- 服务只监听本机、必须带令牌；令牌随时可以「换一个」（换完客户端要跟着改）。
-- 关掉开关服务就停了；千语集没开着的时候，客户端自然也连不上。
+- 普通写入默认需确认。窗口按操作列出工程、记录名称、修改前后的内容和删除影响。导入会显示数量与样例。原始参数默认收起，需要核对时可展开「查看技术详情」。
+- 关闭普通写入确认后，删除记录、查看最近工程、打开或保存工程、撤销、重做和修改本机偏好等操作仍需确认。等待确认期间若工程、语言或连接发生变化，旧请求会被拒绝。一次只接受一个待确认的写入请求。
+- 记录修改可以在工程内撤销。保存和导出是独立操作，文件位置通过应用的系统对话框选择。关闭工程不会直接丢弃未保存的内容。只读工程不接受工程写入和受保护的数据导出。
+- 服务仅监听本机。只向信任的客户端提供令牌，切勿把令牌写进公开对话或示例。模型不能通过偏好工具取得令牌、关闭确认、设置外部模型密钥或安装插件。使用远程模型前，请确认你愿意将查询到的工程内容交给该客户端。

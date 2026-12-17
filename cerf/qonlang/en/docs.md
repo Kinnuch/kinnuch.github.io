@@ -172,3 +172,23 @@ Single-document HTML and print/PDF use the project’s **Text line height (multi
 - Sentence backlinks also work from the translation workbench; **Back** restores its draft. A document link to a sentence reveals that sentence instead of leaving a previous workbench or import panel in front of it.
 - The command palette finds pages by title or content.
 - The Theme's "corpus translation" font slot is also used for the body text of the preview.
+
+### Finding and editing documents with MCP {#mcp-document-tools}
+
+See [MCP tools](/cerf/qonlang/en/extending/#mcp-tools) for setup and write confirmations. Search titles or body text with `list_documents`, then pass the selected record’s `id` to `get_document`. Check the language and folder if titles repeat. Use `add_document` to create a page and `update_document` to change its title, tags or other fields. Both take the fields in `data`. Updates and deletions (`delete_document`) also require `id`. The `markdown` field holds the source for both formats. Set `format` to `markdown` or `html`.
+
+**To change one passage**, first use `inspect_document` to read the source or find the exact text. This example creates a page and changes “Draft” to “Final” on the first line. Each object supplies the `params` for a separate MCP `tools/call` request. Run them in order. Replace `doc-1` with the ID returned on creation and use the actual `revision`, `start` and `end` from the search result.
+
+```json
+[
+  {"name":"add_document","arguments":{"data":{"title":"Grammar notes","format":"markdown","markdown":"# Draft\n\nText."}}},
+  {"name":"inspect_document","arguments":{"docId":"doc-1","section":"matches","query":"Draft"}},
+  {"name":"edit_document_range","arguments":{"docId":"doc-1","revision":"markdown-14-782344688","start":2,"end":7,"expectedText":"Draft","replacement":"Final"}}
+]
+```
+
+Positions count UTF-16 code units in the source, starting at zero. The range includes `start` and excludes `end`. Use equal positions to insert text or an empty `replacement` to delete the range. If several passages match, check the surrounding text before editing. Each local edit requires the **document revision** returned by `inspect_document` or the last local edit. If the body has changed, look up the positions and revision again.
+
+- **Check formatting.** Set `section` to `paragraphs` in `inspect_document` to read visible paragraphs. Pass `docId` and temporary `source` to `preview_document` to see sanitized HTML without changing the project. For long pages, continue reading the source or preview at `nextStart`.
+- **Insert a reference.** Find the target by kind with `list_document_targets` and pass its ID as `targetId` to `insert_document_reference`. Inspect `section: "references"` to check links and missing targets.
+- **Add bookmarks and notes.** Inspect `section: "anchors"` for headings and bookmarks or `section: "notes"` for notes. Use `insert_document_anchor` to add a bookmark or link and `edit_document_note` to add, change or remove a footnote or sidenote. Insertions take `docId`, `revision` and a source `position`. When editing or removing a note, use `noteId` in place of the position.

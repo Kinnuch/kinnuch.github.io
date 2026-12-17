@@ -171,25 +171,124 @@ On the client side it looks like this (Claude Desktop, Claude Code and Cursor al
 
 The tools work on **whichever project is open** — switching projects needs no change to the configuration. **Recent calls** at the bottom of the settings card shows what the LLM has been doing.
 
-### The nine tools {#mcp-tools}
+### 128 built-in tools {#mcp-tools}
 
-| Tool | What it does | Main arguments |
+Qonlang 1.3.4 for desktop offers **128 built-in MCP tools**. There are 68 read or preview tools and 60 tools for changes, actions or access requiring approval. The original nine tools keep their names and arguments. If your client still lists the older tools after updating, restart Qonlang and reconnect the client or refresh its tool list.
+
+Open **Settings → MCP → Tool directory** to search and filter tools by access level. You can use ordinary language to ask your assistant for help.
+
+> Find entries without definitions in this project. Show me the results without changing anything.
+>
+> Find passages that use this word and suggest a sidenote.
+>
+> Preview copying two documents into a folder. Show me what would be copied and wait for my approval.
+
+| Module | What you can do | Tools |
 |---|---|---|
-| `project_info` | Overview: languages (entry counts, orthographies, scripts, dialects), parts of speech, grammatical dimensions, rule sets and paradigms | — |
-| `search_lexicon` | Find entries with the [search syntax](/cerf/qonlang/en/#common-conventions) | `query`, `languageId`, `limit` |
-| `get_entry` | Everything about one entry: senses, stems, inflected forms, pronunciation, etymology, relations, tags | `id` or `lemma` |
-| `run_sound_changes` | Run a rule set and give the form at each stage | `words`, `ruleSetId` or `ruleSetName`, `fromStage`, `toStage` |
-| `gloss_sentence` | Segment and gloss a sentence (nothing is added to the corpus) | `text`, `languageId` |
-| `derive_forms` | Derive every slot of the entry's paradigms, with traces (nothing written back) | `lexemeId` or `lemma`, `paradigmId` |
-| `add_entry` ✎ | Create an entry | `lemma`, `definition`, `languageId`, `pos`, `tags` |
-| `update_entry` ✎ | Change an entry (only the fields you pass) | `id`, `lemma`, `definition`, `tags`, `notes` |
-| `add_sentence` ✎ | Add a corpus sentence and analyse it | `text`, `translation`, `source` |
+| Projects and windows | Inspect the workspace, open or create a project, save, close, take a recovery snapshot, undo, redo or navigate to a record. | `workspace_status`, `list_recent_projects`, `open_project`, `create_project`, `save_project`, `close_project`, `snapshot_project`, `undo`, `redo`, `navigate` |
+| Preferences and study packs | Set appearance, saved characters, toolbar order, lessons, levels and display choices. Use a system dialog to save an export. | `get_preferences`, `update_preferences`, `get_study_settings`, `update_study_settings`, `export_project` |
+| Discovery and batches | Discover fields and references. Read, add, update, delete or reorder by ID. Preview a batch before committing it. | `list_collections`, `describe_collection`, `record_references`, `get_project_settings`, `update_project_settings`, `preview_changes`, `apply_changes`, `list_records`, `get_record`, `create_record`, `update_record`, `delete_record`, `reorder_record` |
+| Lexicon and etymology | Search and manage entries, origins, relationships and sense examples. Use update_record for advanced fields. | `project_info`, `search_lexicon`, `get_entry`, `add_entry`, `update_entry`, `delete_entry`, `find_entry_examples`, `get_entry_graph`, `compare_related_entries`, `get_entry_etymology`, `set_entry_sources`, `set_entry_relation`, `set_sense_example` |
+| Languages and phonology | Edit languages, convert spelling and IPA, inspect syllables, stress and tones, check phonotactics, generate candidates and calculate pronunciations. | `list_languages`, `get_language`, `add_language`, `update_language`, `delete_language`, `convert_orthography`, `analyze_phonology`, `analyze_tones`, `check_phonotactics`, `generate_words`, `preview_pronunciations`, `apply_pronunciations` |
+| Sound changes and evolution | Manage rule sets, check or convert rules, compare results, inspect correspondences and generate entries in a target language. | `list_rule_sets`, `get_rule_set`, `add_rule_set`, `update_rule_set`, `delete_rule_set`, `validate_sound_rules`, `convert_sound_rules`, `run_sound_changes`, `preview_sound_changes`, `sound_chain`, `preview_evolution`, `apply_evolution` |
+| Morphemes and paradigms | Edit allomorphs, paradigms and generation steps. Preview, compare with manual forms, reverse a derivation or apply a batch. | `list_morphemes`, `get_morpheme`, `add_morpheme`, `update_morpheme`, `delete_morpheme`, `list_paradigms`, `get_paradigm`, `add_paradigm`, `update_paradigm`, `delete_paradigm`, `derive_forms`, `preview_paradigm`, `apply_paradigm`, `reconcile_paradigm`, `reverse_derive` |
+| Scripts and glyphs | Manage scripts, transcribe and inspect mapping order. Edit marks, strokes, kerning or components through record tools. Fonts are returned in chunks. | `list_scripts`, `get_script`, `add_script`, `update_script`, `delete_script`, `transcribe_script`, `glyph_mapping`, `export_script_font` |
+| Corpus, phrases and translation | Search and edit texts, translations and tokens. Choose, segment and confirm analyses. The workbench supplies candidates and a draft for you to review. | `list_sentences`, `get_sentence`, `add_sentence`, `update_sentence`, `delete_sentence`, `list_phrases`, `get_phrase`, `add_phrase`, `update_phrase`, `delete_phrase`, `search_corpus`, `search_phrases`, `gloss_sentence`, `get_text_analysis`, `preview_reanalysis`, `reanalyze_texts`, `set_token_analysis`, `confirm_text_analysis`, `compare_sentences`, `translation_workbench` |
+| Documents | Manage text, format and CSS. Find passages and references, insert links and bookmarks, and edit footnotes and sidenotes. | `list_documents`, `get_document`, `add_document`, `update_document`, `delete_document`, `inspect_document`, `preview_document`, `list_document_targets`, `edit_document_range`, `insert_document_reference`, `insert_document_anchor`, `edit_document_note` |
+| Folders, imports and statistics | Browse, copy or move folders and records. Preview imports, export data, check consistency, inspect statistics and compare cognates. | `browse_directory`, `manage_directory`, `preview_import`, `import_data`, `export_data`, `language_stats`, `check_data`, `compare_cognates` |
 
-Tools marked ✎ change the project. Languages, rule sets and paradigms are accepted **by id, by name or by abbreviation**; when one isn't found the tool lists what the project has.
+### Reading and editing project data {#mcp-records}
+
+Start with `workspace_status`, then use `project_info` and `list_collections` to discover project data. Pass a collection name to `describe_collection` for required inputs, defaults and nested field definitions. Use `meta` and `settings` for project details and settings.
+
+The 34 editable collections are grouped by purpose.
+
+- Languages and phonology — `languages`, `languageGroups`, `stages`, `dialects`, `phonemes`, `classes`, `features`, `digraphs`, `orthographies`, `tones`, `pitchPatterns`, `clusterSplits`.
+- Scripts — `scripts`, `glyphs`, `components`, `glyphPresets`.
+- Lexicon, morphemes, sound changes and paradigms — `lexemes`, `senses`, `images`, `posList`, `categories`, `categoryValues`, `customFields`, `morphemes`, `morphemeSlots`, `ruleSets`, `paradigms`, `variants`.
+- Content and export — `sentences`, `phrasebook`, `docs`, `folders`, `abbreviations`, `exportTemplates`.
+
+Use `collection` with the generic tools. Supply `ownerId` when creating a child, for example the script ID for a glyph. Select records by `id`. Abbreviations use `abbr` and digraphs use `from`. Page through lists with `offset`, `limit` and the returned `nextOffset`. If a large record returns `chunk`, concatenate the fragments in order and use `encoding` to decide whether to parse JSON or read text.
+
+For new or changed records, supply fields in `data`. Localized fields use language keys, for example `{"zh":"说明","en":"Description"}`. Objects merge recursively, while arrays are replaced as a whole. Use `replaceFields` to replace whole objects and `unset` to clear optional fields. Use `update_record` for advanced entry fields. Offsets refer to UTF-16 code units.
+
+### Previewing and applying batches {#mcp-batch}
+
+This example creates a folder and puts a new document inside it. Pass the arguments to `preview_changes` to inspect the result without changing the project.
+
+```json
+{
+  "operations": [
+    {
+      "action": "create",
+      "collection": "folders",
+      "as": "folder",
+      "data": {
+        "name": "Grammar notes"
+      }
+    },
+    {
+      "action": "create",
+      "collection": "docs",
+      "data": {
+        "title": "Introduction to phonology",
+        "format": "markdown",
+        "markdown": "## Phoneme inventory",
+        "folderId": {
+          "$ref": "folder"
+        }
+      }
+    }
+  ]
+}
+```
+
+After checking the result, pass the same `operations` and the returned `projectId` and `revision` to `apply_changes`. Use `as` and `$ref` within the batch. Preview IDs are temporary. A batch supports up to 100 changes. A failed operation prevents the entire batch from being written. A successful batch takes one undo.
+
+Check `record_references` before deleting. Deletion rejects referenced records by default. Explicitly requesting `onReferences: "detach"` removes supported associations. Remaining structural dependencies can still block deletion. Document links may remain unresolved. Removing a folder moves its surviving contents up one level.
+
+To preview a copy or move, call `browse_directory` with `action`, `items` and `targetFolderId`. Pass the same inputs and the returned project ID and revision to `manage_directory`. See [MCP document editing](/cerf/qonlang/en/docs/#mcp-document-tools).
+
+### Batch imports, exports and data checks {#mcp-exchange}
+
+**Preview the import first.** Pass the content directly to `preview_import`. It runs the import on a temporary copy and returns the column mapping, up to eight sample records and counts of records to create, update or skip. It cannot read local file paths or download URLs. Omit `languageId` to use the current language. Split multilingual tables into one batch per language.
+
+To add a test row to the lexicon, call `preview_import` with these arguments.
+
+```json
+{"target":"lexemes","format":"csv","text":"lemma,notes\nTEST_01,import check"}
+```
+
+Check `sample`, `created`, `updated` and `skipped`. To apply the import, pass three fields from the response to `import_data` ✎, replacing the placeholders below with the returned values.
+
+```json
+{"target":"lexemes","languageId":"<languageId>","previewId":"<previewId>"}
+```
+
+If there is nothing to write, `previewId` is null. Each project keeps the last four valid previews for up to ten minutes. Preview again after a successful import, a change to the project or a switch to another project.
+
+| Data | Import behaviour | Formats for `export_data` |
+|---|---|---|
+| Lexicon entries `lexemes` | Appends by default. Set `overwriteExisting: true` to merge non-empty fields when the headword and any supplied part of speech identify one entry. Ambiguous matches create new entries and are reported | `csv`, `tsv`, `lines`, `markdown`, `html` |
+| Morphemes `morphemes` | Use `form` as the column heading or `lemma` in an explicit column mapping | `csv`, `tsv`, `lines` |
+| Sentences `sentences` and phrases `phrasebook` | Skips empty or duplicate source texts. Also accepts the corresponding JSON export from Qonlang | `csv`, `tsv`, `lines`, `json`. Sentences also support `leipzig`, `markdown`, `html` and `latex` |
+| Documents `docs` | Pass objects such as `{"name":"intro.md","content":"# Intro"}` in `documents`, or a JSON array of them in `text`. HTML imports keep only safe, static body content | `json` with filenames and content |
+
+The first three rows accept CSV, TSV and plain text with one record per line (`lines`). Tables default to a header row and plain text defaults to no header. To override detection, set `hasHeader` and pass `columns` in column order, such as `["lemma","definition:en","","tags"]`. An empty string skips that column. A batch can contain up to 500 records and 80 columns or 40 documents, with a combined input limit of 256,000 UTF-16 code units.
+
+**Export text.** Call `export_data` with `{"target":"sentences","format":"markdown","limit":20}` to export the first 20 interlinear examples. Use `ids` to select specific records. Each batch contains up to 500 records and each response returns up to 64,000 UTF-16 code units. If `nextStart` is non-null, pass it as `start` with the other arguments unchanged and concatenate the returned `text` chunks in order. Once the batch is complete, use `nextOffset` as `offset` and omit `start` to get the next batch. Each batch is a separate file.
+
+**Check the data.** These queries leave the project unchanged.
+
+- Call `language_stats` with `{"target":"sentences"}` for corpus statistics. Add `"breakdown":"unresolved"` for unrecognised forms. The response also lists available groupings in `breakdowns` when you query lexicon entries or morphemes.
+- Call `check_data` with `{"target":"lexemes","kind":"noDefinition"}` to find entries without definitions. Other checks cover duplicates, missing translations, unanalysed sentences and some broken references. Each result includes a record id for review.
+- Call `compare_cognates` with `{"lexemeId":"<id>"}` to find groups based on recorded etymologies. Pass a group's `root.key` as `rootKey` in the next call to see members, etymological paths, components and spelling correspondences. Results cover up to 12 groups of up to 40 words each.
+
+Use `offset` and `limit` to page through records. The default is 20 per page and the maximum is 100.
 
 ### Writes and safety {#mcp-safety}
 
-- **Writes ask first by default**: a dialog names the tool and its arguments, and nothing happens until you confirm. Turn off **Ask before writes** in Settings if you'd rather not be asked.
-- Every change goes through the normal editing path: it lands on the **undo stack** (`Ctrl+Z` takes it back) and the top bar shows the project as unsaved — when to save is still up to you.
-- The server listens on this computer only and always requires the token; **New token** replaces it at any time (update the client afterwards).
-- Turning the switch off stops the server, and with Qonlang closed there is nothing to connect to.
+- Routine writes ask for confirmation by default. The dialog identifies the project and affected records, shows changes and highlights deletions. Imports show counts and sample data. Expand **Technical details** only when you need the original arguments.
+- Even if routine confirmations are off, deletion, recent project access, opening and saving projects, undo, redo and local preference changes still need approval. A pending write is rejected if the project, language or connection changes. Only one write may wait for approval at a time.
+- Undo applies to project edits. Saving and exporting are separate operations. The application uses native dialogs for file destinations. Closing a project will not discard unsaved edits. Read-only projects block project writes and protected data exports.
+- The server listens locally. Share the token only with trusted clients. Keep it out of public conversations and examples. Preference tools cannot read the token, switch off confirmation, set external model credentials or install plugins. Check what project information you are willing to share before using a remote model.

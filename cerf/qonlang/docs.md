@@ -172,3 +172,23 @@ Markdown 中，`[]{#document-targets}` 是标记，`[查看示例](#document-tar
 - 语料的反向引用列表也可从译文工作台打开文档；「返回上一页」会恢复工作台草稿。文档跳到某条例句时先显示目标例句，避免被上次打开的工作台或导入面板挡住。
 - 命令面板可按标题或正文内容搜到页面。
 - 主题「语料译文」字体槽也用于预览区正文。
+
+### 用 MCP 定位和编辑文档 {#mcp-document-tools}
+
+连接方法和写入确认见 [MCP 工具](/cerf/qonlang/extending/#mcp-tools)。先用 `list_documents` 按标题或正文查找文档，再把选中记录的 `id` 传给 `get_document`。同名文档请核对语言和目录。新建用 `add_document`，修改标题、标签等字段用 `update_document`，两者都把字段放在 `data` 中。更新和删除（`delete_document`）还要传 `id`。Markdown 和 HTML 的源码都存放在 `markdown` 字段中，`format` 分别填 `markdown` 或 `html`。
+
+**只改正文中的一处**时，先用 `inspect_document` 读取源码或查找原文。下例新建一页，把第一行的「初稿」改为「定稿」。每个对象都是一次 MCP `tools/call` 的 `params`，请依次调用。把 `doc-1` 换成新建时返回的 ID，并使用查询实际返回的 `revision`、`start` 和 `end`。
+
+```json
+[
+  {"name":"add_document","arguments":{"data":{"title":"语法笔记","format":"markdown","markdown":"# 初稿\n\n正文。"}}},
+  {"name":"inspect_document","arguments":{"docId":"doc-1","section":"matches","query":"初稿"}},
+  {"name":"edit_document_range","arguments":{"docId":"doc-1","revision":"markdown-9-1674444422","start":2,"end":4,"expectedText":"初稿","replacement":"定稿"}}
+]
+```
+
+位置按源码的 UTF-16 代码单元从 0 起算，包含 `start`，不包含 `end`。两者相同可插入文字，`replacement` 为空可删除选中内容。出现多处匹配时，请先核对上下文。局部编辑使用的是**正文版本号**，由 `inspect_document` 或上一次局部编辑返回。若有人改过正文，请重新查询位置和版本号。常用操作还有以下几种。
+
+- **核对排版**　`inspect_document` 的 `section` 选 `paragraphs` 可读到可见段落。用 `preview_document` 传入 `docId` 和临时正文 `source`，即可预览过滤后的 HTML，不会写入项目。长文按返回的 `nextStart` 继续读取源码或预览。
+- **插入引用**　用 `list_document_targets` 按类型查目标，将其 ID 填入 `insert_document_reference` 的 `targetId`。用 `section: "references"` 核对引用和缺失的目标。
+- **添加书签和注释**　用 `section: "anchors"` 查看标题和书签，`section: "notes"` 查看注释。用 `insert_document_anchor` 添加书签或链接，用 `edit_document_note` 增删或修改脚注、旁注。插入时传 `docId`、`revision` 和源码位置 `position`。修改或删除注释时改用 `noteId` 定位。

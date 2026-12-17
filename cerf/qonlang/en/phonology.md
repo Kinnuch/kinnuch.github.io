@@ -19,6 +19,8 @@ Drag a custom symbol from **Other** to the **Consonants** or **Vowels** row, eve
 
 Type `d` and insert `ʱ` from the character panel. Select `dʱ` and click **Re-infer from IPA charts** to see a voiced alveolar plosive with aspiration and breathy voice. This preserves any custom feature dimensions you added.
 
+Built-in feature names and values follow the interface language. Hover over a name or value to see its original English identifier, such as `place` or `alveolar`. Enter a translated value or its English identifier. Class conditions also use translated labels, and search accepts both forms. The project stores the original identifiers and preserves custom dimensions and their values.
+
 Each phoneme's **features** (type, voicing, place, manner, height, backness, rounding…) are inferred from the IPA symbol automatically; you can edit them or add your own dimensions. Features are used in two places:
 
 - The **Classes** sub-page generates members from feature queries.

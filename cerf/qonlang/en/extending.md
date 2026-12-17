@@ -7,7 +7,7 @@ description: The ways Qonlang opens up — plugins (inspector panels, pages, com
 
 # Plugins and MCP
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/extending/) · Settings → Plugins / MCP
+[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/extending/) · Settings → MCP and plugins
 
 Qonlang opens up in a few ways: **plugins** let other people add things to the app in JavaScript, the built-in **Interface translation** plugin lets you translate the whole interface into your own language, and **MCP** lets an LLM client work with your project. All are managed in Settings; plugins and MCP are desktop-only (the web version has neither).
 
@@ -24,7 +24,7 @@ Plugins live in one fixed folder, one folder each:
     index.js        ← the entry point, an ES module
 ```
 
-**Settings → Plugins → Open plugins folder** opens it in your file manager (on Windows usually `%APPDATA%\Qonlang\plugins`). Drop the folder in, come back and press **Reload**: the plugin shows up in the list with a tick box you can use to turn it off at any time (everything it registered — panels, commands, import/export, generators — goes away with it).
+Go to **Settings → MCP and plugins**, choose **Installed plugins** and click **Open plugins folder** in the inspector. On Windows the folder is usually `%APPDATA%\Qonlang\plugins`. Add the plugin folder, return here and click **Reload**. Select a plugin in the list to enable or disable it in the inspector. Disabling it also removes its panels, commands, import and export options, and generators.
 
 > **Plugins run with the same privileges as Qonlang.** A plugin can read and write your project and do anything the app itself can. Read the code before installing someone else's — the same care you'd take with a browser extension.
 
@@ -110,11 +110,11 @@ qonlang.rules.registerGenerator({ id: 'reverse', name: 'Backwards', run: (ctx) =
 
 Qonlang ships with one plugin of its own: **Interface translation**. It lists every string in the interface so you can translate it into your own language — the result becomes an interface language of its own, alongside the nine that come with the app.
 
-**Off by default**: go to Settings → Plugins and tick the card marked **Built in** at the top; an **Interface translation** page then appears in the navigation bar. Untick it and it disappears again.
+This plugin is off by default. Go to **Settings → MCP and plugins**, select **Interface translation** under **Installed plugins** and enable it in the inspector. **Interface translation** appears in the navigation bar. Clear the checkbox to hide it.
 
 ### Starting a translation {#ui-new}
 
-Click **New translation** and fill in:
+The inspector shows the creation form when you first open the page. To add another language, click **New translation**. Fill in the fields below, check the wordmark preview and click **New**.
 
 | Item | Description |
 |---|---|
@@ -122,24 +122,24 @@ Click **New translation** and fill in:
 | Base language | Untranslated strings show in this language (a key name is never shown), and it is the default source text while you translate |
 | Written in | **Latin letters** use the app's own font; **my own script** needs a font installed in the [font library](/cerf/qonlang/en/skin/#6-font-library), and the whole interface is then shown in it |
 | Written right to left | Like Arabic: only the text runs right to left, the navigation and inspector stay where they are |
-| App name wordmark | What replaces the "Qonlang / 千语集" lettering at the top left of the start page and in Settings → About: some text (shown in this translation's font), or click **Use an image…** for a picture (under 300 KB). The QL icon on the left stays; leave it empty for the built-in wordmark |
+| App name wordmark | What replaces the "Qonlang / 千语集" lettering at the top left of the start page and in Settings → Other settings → About: some text (shown in this translation's font), or click **Use an image…** for a picture (under 300 KB). The QL icon on the left stays; leave it empty for the built-in wordmark |
 
-All of these can be changed later from the row above the list (name, font, direction and wordmark).
+Select a language at the top and click **Settings** beside it. In the inspector you can change the name, font, writing direction and wordmark, then compare the result with the original appearance.
 
 ### Translating {#ui-edit}
 
-Categories are on the left (by module — Lexicon, Paradigms, Script… with how many of them are done), and the strings on the right, one per row: the key in grey, the source text below it, and your translation in the box beside it.
+Choose a module on the left, then select a string. Each group shows your progress. Use the arrows below the list to browse up to 100 strings per page. In the inspector, read the source and enter your translation. **Before** shows the previous translation or the base-language text if none existed. **After** updates as you type. The arrows at the top of the inspector move between strings.
 
-- **Source text in**: pick the language you would rather translate from.
-- **Only untranslated**: hide what you have already done.
+- Choose a reference language in **Source text in**. This leaves the base language unchanged.
+- Select **Only untranslated** to focus on the remaining strings. The current string stays visible while you type, until you select another string or change the filter.
 - The search box covers **keys, source text and translations** at once.
 - Placeholders such as `{n}` and `{name}` **must stay in the translation** — a yellow note appears when one goes missing, because the app replaces them with real numbers and names.
 - Translations save as you type; if you are using this language at the moment, the interface changes straight away.
-- **Source changed**: every translation remembers the source text it was made from. When an update changes a source text, its row is marked **Source changed**, and hovering the mark shows the old source; tick **Only changed source text** to see just these. Editing the translation clears the mark; if the translation still holds, click **Still fine** next to the mark. Strings translated before 0.12.3 have no remembered source and are never marked.
+- After an update, select **Only changed source text** to review strings marked **Source changed**. Select a string to see the previous source in the inspector. Editing the translation clears the mark. If it is still correct, click **Still fine**. Translations made before 0.12.3 have no recorded source and are never marked.
 
 ### Using it and sharing it {#ui-use}
 
-- **Use it**: switch to it right away (switch back from the language menu if you would rather).
+- Select your language and click **Settings** beside it. Click **Use it** in the inspector to switch languages. You can switch back from the language menu.
 - **Export**: writes a `.qonlang-ui.json` you can send to somebody else, who imports it with **Import**.
 - Translations live in your **local preferences**, not in a project file — export a copy before reinstalling.
 
@@ -149,11 +149,11 @@ MCP (Model Context Protocol) is the common protocol LLM clients use to reach out
 
 ### Turning it on {#mcp-setup}
 
-Settings → MCP → tick **Allow LLM access**. That will:
+In the desktop app, go to **Settings → MCP and plugins**. Under **MCP server**, select **Allow LLM access** and tick the checkbox in the inspector.
 
-- start a server on **127.0.0.1** (reachable from this computer only), port 7421 by default (use 0 to let the system pick a free one);
-- generate a **token** — without it every request is 401;
-- show a client configuration snippet you can copy as is.
+- The server listens only on **127.0.0.1**. Select **Port** to change the default of 7421. Use 0 to pick a free port automatically.
+- Qonlang generates a token. Requests without it receive a 401 response. Share it only with trusted clients.
+- Once the server starts, select **In your client, use** under **MCP server**, then click **Copy address and token** in the inspector to copy the client configuration.
 
 On the client side it looks like this (Claude Desktop, Claude Code and Cursor all take this HTTP form):
 
@@ -169,13 +169,13 @@ On the client side it looks like this (Claude Desktop, Claude Code and Cursor al
 }
 ```
 
-The tools work on **whichever project is open** — switching projects needs no change to the configuration. **Recent calls** at the bottom of the settings card shows what the LLM has been doing.
+Tools work with the open project. Switching projects requires no configuration changes. When calls have been recorded, select **Recent calls** under **MCP server** to see them in the inspector.
 
 ### 128 built-in tools {#mcp-tools}
 
 Qonlang 1.3.4 for desktop offers **128 built-in MCP tools**. There are 68 read or preview tools and 60 tools for changes, actions or access requiring approval. The original nine tools keep their names and arguments. If your client still lists the older tools after updating, restart Qonlang and reconnect the client or refresh its tool list.
 
-Open **Settings → MCP → Tool directory** to search and filter tools by access level. You can use ordinary language to ask your assistant for help.
+Go to **Settings → MCP and plugins** and select **Tool directory** under **MCP server**. Expand the directory in the inspector to search by tool name or purpose and filter by access level. You can describe the task to your assistant in ordinary language.
 
 > Find entries without definitions in this project. Show me the results without changing anything.
 >

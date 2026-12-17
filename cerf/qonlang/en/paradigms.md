@@ -41,7 +41,7 @@ Slots with one dimension **fewer** than the current grid (the old cells left beh
 
 ### Simple and complex mode {#simple-mode}
 
-**Complex mode: slots with more dimensions stand on their own** in **Settings → Current project → Paradigms** is off by default, which is **simple mode**:
+**Complex mode: slots with more dimensions stand on their own** in **Settings → Project settings → Paradigms** is off by default, which is **simple mode**:
 
 - In simple mode, a slot with more dimensions (`polarity.tense.person`) that has no setup of its own continues from the slot with fewer (`polarity.tense`) — dimensions are dropped one by one from the end, in the paradigm's dimension order, and the first slot found with a setup is used; letters that change by condition and allomorphs still follow **this slot's own** values.
 - With complex mode ticked, each slot stands alone: a slot with more dimensions and no setup produces no form.

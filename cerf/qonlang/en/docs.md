@@ -15,7 +15,9 @@ The Docs page holds **Markdown or HTML pages inside the project**: grammar notes
 
 **Project-wide folders**: Corpus, Phrasebook and Docs now share one nested folder tree. Creating, renaming or moving a folder on one page updates the same directory on the other two. Existing corpus and document folders retain their contents and hierarchy; unassigned records appear in `Default`. Conflicting legacy folder names receive a number rather than being merged. Moving a record does not change its language.
 
-In Corpus, Phrasebook or Docs, click **Root directory** in the path to browse folders in the right inspector. The small triangle immediately to its left opens or closes the entire sidebar. The sidebar starts closed. Select a folder to see its contents. Open a sentence, phrase or document to go to its page. Switch between **Icons** and **Details**, and choose tags, creation date, file size and type in **Settings → Root directory**. Size estimates the UTF-8 record data, excluding separate attachments and disk allocation. Older records without a creation date show “—”. The batch toolbar stays directly below the inspector title as you scroll.
+In Corpus, Phrasebook or Docs, click **Root directory** in the path to browse folders in the right inspector. The small triangle immediately to its left opens or closes the entire sidebar. The sidebar starts closed. Select a folder to see its contents. Open a sentence, phrase or document to go to its page. Switch between **Icons** and **Details**, then go to **Settings → General settings → Folder view** and choose **Visible details** to select tags, creation date, file size and type in the inspector. Size estimates the UTF-8 record data, excluding separate attachments and disk allocation. Older records without a creation date show “—”. The batch toolbar stays directly below the inspector title as you scroll.
+
+**Drag to open.** In **Docs**, drag a single document from the folder view in the right inspector to the main area on its left. Release when **Drop to open** appears. This works with the sidebar closed and preserves the record’s folder and order. Drop on a folder in the tree to move the record instead. Dragging several selected records still moves them together.
 
 The four filter buttons beside **Icons** and **Details** show **All**, **Corpus**, **Phrasebook** or **Docs**. The default is **All**. Folder counts and sizes in this view follow the filter. All folders remain available, including empty ones.
 
@@ -36,6 +38,8 @@ Copy, cut and paste follow the focused area. Record clipboard operations stay wi
 ## 1. Layout
 
 The left column lists pages in nested folders (the current language's pages plus pages for the whole project), and the middle is the editor, with three views: **Edit**, **Split** (editor on the left, preview on the right) and **Preview**. Doc pages open in Preview by default, and a new page opens straight in Edit. The top-bar search finds titles or content across folders and shows each result's directory. The inspector sets the title, language, folder, tags and export. Enter document tags here to show them in the shared directory’s Details view.
+
+When space is tight, the import button may show only its icon. Hover over it to see its name. The button for creating a page stays on the toolbar.
 
 ### Visual and Source modes {#editing-modes}
 
@@ -64,7 +68,7 @@ In **Edit** or **Split**, choose **Embed** and search the project. Lexemes and m
 
 Choose **Superscript** or **Subscript** to change the selected text or to keep typing in that mode. Choose the active button again to return to the baseline. Switching between them changes the mode directly. The toolbar writes `x^2^` and `H~2~O` in Markdown, and `x<sup>2</sup>` and `H<sub>2</sub>O` in HTML.
 
-Set each page's **Body format** in the inspector. Markdown remains the default. **Settings → App → Default format for new documents** can select HTML for future pages created in Documents on this device; existing, imported and example documents are unaffected. Changing a page's format changes its interpretation without rewriting its source; changing back restores the original interpretation.
+Set each page's **Body format** in the inspector. Markdown remains the default. **Settings → General settings → Interface → Default format for new documents** can select HTML for future pages created in Documents on this device; existing, imported and example documents are unaffected. Changing a page's format changes its interpretation without rewriting its source; changing back restores the original interpretation.
 
 ## 2. Supported syntax
 
@@ -164,7 +168,7 @@ Sentence links prefer the document's language. When multiple identical sentences
 
 Single-document HTML and print/PDF use the project’s **Text line height (multiplier)**. Markdown and source-file exports retain the document text.
 
-**Settings → Export as folder** writes document source as `docs/<title>.md` or `.html`. `docs.json` preserves IDs, languages, formats and folder memberships; `project.json` preserves the folder tree. Logical folders are stored in this metadata while source files retain their existing naming under `docs/`. Older folders containing only `docs/*.md` are restored as project-wide documents in Default. Folder HTML files contain editable original source; safe filtering is applied when previewing or exporting HTML/PDF in the app.
+**Settings → Project settings → Export → Export as folder** writes document source as `docs/<title>.md` or `.html`. `docs.json` preserves IDs, languages, formats and folder memberships; `project.json` preserves the folder tree. Logical folders are stored in this metadata while source files retain their existing naming under `docs/`. Older folders containing only `docs/*.md` are restored as project-wide documents in Default. Folder HTML files contain editable original source; safe filtering is applied when previewing or exporting HTML/PDF in the app.
 
 ## 4. Connections to other modules
 

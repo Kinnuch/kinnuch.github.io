@@ -15,6 +15,8 @@ Press `Ctrl+I` (`⌘+I` on macOS) to open **Saved** with the previous search cle
 
 Hover over a character and click the star in its upper right corner to save it. Click the filled star to remove it. Clicking the star leaves your text untouched. This also works in search results, the Compose preview, Recent and Project characters.
 
+The row and column headings on the consonant and vowel charts and the non-pulmonic group names follow the interface language. Hover over a heading to see the English term.
+
 ## 1. Tabs
 
 The existing Latin section includes encoded superscript and subscript letters such as 𐞥 (q), 𐞪 (small-capital R) and ₓ. Digits and raised or lowered arithmetic signs are available in the tones and symbols sections. Each button inserts the actual Unicode character; glyph availability depends on the font. [Unicode character data](https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt)

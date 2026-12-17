@@ -46,7 +46,7 @@ Select a rule and click **Add comment line** at the foot of its stage to insert 
 
 ## 2. Stage snapshots and language bindings
 
-`-* name` records the word form **at the moment that line is reached** and gives it a name. The test bench shows one column per stage; **Languages for stages** in the inspector binds each stage to a language in the project. When the bound language has [historical stages](/cerf/qonlang/en/languages/#historical-stages), a second drop-down appears next to it for picking which stage of that language (**(any stage)** is allowed). Bindings are used for:
+`-* name` records the word form **at the moment that line is reached** and gives it a name. The test bench shows one column per stage; **Languages for stages** in the inspector binds each stage to a language in the project. When the bound language has [historical stages](/cerf/qonlang/en/languages/#historical-stages), use the second drop-down under the same stage name to choose a period or leave **(any stage)** selected. The two controls stack in narrow inspectors. Bindings are used for:
 
 - The paradigm step that runs sound changes after concatenation can specify which stage to derive from and to.
 - Lexicon evolution uses the language of the first bound stage as the default source and the last as the default target.

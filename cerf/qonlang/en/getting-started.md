@@ -67,7 +67,7 @@ Three more sit at the bottom left: **Language** (the interface language), **Them
 ## 3. The project file
 
 - One project = one `*.laim.json` file, containing all languages, rule sets, parts of speech and dimensions, morphemes, entries, paradigms, sentences, phrases, abbreviations, doc pages and project settings. Fonts embedded in scripts are stored inside it too (as data URLs), so the project still displays correctly on another computer.
-- **Settings → Export as folder**: one JSON per collection, rule sets additionally as plain text, and doc pages as `.md` — convenient for keeping in git and reading diffs.
+- **Settings → Project settings → Export → Export as folder**: one JSON per collection, rule sets additionally as plain text, and doc pages as `.md` — convenient for keeping in git and reading diffs.
 - **Autosave**: the interval set in Settings (in seconds; 0 turns it off). Independently, a snapshot is written to the data folder every 5 seconds, so after a crash the app offers to restore it on the next start.
 - **Backups**: before every save, the previous file is copied to `Backups/` in the data folder; the last 20 are kept by default.
 - **Close protection**: if there are unsaved changes when you close the window or click 千 in the navigation bar to go back to the start page, a prompt lets you save or discard.

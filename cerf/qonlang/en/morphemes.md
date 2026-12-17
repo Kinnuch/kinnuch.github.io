@@ -15,6 +15,8 @@ The list works like the lexicon (see [Common conventions](/cerf/qonlang/en/#comm
 
 Next to the title are two modes, **View / Edit**: View shows a read-only card (form, type, gloss, meaning, allomorphs, etymology, the entries that use it); Edit is the field-by-field form, just like in the lexicon. Double-click a row in the table to open it in the inspector directly in Edit mode.
 
+In narrow windows, **Add morpheme** stays on the toolbar, while Import and Export may appear as icons. When editing a morpheme, find **Allomorphs** in the inspector and click the question mark for help or choose **Add allomorph**.
+
 When a search returns no morphemes, or only a few without an exact form match, use the create button beneath the results. A plain-text query prefills the new form. With other filters, enter the form in the new record.
 
 `Ctrl`-click (`⌘` on macOS) to select individual rows, or `Shift`-click to select a range. With several selected, use the red **Delete** button, press `Delete`, or right-click a selected row to delete the group. Right-clicking outside the group selects and deletes only that row. Filtering or switching languages removes selections no longer in the current list. In text boxes, `Delete` still edits text; read-only projects cannot delete items. Batch deletion follows the single-morpheme behaviour: it does not delete entries, corpus analyses or paradigms that refer to the morphemes. Those references remain unchanged, and Undo restores the original morpheme IDs and order.

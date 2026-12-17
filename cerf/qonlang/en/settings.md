@@ -9,7 +9,13 @@ description: The Settings page in Qonlang — application settings grouped into 
 
 [← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/settings/) · at the very bottom of the navigation bar
 
-The six sections are Project settings, General settings, Analysis settings, MCP and plugins, Shortcuts, and Other settings. Their navigation stays at the top as you scroll. Selecting a section highlights it immediately and brings it into view. General settings are also available on the start page; open a project to use project settings.
+With a project open, use the six sections at the top of **Settings** to jump to **Project settings**, **General settings**, **Analysis settings**, **MCP and plugins**, **Shortcuts** or **Other settings**. You can also search in the top bar.
+
+Choose a setting in the grouped list on the left and edit it in the inspector on the right. Where a comparison is available, **Before** shows the value when you entered Settings and **After** shows the current result. For example, try **General settings → Folder view** to compare icon and list layouts. If the inspector was closed, selecting a setting opens it temporarily. It closes again when you leave Settings.
+
+On the start page, edit local preferences directly in the Settings panel. Open a project to change its project settings.
+
+Under **MCP and plugins**, choose **Allow LLM access** or **Tool directory** in **MCP server**, or choose **Interface translation** under **Installed plugins**. See [Connecting an MCP client](/cerf/qonlang/en/extending/#mcp-setup) and [Interface translation](/cerf/qonlang/en/extending/#ui-translate).
 
 ## Analysis settings {#analysis-settings}
 
@@ -44,9 +50,9 @@ Scan the code with WeChat, then enter and confirm the amount in WeChat. Contribu
 
 ## 1. Application (stored in the data folder, per computer)
 
-In General settings → Folder view, choose a default layout and select the metadata to show: tags, creation time, file size, or type. The help icon beside File size explains how size is calculated.
+Under **General settings → Folder view**, select **Folder view** to switch between **Icons** and **Details**. Select **Visible details** to choose tags, creation time, file size and type. The help icon beside file size explains how it is calculated. Changes apply to the open project. On the start page, they set local defaults.
 
-In application settings, search Shortcuts for a command to record, remove or reset a binding. Bindings are stored on this device. In ordinary lists, hold Ctrl and turn the wheel to scroll sideways. Once a range or several records are selected, Ctrl+wheel scrolls vertically so you can find more records to add.
+In **Shortcuts**, search for a command and select it. Use the inspector to record, remove or reset a binding. Bindings are stored on this device. In ordinary lists, hold Ctrl and turn the wheel to scroll sideways. Once a range or several records are selected, Ctrl+wheel scrolls vertically so you can find more records to add.
 
 On macOS, place the caret in a text field or document editor to use ⌘A to select all text, ⌘C to copy, ⌘X to cut, ⌘V to paste, ⌘Z to undo and ⇧⌘Z to redo. Click an entry in the lexicon to use the list’s record shortcuts for copying, cutting and pasting entries.
 

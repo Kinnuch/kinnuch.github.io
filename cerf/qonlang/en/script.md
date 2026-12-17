@@ -50,6 +50,8 @@ Use **New script** at the far right of the title bar, then set in the inspector:
 
 ## 3. Glyphs
 
+When space is tight, open **More** (…) to find **Import glyph from image**, **Read glyphs from font**, **Paste glyph list** and **Auto-categorize**. **Add glyph** stays on the toolbar. If **Export font** and **Draw a glyph** appear as icons, hover to see their names.
+
 You can combine the following five ways of adding glyphs.
 
 1. **Read glyphs from font**: reads the glyph list and names from TTF, OTF, WOFF, WOFF2 and TTC (the first face in a collection). The preview lists each internal glyph ID once: multiple Unicode aliases for one glyph do not create duplicate records, and all aliases remain usable. Different glyph IDs are kept separate even if their outlines look identical. Basic Latin letter and digit aliases are filled together as transliteration values; other readings are left for you to enter. Unencoded ligatures and alternate glyphs are included and assigned unused private-use characters. Their original glyph IDs and GSUB / GPOS layout tables remain intact, so they can be mapped directly without breaking the font’s existing ligatures. When the font contains glyph names, choose whether to use them as names, transliterations, notes or categories, or skip them. Inspect conflicts before importing. Existing entries take priority.

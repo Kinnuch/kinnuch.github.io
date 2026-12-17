@@ -68,7 +68,7 @@ To compare two languages directly, you don't need a group: with one selected, `C
 |---|---|
 | Name | The name shown everywhere |
 | Abbreviation | Used where space is tight, such as the doc page list and export file names |
-| Colour | Badge colour, so languages are easy to tell apart in a multi-language project |
+| Colour | Badge colour helps distinguish languages. Pick a preset or click the last circle with the eyedropper to choose a custom colour. |
 | Parent language | Position in the family tree |
 | Group | The family / branch / sub-branch it belongs to (see above). A daughter language set to **(same as parent language)** follows its parent |
 | Historical stages | Periods inside this language; see below |

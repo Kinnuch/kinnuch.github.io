@@ -11,6 +11,10 @@ description: Qonlang's IPA character panel — pulmonic consonant chart, vowel c
 
 The character panel is a floating window (movable and resizable). Clicking a symbol inserts it at the cursor of **the input that last had focus**, without interrupting your typing. It works on every page.
 
+Press `Ctrl+I` (`⌘+I` on macOS) to open **Saved** with the previous search cleared. Press the shortcut again to close the panel. The keyboard icon in the navigation bar reopens the last tab you used.
+
+Hover over a character and click the star in its upper right corner to save it. Click the filled star to remove it. Clicking the star leaves your text untouched. This also works in search results, the Compose preview, Recent and Project characters.
+
 ## 1. Tabs
 
 The existing Latin section includes encoded superscript and subscript letters such as 𐞥 (q), 𐞪 (small-capital R) and ₓ. Digits and raised or lowered arithmetic signs are available in the tones and symbols sections. Each button inserts the actual Unicode character; glyph availability depends on the font. [Unicode character data](https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt)
@@ -26,10 +30,10 @@ The existing Latin section includes encoded superscript and subscript letters su
 | Symbols | Other common symbols |
 | Latin extended | Common Latin letters with diacritics |
 | Compose | See below |
-| Recent / Saved | Recently inserted symbols; right-click any symbol to save it |
+| Recent / Saved | Recently inserted symbols and characters you have starred |
 | Project characters | The current language's **phonemes** and the **glyphs** of each of its scripts, shown in the script's font |
 
-The search box at the top searches by name or feature ("retroflex", "nasal", "voiced"). Hovering a symbol shows its name and code point.
+Click anywhere in the search box to search by name or feature, such as “retroflex”, “nasal” or “voiced”. Drag the empty part of the title bar to move the panel. Hover over a symbol to see its name and code point. Qonlang includes a glyph for superscript capital S (`꟱`, U+A7F1) in Latin extended.
 
 ## 2. Compose
 

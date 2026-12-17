@@ -15,6 +15,10 @@ The Phonology page has five sub-pages: **Phonemes**, **General classes**, **Orth
 
 The main area shows the IPA charts (pulmonic consonants, non-pulmonic sounds, the vowel chart, others). Click a symbol to add it to or remove it from the inventory; you can also type any symbol in the inspector (it doesn't have to be IPA — tone letters and your own symbols work too). The consonant chart has an **affricate** row (`t͡s`, `d͡z`, `t͡ʃ`, `t͡ɕ`…); a spelling with a tie bar and one like `ts` count as the same sound, and features are still inferred. The triangle to the right of the chart title collapses the whole chart. Phonemes already in the inventory are listed as small chips in rows for consonants / vowels / others; press one and drag it onto another in the same row to swap their positions (**Fill from inventory** fills in this order).
 
+Drag a custom symbol from **Other** to the **Consonants** or **Vowels** row, even if the row is empty. You can also right-click a phoneme to choose its group. Changing groups updates type and syllabicity and preserves spellings, notes and custom features. Dragging within a group only changes the order. You can undo either action.
+
+Type `d` and insert `ʱ` from the character panel. Select `dʱ` and click **Re-infer from IPA charts** to see a voiced alveolar plosive with aspiration and breathy voice. This preserves any custom feature dimensions you added.
+
 Each phoneme's **features** (type, voicing, place, manner, height, backness, rounding…) are inferred from the IPA symbol automatically; you can edit them or add your own dimensions. Features are used in two places:
 
 - The **Classes** sub-page generates members from feature queries.
@@ -29,7 +33,7 @@ Classes are the sets such as `V`, `C` and `{Vlong}` used in the rule language. T
 - **By members**: list the members directly. Without separators, the input is split by character; separate multi-character members with spaces or commas, as in `ts ng`.
 - **By feature**: choose conditions such as "type = vowel" or "voicing = voiced and manner = plosive". Members are computed from the inventory; while editing, **Refresh members from conditions** recomputes them.
 
-Click a class card or **Edit** to open its form. **Add general class or feature** first asks which type to create; choosing Class opens the class form. The name, members and feature conditions stay in a draft until you click **Done**. **Cancel** or Esc discards the draft, and cancelling a new class leaves no empty class behind. **Delete** removes a class immediately; **Undo** in the notification restores its complete contents. Read-only projects cannot add, edit or delete classes.
+Click a class card or **Edit** to open its form. Click **Add general class or feature** to open a menu below the button. Read the short descriptions and choose **Class** or **Feature**. Press Esc or click outside to dismiss it. The name, members and feature conditions stay in a draft until you click **Done**. **Cancel** or Esc discards the draft, and cancelling a new class leaves no empty class behind. **Delete** removes a class immediately; **Undo** in the notification restores its complete contents. Read-only projects cannot add, edit or delete classes.
 
 **Create C / V** builds the two basic classes by type with one click.
 

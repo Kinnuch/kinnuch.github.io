@@ -13,6 +13,10 @@ The Phonology page has five sub-pages: **Phonemes**, **General classes**, **Orth
 
 ## 1. Phonemes
 
+Select a phoneme to see its name below the symbol in the inspector. For example, `t` is recognized as a voiceless alveolar plosive. Type a name directly for an unrecognized symbol. To override a recognized name, click the pencil and enter your own term. **Use automatic name** removes the override.
+
+Phoneme names are for display and search. They do not change symbols, features or transcription rules. Search for a name directly or enter `name="voiceless alveolar plosive"` in the top bar. MCP can read and write the optional `customName` field on a phoneme.
+
 The main area shows the IPA charts (pulmonic consonants, non-pulmonic sounds, the vowel chart, others). Click a symbol to add it to or remove it from the inventory. To use tone letters or custom symbols, enter them in **Type a symbol** at the top right of the inventory and press Enter or click **Add**. The consonant chart has an **affricate** row (`t͡s`, `d͡z`, `t͡ʃ`, `t͡ɕ`…); a spelling with a tie bar and one like `ts` count as the same sound, and features are still inferred. The triangle to the right of the chart title collapses the whole chart. Phonemes already in the inventory are listed as small chips in rows for consonants / vowels / others; press one and drag it onto another in the same row to swap their positions (**Fill from inventory** fills in this order).
 
 The IPA charts show place and manner of articulation, vowel height and backness, and non-pulmonic groups in the interface language. Hover over a row, column or group label to see the English term. The same applies to the [character panel](/cerf/qonlang/en/chars/).

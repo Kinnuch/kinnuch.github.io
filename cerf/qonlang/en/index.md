@@ -41,15 +41,15 @@ In the order of the navigation bar, top to bottom:
 | Script | Custom writing systems: glyph table, fonts, transcription → script mapping, bracket handling, vertical text | [Script](/cerf/qonlang/en/script/) · [Vowel signs and Rime](/cerf/qonlang/en/script/#script-starter) |
 | Sound changes | Rule sets, stage snapshots, chain graph and two-way correspondences, test bench, evolving the whole lexicon | [Sound changes](/cerf/qonlang/en/sound-changes/) |
 | Morphemes | Roots, affixes, clitics, allomorphs, statistics | [Morphemes](/cerf/qonlang/en/morphemes/) |
-| Lexicon | Entries, senses, etymology, relation graph, statistics, CSV / Lexicanter import, dictionary export | [Lexicon](/cerf/qonlang/en/lexicon/) |
+| Lexicon | Entries, recordings, senses, etymology, relation graph, statistics, CSV / Lexicanter import, dictionary export | [Lexicon](/cerf/qonlang/en/lexicon/) |
 | Paradigms | Grammatical dimensions, slots, pipeline generators, derivation reconciliation, project consistency | [Paradigms](/cerf/qonlang/en/paradigms/) |
-| Corpus | Example sentences, automatic glossing, interlinear editor, folder inspector, duplicate merging, statistics, export | [Corpus](/cerf/qonlang/en/corpus/) |
+| Corpus | Example sentences, automatic glossing, interlinear editor, folder inspector, duplicate merging, statistics, batch export | [Corpus](/cerf/qonlang/en/corpus/) |
 | Phrasebook | Categorised phrases, variants, pronunciation and folder inspector | [Phrasebook](/cerf/qonlang/en/phrasebook/) |
-| Docs | Visual and source editing for Markdown and HTML, import, embeds and formatting | [Docs](/cerf/qonlang/en/docs/) |
+| Docs | Markdown, HTML and LaTeX, document import, formatting, creating and embedding project content | [Docs](/cerf/qonlang/en/docs/) |
 | Theme | Colour presets, font slots, entry cards, document toolbar and font library | [Theme](/cerf/qonlang/en/skin/) |
 | Characters | IPA character panel and diacritic composition | [Character panel](/cerf/qonlang/en/chars/) |
-| Settings | Interface language, theme, autosave, external model analysis, project settings, folder export | [Settings](/cerf/qonlang/en/settings/) |
-| Plugins and MCP | Writing plugins for Qonlang; the built-in Interface translation; letting LLM clients such as Claude in | [Plugins and MCP](/cerf/qonlang/en/extending/) |
+| Settings | Interface language, theme, autosave, external model analysis, project settings, folder export and the Excel fieldwork reference sheet | [Settings](/cerf/qonlang/en/settings/) |
+| Plugins and MCP | Interface translation, pronunciation audio, plugin development and MCP clients | [Plugins and MCP](/cerf/qonlang/en/extending/) |
 
 ## How the modules feed each other
 

@@ -2,14 +2,14 @@
 layout: page
 permalink: /cerf/qonlang/en/docs/index.html
 title: Qonlang · Docs
-description: The Docs page in Qonlang — Markdown and safe HTML pages, project links and sentence backlinks, pages per language, and Markdown, HTML and PDF export.
+description: Markdown, HTML and LaTeX documents in Qonlang, with inline creation, embedded records, split preview and export.
 ---
 
 # Docs
 
 [← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/docs/) · tenth item in the navigation bar
 
-The Docs page holds **Markdown or HTML pages inside the project**: grammar notes, cultural background, translation notes, a coining log. Lexicanter's Docs and Inflections tables become Markdown pages here after import.
+The Docs page holds **Markdown, HTML or LaTeX pages inside the project**: grammar notes, cultural background, translation notes, a coining log. Lexicanter's Docs and Inflections tables become Markdown pages here after import.
 
 ### Project-wide folders {#shared-folders}
 
@@ -31,7 +31,7 @@ Open **Folders** in the inspector to browse while keeping the current page in th
 
 Right-click the selection or use the toolbar above it to copy, cut, paste, move, export or delete. You can select folders, sentences, phrases and documents together. Moving or deleting a batch can be undone in one step. Deleting a folder moves unselected contents up one level. Only records you explicitly select are deleted.
 
-Choose **Export selected** to save one JSON file or **Separate files**. Folder exports include the full subtree, regardless of the current filter. Separate files go into a new directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each page has an HTML file. Markdown pages also include their source and any associated CSS. A mixed JSON export is a directory snapshot. JSON containing only sentences or only phrases uses the corresponding module’s import format.
+Choose **Export selected** to save one JSON file or **Separate files**. Folder exports include the full subtree, regardless of the current filter. Separate files go into a new directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each page has an HTML file. Markdown pages also include their source and any associated CSS. LaTeX pages include the .tex source. For separate interlinear exports, see [Corpus](/cerf/qonlang/en/corpus/). A mixed JSON export is a directory snapshot. JSON containing only sentences or only phrases uses the corresponding module’s import format.
 
 Copy, cut and paste follow the focused area. Record clipboard operations stay within the open project session. To paste after reopening a project or restarting the app, copy the items again. Text selection and editing work as usual. Read-only projects cannot change records.
 
@@ -43,7 +43,7 @@ When space is tight, the import button may show only its icon. Hover over it to 
 
 ### Visual and Source modes {#editing-modes}
 
-In **Visual**, select text and use the toolbar to see the result in place. Choose **Source** to edit the markup. Both modes use the same document and preserve its Markdown or HTML format. The editor starts in Visual mode and remembers your choice.
+For Markdown and HTML, in **Visual**, select text and use the toolbar to see the result in place. Choose **Source** to edit the markup. Both modes use the same document and preserve its Markdown or HTML format. The editor starts in Visual mode and remembers your choice.
 
 - **Headings and paragraphs**. Choose one of six heading levels, bulleted or numbered lists, or a code block. Select text to change its weight, style, font, size, color or highlight.
 - **Tables**. Move over the grid and click to choose a size, or type the dimensions. The row count includes the header. Headers and borders start enabled. A table can have up to 500 rows, 100 columns and 10,000 cells in total. Place the caret in a cell or select a rectangle, then choose the table icon to align text, toggle borders, insert or remove rows and columns, or merge and split cells. Merging cannot cross the header boundary or cut through an existing merged cell.
@@ -60,17 +60,35 @@ Legacy pages and pages without a directory appear in **Default**. **New folder**
 
 Project links, command-palette results and corpus backlinks reveal a document's actual folder and show its actual path. **Back** restores the previous folder, document and reading view.
 
-Choose **Import documents** immediately to the left of **New page**. Select one or more UTF-8 Markdown or HTML files. You can select linked CSS files in the same batch. Review the pages in the inspector, uncheck any to skip and confirm. Imported pages use the current directory and language. Links between files in the same import can point to another page or an anchor. When you select multiple files, a progress bar shows the number processed, including CSS files and unreadable files. Canceling discards the entire preview batch. The project changes only when you confirm.
+Choose **Import documents** immediately to the left of **New page**. Select one or more UTF-8 Markdown, HTML or LaTeX (`.tex` or `.latex`) files. You can select linked CSS files in the same batch. Review the pages in the inspector, uncheck any to skip and confirm. Imported pages use the current directory and language. Links between files in the same import can point to another page or an anchor. When you select multiple files, a progress bar shows the number processed, including CSS files and unreadable files. Canceling discards the entire preview batch. The project changes only when you confirm.
 
 To reopen HTML exported by Qonlang 1.3.0 or later, select the original exported file. The importer restores page CSS, classes, anchors, relative links and supported embedded fonts. Links to project records work when their targets exist in the destination project. If you already imported a file with incorrect formatting in 1.3.0, import the original HTML again and compare the two pages before removing the old copy.
 
 In **Edit** or **Split**, choose **Embed** and search the project. Lexemes and morphemes link to their records. Sentences and phrases show their content in place. A sound change can show a particular rule, or the forms before and after a test word passes through it. Other targets include languages, phonemes, orthographies, scripts, paradigms and documents. Select a reference in the preview to open its source.
 
+**If a search has no matches**, select the create action below the results. The form starts with your search term. For an entry, choose the language and part of speech and enter the pronunciation and definition. Creating and embedding places a reference at the original cursor or selection. Cancel leaves the project unchanged. One undo removes both the new record and its reference. This works with entries, morphemes, languages, phonemes, orthographies, rule sets, paradigms, scripts, sentences, phrases and documents.
+
 Choose **Superscript** or **Subscript** to change the selected text or to keep typing in that mode. Choose the active button again to return to the baseline. Switching between them changes the mode directly. The toolbar writes `x^2^` and `H~2~O` in Markdown, and `x<sup>2</sup>` and `H<sub>2</sub>O` in HTML.
 
-Set each page's **Body format** in the inspector. Markdown remains the default. **Settings → General settings → Interface → Default format for new documents** can select HTML for future pages created in Documents on this device; existing, imported and example documents are unaffected. Changing a page's format changes its interpretation without rewriting its source; changing back restores the original interpretation.
+Set each page's **Body format** in the inspector. Markdown remains the default. **Settings → General settings → Interface → Default format for new documents** can select HTML or LaTeX for future pages created in Documents on this device; existing, imported and example documents are unaffected. Changing a page's format changes its interpretation without rewriting its source; changing back restores the original interpretation.
 
 ## 2. Supported syntax
+
+### LaTeX source and split preview {#latex}
+
+Set **Body format** to **LaTeX**. Edit the source on the left and check the preview on the right. Paste a full document or enter a fragment and choose **Document template** to add a preamble and document environment. The visual editor remains available for Markdown and HTML. Changing formats preserves the source.
+
+The toolbar inserts native commands such as `\textbf{…}`, `\section`, `itemize`, `enumerate` and `tabular`. For simple rectangular tables, change column alignment, toggle borders and add or remove rows and columns. Edit complex tables with merged cells in source.
+
+```tex
+\section{Word list}\label{words}
+\textbf{Spelling} and meaning. Try $x_1+x_2=y$.
+\footnote{This note appears at the end.}
+```
+
+The local preview supports common formatting commands, math, lists, tables, links, images, footnotes and margin notes. It does not execute arbitrary packages or external commands. Unrecognized commands stay in the source. Page CSS applies to the local preview, HTML and printing. Check pagination and advanced typesetting with XeLaTeX.
+
+When importing, select the main `.tex` file together with its PNG or JPEG images. Qonlang only reads files you select. **Export LaTeX project (ZIP)** includes `main.tex` and its images. Upload the ZIP to Overleaf, choose XeLaTeX and ensure that all required fonts and packages are available.
 
 In both **Visual** and **Source**, the toolbar follows the page’s **Body format**. A new Markdown table uses pipes (`|`). An HTML table uses `<table>`, `<tr>` and cells. Opening an older page does not rewrite its source. Existing HTML tables in Markdown pages can still be previewed.
 
@@ -165,10 +183,11 @@ Sentence links prefer the document's language. When multiple identical sentences
 - **Markdown**: the title as a level-one heading; Markdown content is kept as written and HTML content is converted by its basic structure.
 - **HTML** exports the formatted body, embedded content and scoped CSS. Scripts and automatically loaded remote resources are excluded.
 - **PDF**: A4; the desktop app writes the file directly, the web version goes through the print dialog.
+- **LaTeX** preserves complete documents or adds a preamble and document environment to fragments. Referenced images are included in a ZIP. Markdown and HTML can also be exported with basic LaTeX formatting.
 
 Single-document HTML and print/PDF use the project’s **Text line height (multiplier)**. Markdown and source-file exports retain the document text.
 
-**Settings → Project settings → Export → Export as folder** writes document source as `docs/<title>.md` or `.html`. `docs.json` preserves IDs, languages, formats and folder memberships; `project.json` preserves the folder tree. Logical folders are stored in this metadata while source files retain their existing naming under `docs/`. Older folders containing only `docs/*.md` are restored as project-wide documents in Default. Folder HTML files contain editable original source; safe filtering is applied when previewing or exporting HTML/PDF in the app.
+**Settings → Project settings → Export → Export as folder** writes document source as `docs/<title>.md`, `.html` or `.tex`. `docs.json` preserves IDs, languages, formats and folder memberships; `project.json` preserves the folder tree. Logical folders are stored in this metadata while source files retain their existing naming under `docs/`. Older folders containing only `docs/*.md` are restored as project-wide documents in Default. Folder HTML files contain editable original source; safe filtering is applied when previewing or exporting HTML/PDF in the app.
 
 ## 4. Connections to other modules
 
@@ -179,7 +198,7 @@ Single-document HTML and print/PDF use the project’s **Text line height (multi
 
 ### Finding and editing documents with MCP {#mcp-document-tools}
 
-See [MCP tools](/cerf/qonlang/en/extending/#mcp-tools) for setup and write confirmations. Search titles or body text with `list_documents`, then pass the selected record’s `id` to `get_document`. Check the language and folder if titles repeat. Use `add_document` to create a page and `update_document` to change its title, tags or other fields. Both take the fields in `data`. Updates and deletions (`delete_document`) also require `id`. The `markdown` field holds the source for both formats. Set `format` to `markdown` or `html`.
+See [MCP tools](/cerf/qonlang/en/extending/#mcp-tools) for setup and write confirmations. Search titles or body text with `list_documents`, then pass the selected record’s `id` to `get_document`. Check the language and folder if titles repeat. Use `add_document` to create a page and `update_document` to change its title, tags or other fields. Both take the fields in `data`. Updates and deletions (`delete_document`) also require `id`. The `markdown` field holds the source for all three formats. Set `format` to `markdown`, `html` or `latex`.
 
 **To change one passage**, first use `inspect_document` to read the source or find the exact text. This example creates a page and changes “Draft” to “Final” on the first line. Each object supplies the `params` for a separate MCP `tools/call` request. Run them in order. Replace `doc-1` with the ID returned on creation and use the actual `revision`, `start` and `end` from the search result.
 

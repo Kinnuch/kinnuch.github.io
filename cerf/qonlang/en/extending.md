@@ -9,7 +9,7 @@ description: The ways Qonlang opens up — plugins (inspector panels, pages, com
 
 [← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/extending/) · Settings → MCP and plugins
 
-Qonlang opens up in a few ways: **plugins** let other people add things to the app in JavaScript, the built-in **Interface translation** plugin lets you translate the whole interface into your own language, and **MCP** lets an LLM client work with your project. All are managed in Settings; plugins and MCP are desktop-only (the web version has neither).
+Qonlang includes **Interface translation** and **Pronunciation audio**. Both start off. Enable them in **Settings → MCP and plugins**. The desktop app also supports external JavaScript plugins and MCP clients.
 
 ## 1. Plugins {#plugins}
 
@@ -106,9 +106,13 @@ qonlang.rules.registerGenerator({ id: 'reverse', name: 'Backwards', run: (ctx) =
 
 `docs/plugin-example/` in the repository is a complete example using all five extension points; copy it into the plugins folder and it runs.
 
+### Pronunciation audio {#pronunciation-audio}
+
+Under **Installed plugins**, choose **Pronunciation audio** and enable it in the inspector. Attach your own recordings in the lexicon editor and click the speaker next to the pronunciation to listen. The plugin plays attached files and does not synthesize speech from IPA. See [Entry recordings](/cerf/qonlang/en/lexicon/#entry-audio) for formats and sharing details.
+
 ## 2. Interface translation (built in) {#ui-translate}
 
-Qonlang ships with one plugin of its own: **Interface translation**. It lists every string in the interface so you can translate it into your own language — the result becomes an interface language of its own, alongside the nine that come with the app.
+The built-in **Interface translation** plugin lists every string in the interface so you can translate it into your own language — the result becomes an interface language of its own, alongside the nine that come with the app.
 
 This plugin is off by default. Go to **Settings → MCP and plugins**, select **Interface translation** under **Installed plugins** and enable it in the inspector. **Interface translation** appears in the navigation bar. Clear the checkbox to hide it.
 
@@ -194,7 +198,7 @@ Go to **Settings → MCP and plugins** and select **Tool directory** under **MCP
 | Morphemes and paradigms | Edit allomorphs, paradigms and generation steps. Preview, compare with manual forms, reverse a derivation or apply a batch. | `list_morphemes`, `get_morpheme`, `add_morpheme`, `update_morpheme`, `delete_morpheme`, `list_paradigms`, `get_paradigm`, `add_paradigm`, `update_paradigm`, `delete_paradigm`, `derive_forms`, `preview_paradigm`, `apply_paradigm`, `reconcile_paradigm`, `reverse_derive` |
 | Scripts and glyphs | Manage scripts, transcribe and inspect mapping order. Edit marks, strokes, kerning or components through record tools. Fonts are returned in chunks. | `list_scripts`, `get_script`, `add_script`, `update_script`, `delete_script`, `transcribe_script`, `glyph_mapping`, `export_script_font` |
 | Corpus, phrases and translation | Search and edit texts, translations and tokens. Choose, segment and confirm analyses. The workbench supplies candidates and a draft for you to review. | `list_sentences`, `get_sentence`, `add_sentence`, `update_sentence`, `delete_sentence`, `list_phrases`, `get_phrase`, `add_phrase`, `update_phrase`, `delete_phrase`, `search_corpus`, `search_phrases`, `gloss_sentence`, `get_text_analysis`, `preview_reanalysis`, `reanalyze_texts`, `set_token_analysis`, `confirm_text_analysis`, `compare_sentences`, `translation_workbench` |
-| Documents | Manage text, format and CSS. Find passages and references, insert links and bookmarks, and edit footnotes and sidenotes. | `list_documents`, `get_document`, `add_document`, `update_document`, `delete_document`, `inspect_document`, `preview_document`, `list_document_targets`, `edit_document_range`, `insert_document_reference`, `insert_document_anchor`, `edit_document_note` |
+| Documents | Manage and preview Markdown, HTML and LaTeX, find passages and references, and insert links, embeds, bookmarks, footnotes and sidenotes in the document’s format. | `list_documents`, `get_document`, `add_document`, `update_document`, `delete_document`, `inspect_document`, `preview_document`, `list_document_targets`, `edit_document_range`, `insert_document_reference`, `insert_document_anchor`, `edit_document_note` |
 | Folders, imports and statistics | Browse, copy or move folders and records. Preview imports, export data, check consistency, inspect statistics and compare cognates. | `browse_directory`, `manage_directory`, `preview_import`, `import_data`, `export_data`, `language_stats`, `check_data`, `compare_cognates` |
 
 ### Reading and editing project data {#mcp-records}
@@ -272,11 +276,13 @@ If there is nothing to write, `previewId` is null. Each project keeps the last f
 | Lexicon entries `lexemes` | Appends by default. Set `overwriteExisting: true` to merge non-empty fields when the headword and any supplied part of speech identify one entry. Ambiguous matches create new entries and are reported | `csv`, `tsv`, `lines`, `markdown`, `html` |
 | Morphemes `morphemes` | Use `form` as the column heading or `lemma` in an explicit column mapping | `csv`, `tsv`, `lines` |
 | Sentences `sentences` and phrases `phrasebook` | Skips empty or duplicate source texts. Also accepts the corresponding JSON export from Qonlang | `csv`, `tsv`, `lines`, `json`. Sentences also support `leipzig`, `markdown`, `html` and `latex` |
-| Documents `docs` | Pass objects such as `{"name":"intro.md","content":"# Intro"}` in `documents`, or a JSON array of them in `text`. HTML imports keep only safe, static body content | `json` with filenames and content |
+| Documents `docs` | Pass objects such as `{"name":"intro.md","content":"# Intro"}` in `documents`, or a JSON array of them in `text`. You can also import `.tex` source. HTML imports keep only safe, static body content | `json` with filenames and content |
 
 The first three rows accept CSV, TSV and plain text with one record per line (`lines`). Tables default to a header row and plain text defaults to no header. To override detection, set `hasHeader` and pass `columns` in column order, such as `["lemma","definition:en","","tags"]`. An empty string skips that column. A batch can contain up to 500 records and 80 columns or 40 documents, with a combined input limit of 256,000 UTF-16 code units.
 
 **Export text.** Call `export_data` with `{"target":"sentences","format":"markdown","limit":20}` to export the first 20 interlinear examples. Use `ids` to select specific records. Each batch contains up to 500 records and each response returns up to 64,000 UTF-16 code units. If `nextStart` is non-null, pass it as `start` with the other arguments unchanged and concatenate the returned `text` chunks in order. Once the batch is complete, use `nextOffset` as `offset` and omit `start` to get the next batch. Each batch is a separate file.
+
+Use `format: "latex"` for LaTeX documents. The `preview_document` tool previews the source. Links, references and notes use LaTeX syntax. When an entry has an attached recording, MCP reads return only its filename and omit the audio data.
 
 **Check the data.** These queries leave the project unchanged.
 

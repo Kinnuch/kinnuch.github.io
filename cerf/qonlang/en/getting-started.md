@@ -84,9 +84,9 @@ Three more sit at the bottom left: **Language** (the interface language), **Them
 5. **Paradigms**: combine dimensions into slots, write generators, bind parts of speech and write the derived forms.
 6. **Sound changes** (family projects): rule sets, stages bound to languages, evolving the lexicon.
 7. **Script**: if the language has its own writing system.
-8. **Corpus**: gloss example sentences automatically; confirmed analyses become the first choice in other sentences.
-9. **Docs / Phrasebook**: grammar notes and common phrases.
-10. **Lexicon → Export**: dictionary as HTML / Markdown / PDF.
+8. **Corpus** glosses example sentences and prioritizes confirmed analyses for later sentences. [Export a batch](/cerf/qonlang/en/corpus/#batch-examples) as one file or one file per example.
+9. **Docs / Phrasebook**. Write grammar notes in Markdown, HTML or LaTeX. Create and embed missing project content directly from the embed dialog. Keep common expressions in the phrasebook.
+10. **Lexicon → Export** creates an HTML, Markdown or PDF dictionary. For an Excel word list with examples, choose [Settings → Project settings → Export → Fieldwork reference sheet](/cerf/qonlang/en/settings/#field-sheet).
 
 None of this order is enforced — you can go back to any page at any time, and everything that depends on it updates automatically.
 

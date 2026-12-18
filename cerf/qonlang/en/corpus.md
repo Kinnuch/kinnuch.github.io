@@ -31,7 +31,7 @@ Select a sentence to switch between **Sentence** and **Folders** in the inspecto
 
 Right-click the selection or use the toolbar above it to copy, cut, paste, move, export or delete. You can select folders, sentences, phrases and documents together. Moving or deleting a batch can be undone in one step. Deleting a folder moves unselected contents up one level. Only records you explicitly select are deleted.
 
-Choose **Export selected** to save one JSON file or **Separate files**. Folder exports include the full subtree, regardless of the current filter. Separate files go into a new directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each page has an HTML file. Markdown pages also include their source and any associated CSS. A mixed JSON export is a directory snapshot. JSON containing only sentences or only phrases uses the corresponding module’s import format.
+Folder exports include the full subtree regardless of the current filter. For a mixed selection, choose **All selected content** for a JSON snapshot or **Separate files** for a directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each document has an HTML snapshot. Markdown and LaTeX pages also include their `.md` or `.tex` source. Alternatively, choose [Examples only](/cerf/qonlang/en/corpus/#batch-examples).
 
 Copy, cut and paste follow the focused area. Record clipboard operations stay within the open project session. To paste after reopening a project or restarting the app, copy the items again. Text selection and editing work as usual. Read-only projects cannot change records.
 
@@ -45,7 +45,7 @@ Drop a folder at another folder’s center to move inside it, or at the left edg
 
 In project settings, choose one or two translation languages for corpus cards, or show them all. For example, select Chinese and English to read both lines on bilingual cards. The inspector still lets you edit other translations.
 
-Close the analysis panel using × to keep the current sentence selected. Click the sentence again to reopen it. With several sentences selected, confirm their existing analyses together or copy, cut, paste and delete records.
+Close the analysis panel using × to keep the current sentence selected. Click the sentence again to reopen it. With several sentences selected, [export them as a batch](/cerf/qonlang/en/corpus/#batch-examples), confirm their existing analyses or copy, cut, paste and delete records.
 
 ## 1. Sentence cards {#1-sentence-cards}
 
@@ -199,6 +199,14 @@ Below the search box is **Also rewrite the word in the sentence**, off by defaul
 Each script line in the preview uses that script’s own font. Segmentation and gloss use monospaced text. Plain text contains the characters and line breaks; select the corresponding font in the receiving application to see the same glyphs.
 
 The copy button copies the current format directly. In the preview, the script line uses the script's own font while Latin text stays aligned in the monospaced font.
+
+### Export selected examples {#batch-examples}
+
+1. In the corpus list, use `Ctrl` (`⌘` on Mac) to add individual sentences or `Shift` for a range. Choose **Export selected** in the toolbar or context menu. You can also start from the folder view in the inspector.
+2. Choose Leipzig gloss (`.txt`), a Markdown table (`.md`), HTML, LaTeX (`.tex`), CSV or JSON. If your selection includes documents or phrases, choose **Examples only** to export just the sentences.
+3. **One file** keeps the sentences in corpus order. The four interlinear formats leave a blank line between examples. CSV and JSON retain their structure. **One file per example** creates a ZIP with numbered files named after each sentence. Each file can be opened separately. LaTeX uses `gb4e` and works best with XeLaTeX.
+
+To choose one sentence per dictionary entry and export to Excel, use the [fieldwork reference sheet](/cerf/qonlang/en/settings/#field-sheet).
 
 ### Importing and batch export
 

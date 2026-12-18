@@ -122,6 +122,14 @@ Choose Add sense below the last sense to focus the first definition of the new s
 
 **Discontinuous words**: a word split into several parts by `…` (or `...`) — `ma…gò` — is one that is written with other words in between in a sentence. The corpus recognises `ma`, a word or two, then `gò` as this entry, giving every part the same entry and the same gloss, and the script line writes each part with only its own half (see [Corpus · Automatic analysis](/cerf/qonlang/en/corpus/#2-automatic-analysis)).
 
+### Entry recordings {#entry-audio}
+
+Choose **Settings → MCP and plugins → Installed plugins → Pronunciation audio** and enable the checkbox in the inspector. This built-in plugin is off by default.
+
+1. In **Lexicon**, select an entry and switch to **Edit**. Under pronunciation, choose **Entry recording → Attach audio**. Select a locally playable MP3, WAV, M4A, OGG, Opus, WebM or FLAC file.
+2. Each entry accepts one recording. Play, stop, replace or remove it in the editor. Click the speaker beside the IPA in the list or entry card to play it. If the pronunciation column is hidden, the list shows the speaker next to the headword. An empty speaker prompts you to attach a file.
+3. Recordings are embedded in the project and shared with it. Disabling the plugin hides the controls and keeps the recordings. Read-only projects allow playback only.
+
 ### Morpheme slots and splitting a headword {#morpheme-slots}
 
 Search a morpheme slot by form, gloss or definition. Use the type filter to narrow the alphabetically ordered results. Etymology and relation fields also search in place, with whole-form matches first. To create a missing record, use the add button below the results. Saving it links it to the field you were editing.
@@ -190,6 +198,8 @@ The triangle next to the heading **collapses the whole block** (Display and Edit
 Slot labels are the value names joined with `.` (such as `plural.accusative`); in a CSV import, columns with the same name go straight into inflected forms (showing abbreviations on screen does not change this).
 
 ## 6. Example sentences
+
+Use the [fieldwork reference sheet](/cerf/qonlang/en/settings/#field-sheet) to choose one corpus sentence per entry and export to Excel. When embedding project content in [Docs](/cerf/qonlang/en/docs/), you can create and embed a missing entry directly from the search results.
 
 Below an entry, the **example sentences that use the word** are listed — from the corpus, the phrasebook and docs. Corpus sentences count by the entry recorded in their analysis, and words that aren't analysed are compared by headword and inflected forms as whole words; stems are not used for matching (a stem slot often holds only a root or a stem vowel that never stands alone), headwords written with a hyphen (`al-`) only match through their inflected forms, and a word already confirmed as another entry doesn't count even if it is spelled the same. 3 are shown by default (change it in **Settings → General settings → Display → Examples shown under an entry**). **See all examples** opens a page with every occurrence, loading more as you scroll, so it stays fast even for common words.
 

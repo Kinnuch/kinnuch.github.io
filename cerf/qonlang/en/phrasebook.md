@@ -31,7 +31,7 @@ Select a phrase to switch between **Phrase** and **Folders** in the inspector. B
 
 Right-click the selection or use the toolbar above it to copy, cut, paste, move, export or delete. You can select folders, sentences, phrases and documents together. Moving or deleting a batch can be undone in one step. Deleting a folder moves unselected contents up one level. Only records you explicitly select are deleted.
 
-Choose **Export selected** to save one JSON file or **Separate files**. Folder exports include the full subtree, regardless of the current filter. Separate files go into a new directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each page has an HTML file. Markdown pages also include their source and any associated CSS. A mixed JSON export is a directory snapshot. JSON containing only sentences or only phrases uses the corresponding module’s import format.
+Folder exports include the full subtree regardless of the current filter. For a mixed selection, choose **All selected content** for a JSON snapshot or **Separate files** for a directory with an `index.json` listing. Sentences and phrases use CSV and JSON. Each document has an HTML snapshot. Markdown and LaTeX pages also include their `.md` or `.tex` source. Alternatively, choose [Examples only](/cerf/qonlang/en/corpus/#batch-examples).
 
 Copy, cut and paste follow the focused area. Record clipboard operations stay within the open project session. To paste after reopening a project or restarting the app, copy the items again. Text selection and editing work as usual. Read-only projects cannot change records.
 

@@ -15,7 +15,7 @@ Choose a setting in the grouped list on the left and edit it in the inspector on
 
 On the start page, edit local preferences directly in the Settings panel. Open a project to change its project settings.
 
-Under **MCP and plugins**, choose **Allow LLM access** or **Tool directory** in **MCP server**, or choose **Interface translation** under **Installed plugins**. See [Connecting an MCP client](/cerf/qonlang/en/extending/#mcp-setup) and [Interface translation](/cerf/qonlang/en/extending/#ui-translate).
+Under **MCP and plugins**, choose **Allow LLM access** or **Tool directory** in **MCP server**, or choose **Interface translation** or [Pronunciation audio](/cerf/qonlang/en/lexicon/#entry-audio) under **Installed plugins**. See [Connecting an MCP client](/cerf/qonlang/en/extending/#mcp-setup) and [Interface translation](/cerf/qonlang/en/extending/#ui-translate).
 
 ## Analysis settings {#analysis-settings}
 
@@ -64,6 +64,7 @@ Filter by Assigned, Assigned by me or Unassigned, and narrow the results by cont
 |---|---|
 | Interface language | Nine: 中文 / 繁體中文 / English / 日本語 / 한국어 / Français / Español / Русский / العربية. Traditional Chinese is converted from Simplified automatically (Taiwan wording) and follows it; the rest are translated entry by entry. Anything not covered falls back (Traditional → Simplified, the rest → English) rather than showing a key name. With Arabic only the **text itself** runs right to left (each paragraph follows its first strong character, so Latin letters and numbers inside it stay as they are); the navigation and inspector stay where they are. Either Chinese opens the Chinese guide from the **User guide** buttons; the others open this English guide. The same goes for the changelog on the start page and the documents of the example projects, which are shown in English when the interface isn't Chinese. On first launch the interface language follows the system: one of these nine if the system language is among them, otherwise English |
 | Light or dark | Follow system / Light / Dark; the theme's palette switches according to this (this item was called **Theme** before 0.12.1, renamed so it no longer clashes with the [Theme](/cerf/qonlang/en/skin/) module) |
+| Default format for new documents | Choose Markdown, HTML or LaTeX for new [documents](/cerf/qonlang/en/docs/) on this device. Existing pages, imported documents and examples keep their format. |
 | Show a word card when selecting text in documents | On by default. Select text with the mouse or keyboard in the editor, preview or either split pane. Turning it off closes the document card. Corpus hover cards remain available. |
 | When a sentence of the day is too long | What the start page's sentence of the day does with a sentence that doesn't fit on one line: **Only pick ones that fit** (default; if none fit, they are cut short instead) / **Cut it short (between words)** (split by the project's word splitting, never in the middle of a word, followed by "…") / **Wrap onto more lines** (the card grows taller). Whether a sentence fits is measured with the real font |
 | Show the "?" usage hints next to panels | The small round question marks next to modules and inspector panels, each giving a one-line explanation on hover |
@@ -163,13 +164,24 @@ Below Word splitting & gloss, choose the project’s primary, secondary and addi
 
 ## 3. Exporting as a folder or as one CSV
 
-The **Data** part has two cards: **Export** (this section, the read-only copy in section 5 and the study pack in section 8) and **Clear data**.
+Open **Settings → Project settings → Export** to choose a folder, a single CSV, a [fieldwork reference sheet](#field-sheet), a read-only copy or a study pack. **Clear data** is a separate action.
 
-**Export as folder** splits the project into a folder: `project.json` (metadata and settings), `languages.json`, `lexemes.json`, `morphemes.json`, `paradigms.json`, `sentences.json`, `phrasebook.json`… plus a `.txt` for each rule set and doc pages as `docs/*.md`. Good for keeping in git and reading diffs. A folder can also be imported back into a single file.
+**Export as folder** splits the project into a folder: `project.json` (metadata and settings), `languages.json`, `lexemes.json`, `morphemes.json`, `paradigms.json`, `sentences.json`, `phrasebook.json`… plus a `.txt` for each rule set and documents as `docs/*.md`, `docs/*.html` or `docs/*.tex` according to their format. The `docs.json` file retains page metadata and embedded images. Good for keeping in git and reading diffs. A folder can also be imported back into a single file.
 
 **Export as one CSV** puts the whole project into one spreadsheet file: the first line is a format marker, followed by one table after another (each starting with a `#table,table name,Chinese name` line, followed by a line of column names). Project information, languages and phonemes, orthographies, scripts and glyphs, rule sets, parts of speech and dimensions, morphemes, entries and senses, paradigms, sentences, phrases, abbreviations and docs are all in it. Nested content is split into sub-tables whose `@parent` column points back to the `id` of the level above; column-name suffixes indicate types (`:opt` may be absent, `?` may be empty, `:num` number, `:bool` true/false, `:json` complex content), and multilingual text such as names and definitions is split into columns like `name.zh` and `name.en`; columns starting with `~` (language names, part-of-speech names) are only there for readability. Content longer than 30,000 characters (embedded fonts, images) is split into chunks in a `chunks` table at the end, so Excel doesn't truncate it.
 
 After editing it in a spreadsheet program (changing text and adding rows both work; leave `id` empty on new rows and it is filled in automatically), pick the `.csv` in **Open project** to read it back. What you get is an unsaved project, and saving asks where to save it.
+
+### Fieldwork reference sheet {#field-sheet}
+
+Choose **Settings → Project settings → Export → Fieldwork reference sheet**. Click **Export Excel** in the inspector to save all languages in one `.xlsx` workbook. Both sheets have a frozen header row and filters.
+
+- **Lexicon** has one row per entry with the language, spelling, IPA, short definition, one sentence, translation and source. The primary orthography takes precedence for IPA. The definition is a short excerpt from the first nonempty sense. Missing values are left blank.
+- **Corpus** includes every sentence, translation and source, even sentences that were not selected for the lexicon.
+
+The inspector prioritizes linked examples and confirmed analyses. It also matches whole headwords and inflected forms. Spelling alone cannot select an example for ambiguous homographs. Select **Only entries without an example** to review gaps.
+
+Find an entry by spelling, meaning or IPA. Search the sentences, translations or sources in the same language and click a sentence to replace the example. **Leave blank** and **Restore automatic selection** are also available. Filters affect only the preview. The export includes all rows. Choices last until the project closes and do not change the lexicon or corpus.
 
 ## 4. Clear data
 

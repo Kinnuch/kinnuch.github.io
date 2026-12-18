@@ -9,7 +9,7 @@ description: 千语集对外的几块：插件（检视器面板、导航页、�
 
 [← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/extending/) · 设置 → MCP与插件
 
-千语集对外开了几个口子：**插件**让别人用 JavaScript 给软件加东西，自带的**界面翻译**插件让你把整套界面翻成自己的语言，**MCP** 让 LLM 客户端接进来用你的项目。都在「设置」里管；插件与 MCP 只有桌面版有（网页版没有）。
+千语集内置「界面翻译」和「发声支持」两款插件，默认关闭。可以在「设置 → MCP与插件」中启用。桌面版还支持安装 JavaScript 插件和连接 MCP 客户端。
 
 ## 1. 插件 {#plugins}
 
@@ -106,9 +106,13 @@ qonlang.rules.registerGenerator({ id: 'reverse', name: '倒过来写', run: (ctx
 
 仓库里的 `docs/plugin-example/` 是一个把五个扩展点各用一遍的完整示例，复制进插件目录就能跑。
 
+### 发声支持 {#pronunciation-audio}
+
+在「已安装的插件」下选择「发声支持」，在检视器里勾选启用。回到词库录入自己的词条录音，点击发音旁的喇叭即可播放。插件只播放已附加的音频，不会根据 IPA 合成语音。支持的格式和分享注意事项见[词条录音](/cerf/qonlang/lexicon/#entry-audio)。
+
 ## 2. 界面翻译（自带插件） {#ui-translate}
 
-千语集自己带了一个插件：**界面翻译**。它把软件里能翻的每一条文案列出来，让你逐条翻成自己的语言——翻好的就是一种新的界面语言，跟自带的九种摆在一起。
+内置的**界面翻译**插件把软件里能翻的每一条文案列出来，让你逐条翻成自己的语言——翻好的就是一种新的界面语言，跟自带的九种摆在一起。
 
 这个插件默认关闭。打开「设置 → MCP与插件」，在「已安装的插件」中选择「界面翻译」，然后在右侧检视器勾选它。导航栏会出现「界面翻译」入口，取消勾选即可隐藏。
 
@@ -194,7 +198,7 @@ MCP（Model Context Protocol）是 LLM 客户端接外部工具的通用协议�
 | 语素与构形 | 编辑异体形、构形和生成步骤。试算、核对手填词形、反推或批量写回。 | `list_morphemes`、`get_morpheme`、`add_morpheme`、`update_morpheme`、`delete_morpheme`、`list_paradigms`、`get_paradigm`、`add_paradigm`、`update_paradigm`、`delete_paradigm`、`derive_forms`、`preview_paradigm`、`apply_paradigm`、`reconcile_paradigm`、`reverse_derive` |
 | 文字与字形 | 管理文字、试写和查看映射。字形、附标、笔画、字偶与部件可按集合编辑。字体分块返回。 | `list_scripts`、`get_script`、`add_script`、`update_script`、`delete_script`、`transcribe_script`、`glyph_mapping`、`export_script_font` |
 | 语料、短语和译文工作台 | 查询和编辑原文、译文及词块，切换分析、手动拆词、逐条或批量确认。工作台按已有数据给出候选与拼接草稿，需自行核对语法。 | `list_sentences`、`get_sentence`、`add_sentence`、`update_sentence`、`delete_sentence`、`list_phrases`、`get_phrase`、`add_phrase`、`update_phrase`、`delete_phrase`、`search_corpus`、`search_phrases`、`gloss_sentence`、`get_text_analysis`、`preview_reanalysis`、`reanalyze_texts`、`set_token_analysis`、`confirm_text_analysis`、`compare_sentences`、`translation_workbench` |
-| 文档 | 管理正文、格式与 CSS，查找段落和引用，插入标题链接、标记、脚注与旁注。 | `list_documents`、`get_document`、`add_document`、`update_document`、`delete_document`、`inspect_document`、`preview_document`、`list_document_targets`、`edit_document_range`、`insert_document_reference`、`insert_document_anchor`、`edit_document_note` |
+| 文档 | 管理 Markdown、HTML 和 LaTeX 文档，预览正文，查找段落和引用，以对应格式插入链接、嵌入、标记、脚注与旁注。 | `list_documents`、`get_document`、`add_document`、`update_document`、`delete_document`、`inspect_document`、`preview_document`、`list_document_targets`、`edit_document_range`、`insert_document_reference`、`insert_document_anchor`、`edit_document_note` |
 | 目录、导入与统计 | 浏览、复制或移动目录与记录，预览和提交导入、分批导出、查看统计、数据质量与同源对照。 | `browse_directory`、`manage_directory`、`preview_import`、`import_data`、`export_data`、`language_stats`、`check_data`、`compare_cognates` |
 
 ### 查看和编辑工程数据 {#mcp-records}
@@ -272,11 +276,13 @@ MCP（Model Context Protocol）是 LLM 客户端接外部工具的通用协议�
 | 词条 `lexemes` | 默认追加。显式传入 `overwriteExisting: true` 时，按词头和提供的词类唯一匹配，合并非空字段。匹配有歧义时另建词条并报告 | `csv`、`tsv`、`lines`、`markdown`、`html` |
 | 语素 `morphemes` | 表格里的形式列可用 `form` 作表头，手动映射时选 `lemma` | `csv`、`tsv`、`lines` |
 | 例句 `sentences`、短语 `phrasebook` | 自动跳过原文为空或重复的记录。也能读回千语集导出的对应 JSON | `csv`、`tsv`、`lines`、`json`。例句另支持 `leipzig`、`markdown`、`html`、`latex` |
-| 文档 `docs` | 在 `documents` 中传入形如 `{"name":"intro.md","content":"# Intro"}` 的对象，或在 `text` 中传入它们组成的 JSON 数组。HTML 仅导入安全的静态正文 | `json`，包含文件名与正文 |
+| 文档 `docs` | 在 `documents` 中传入形如 `{"name":"intro.md","content":"# Intro"}` 的对象，或在 `text` 中传入它们组成的 JSON 数组。也可导入 `.tex` 源码。HTML 仅导入安全的静态正文 | `json`，包含文件名与正文 |
 
 前三行都支持 CSV、TSV 和逐行文本（`lines`）。表格默认有表头，逐行文本默认没有。识别不准时，请用 `hasHeader` 指明是否有表头，再按列顺序传入 `columns`，如 `["lemma","definition:en","","tags"]`，空字符串表示跳过这一列。每批最多 500 条数据、80 列或 40 篇文档，输入内容合计不超过 256000 个 UTF-16 代码单元。
 
 **导出文本。** 用 `{"target":"sentences","format":"markdown","limit":20}` 调用 `export_data` 可导出前 20 条例句的行间注释，也可以用 `ids` 选定记录。每批最多 500 条，每次最多返回 64000 个 UTF-16 代码单元。若 `nextStart` 不为空，保持其它参数不变，将其作为 `start` 继续请求，按顺序拼接各段 `text`。本批完成后，把 `nextOffset` 作为 `offset` 并去掉 `start` 取下一批。每批都是独立的文件内容。
+
+LaTeX 文档使用 `format: "latex"`。`preview_document` 可预览源码，插入链接、引用和注释时沿用 LaTeX 语法。读取带录音的词条时，MCP 只返回录音文件名，不会回传音频内容。
 
 **核对数据。** 以下查询都不会修改工程。
 

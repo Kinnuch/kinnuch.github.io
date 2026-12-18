@@ -1,25 +1,46 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/index.html
 title: Qonlang · User guide
 description: Qonlang is a desktop workbench for every conlanger — lexicon, morphemes, sound changes, phonology, scripts, paradigms, glossed corpus, phrasebook, docs and dictionary export. This is the complete guide, module by module.
+lang: en
+section: overview
+slug: index
 ---
 
-<style>
-  .qonlang-logo { text-align: center; margin: 0.5em 0 1.5em; }
-  .qonlang-logo img { width: 360px; max-width: 80%; height: auto; }
-  .qonlang-logo .on-dark { display: none; }
-  [data-theme="dark"] .qonlang-logo .on-light { display: none; }
-  [data-theme="dark"] .qonlang-logo .on-dark { display: inline; }
-</style>
-<p class="qonlang-logo">
-  <img class="on-light" src="/cerf/qonlang/assets/lockup-full-teal.svg" alt="Qonlang · 千语集">
-  <img class="on-dark" src="/cerf/qonlang/assets/lockup-full-white.svg" alt="Qonlang · 千语集">
-</p>
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Qonlang · Interactive Visual Guide <span class="q-badge q-badge-accent">v1.4.0</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-nav">Left Rail</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-search">Smart Search</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-lang">Current Lang</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-insp">Inspector</button>
+      <a class="q-btn q-primary q-sm" href="/cerf/qonlang/en/faq/">Quick FAQ</a>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Interactive App Mirror:</strong> This guide mirrors Qonlang’s real 3-pane desktop layout. Click any module icon on the left, any topbar button, or any numbered arrow on the screenshots below to inspect steps and worked examples on the right.</div>
+</div>
+
+<section class="q-stage" id="stage-overview-shell" data-stage-title="3-Pane Workspace Anatomy: Every Region Explained">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 3-Pane Workspace Anatomy: Every Region Explained</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="overview-shell" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/overview-shell.webp" alt="3-Pane Workspace Anatomy: Every Region Explained" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
 
 # Qonlang · User guide
-
-[中文版](/cerf/qonlang/)
 
 Qonlang (千语集) is a desktop application **for every conlanger** (installers for Windows, macOS and Linux; the same code also runs in a browser). It ships with no terminology from any particular language: parts of speech, cases, dimensions, abbreviations, dialects and scripts are all defined by you, inside the project. The software only ties them together — entering words and roots, writing sound-change rules, deriving pronunciations from your phonology, glossing example sentences automatically, building custom scripts and exporting dictionaries.
 
@@ -30,6 +51,26 @@ Qonlang (千语集) is a desktop application **for every conlanger** (installers
 Every page in the app has a **User guide** button next to its title. It first runs an **illustrated tour** on the interface itself — highlighting the key parts with arrows and captions, step by step (1/N) — and at the end asks whether you want to open the matching chapter on this site. The tour **takes you there**: it switches to the sub-page, table or view a step is about, opening the inspector when needed, and puts everything back the way you left it when the tour ends or you skip it. Each module's tour runs automatically only once; after that the button opens this site directly. If you want the tour every time, tick the option in that final dialog, or turn it on in [Settings](/cerf/qonlang/en/settings/). The **User guide** button in the left column of the start page leads here. When the interface is in English, these buttons open this English guide.
 
 ## Module guides
+
+<div class="q-mod-grid">
+  <a class="q-mod-card" href="/cerf/qonlang/en/getting-started/"><div class="q-mod-card-head"><span>Start &amp; Basics</span><span>→</span></div><p>Install, Daily Gallery, 4 project templates, Example projects &amp; 4 mini-games</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/languages/"><div class="q-mod-card-head"><span>Languages</span><span>→</span></div><p>Drag-and-drop family tree, Tree diagram, branch stats, compare &amp; stages</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/phonology/"><div class="q-mod-card-head"><span>Phonology</span><span>→</span></div><p>IPA charts, shared classes &amp; features, orthography→IPA, stress &amp; wordgen</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/script/"><div class="q-mod-card-head"><span>Script</span><span>→</span></div><p>Hand-draw pad, image vectorization, marks, kerning, packing, vertical &amp; TTF export</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/sound-changes/"><div class="q-mod-card-head"><span>Sound Changes</span><span>→</span></div><p>Visual rules, simultaneous groups, Chain Graph, bidirectional tables &amp; batch evolution</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/morphemes/"><div class="q-mod-card-head"><span>Morphemes</span><span>→</span></div><p>Roots &amp; affixes, spelling/IPA allomorph contexts, dimension selectors &amp; stress</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/lexicon/"><div class="q-mod-card-head"><span>Lexicon</span><span>→</span></div><p>Entry cards, 1.4.0 audio, taxonomy, custom modules, relation graph &amp; CSV/dict I/O</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/paradigms/"><div class="q-mod-card-head"><span>Paradigms</span><span>→</span></div><p>Slot pipelines, conditions, pron steps, variants, matrix/tree layouts &amp; reconcile</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/corpus/"><div class="q-mod-card-head"><span>Corpus</span><span>→</span></div><p>Auto-gloss, hover popovers, interlinear editor, Workbench &amp; 1.4.0 batch ZIP</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/phrasebook/"><div class="q-mod-card-head"><span>Phrasebook</span><span>→</span></div><p>Categorized phrases, auto-IPA, variants, multiple views &amp; shared folders</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/docs/"><div class="q-mod-card-head"><span>Docs</span><span>→</span></div><p>Markdown/HTML/LaTeX, 17-tool bar, 11-type inline create &amp; embed, templates &amp; ZIP</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/skin/"><div class="q-mod-card-head"><span>Theme</span><span>→</span></div><p>10 light/dark presets, background, 7 font slots, Entry Card &amp; 31-font library</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/chars/"><div class="q-mod-card-head"><span>Chars</span><span>→</span></div><p>Focus-safe Ctrl+I picker, feature search, star favorites, compose &amp; project glyphs</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/settings/"><div class="q-mod-card-head"><span>Settings</span><span>→</span></div><p>6-section settings, GPU/LLM, Field-Survey Excel, Read-Only &amp; Qonsona Study Pack</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/extending/"><div class="q-mod-card-head"><span>Plugins &amp; MCP</span><span>→</span></div><p>UI Translation, 1.4.0 Voice Support, JS plugin API &amp; 128 local MCP tools</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/en/faq/"><div class="q-mod-card-head"><span>Quick FAQ</span><span>→</span></div><p>"Where is feature X and how do I use it?" — fast Q&amp;A finder</p></a>
+</div>
+
 
 In the order of the navigation bar, top to bottom:
 
@@ -123,3 +164,5 @@ Both project files are also in the repository's `examples/` folder.
 ## Feedback
 
 Please report problems and suggestions on [GitHub Issues](https://github.com/Kinnuch/Qonlang/issues), or contact the author through the Friends links on this site.
+
+</div>

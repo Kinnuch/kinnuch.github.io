@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/morphemes/index.html
 title: Qonlang · Morphemes
 description: The Morphemes page in Qonlang — one table for roots, affixes, clitics and particles, allomorphs chosen by environment or by grammatical values, and how morphemes are used by paradigm generators and corpus segmentation.
+lang: en
+section: morphemes
+slug: morphemes
 ---
 
-# Morphemes
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Morphemes <span class="q-badge">17 items</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-hotspot="mo-table">Entries</button>
+      <button type="button" data-hotspot="mo-head">Statistics</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="mo-head">View / Edit</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="mo-head">CSV Import / Export</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="mo-allo">Allomorphs &amp; Values</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Core Linkage:</strong> Paradigms invoke morphemes via <code>@morpheme</code>, Corpus strips affixes using their glosses, and Sound Changes can match all allomorphs at once.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/morphemes/) · fifth item in the navigation bar
+<section class="q-stage" id="stage-morphemes-list" data-stage-title="Morpheme Table & Edit Inspector (Allomorph Environments & Dimension Values)">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Morpheme Table & Edit Inspector (Allomorph Environments & Dimension Values)</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="morphemes-list" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/morphemes-list.webp" alt="Morpheme Table & Edit Inspector (Allomorph Environments & Dimension Values)" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Morphemes
 
 The Morphemes page is **one table for roots, affixes, clitics and particles**. The division of labour with the lexicon: the lexicon stores **lexemes** (finished words with a part of speech, senses and inflected forms), while the Morphemes page stores the **parts**. A proto-language's list of roots usually lives here.
 
@@ -108,3 +143,5 @@ Sound-change, orthography and script mapping rules can all write `@name`, where 
 
 - Two morphemes with the same form but different meanings (homonyms) can coexist in one language, as long as their glosses differ.
 - **Export** in the title bar exports a morpheme CSV (for the current language); the Lexicon page's export menu has it too.
+
+</div>

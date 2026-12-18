@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/corpus/index.html
 title: Qonlang · Corpus
 description: The Corpus page in Qonlang — entering example sentences, automatic gloss analysis, the interlinear editor, confirmation and preferred analyses, hover cards, four export formats and custom templates, statistics and the abbreviation list.
+lang: en
+section: corpus
+slug: corpus
 ---
 
-# Corpus
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Corpus <span class="q-badge">Nav #8</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-corpus-list">Sentences &amp; Folders</button>
+      <button type="button" data-stage-jump="stage-corpus-editor">Interlinear Editor</button>
+      <button type="button" data-stage-jump="stage-corpus-workbench">Workbench &amp; Deck</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="cp-tabs">Stats / Abbr / Dedup</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="cp-dir">1.4.0 Batch ZIP Export</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Smart Interlinear Suite:</strong> Auto-glossing, affix stripping, hover reassignment, reverse Translation Workbench + Attachment Deck, and 1.4.0 multi-select batch ZIP export!</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/corpus/) · eighth item in the navigation bar
+<section class="q-stage" id="stage-corpus-list" data-stage-title="View 1 · Sentence Cards (Script + Gloss + Hover) & Shared Folder Inspector">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 1 · Sentence Cards (Script + Gloss + Hover) & Shared Folder Inspector</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="corpus-list" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/corpus-list.webp" alt="View 1 · Sentence Cards (Script + Gloss + Hover) & Shared Folder Inspector" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Corpus
 
 The Corpus page collects example sentences and produces an **interlinear gloss** for every word automatically. It has three sub-pages: **Sentences**, **Statistics** and **Abbreviations**.
 
@@ -70,6 +105,23 @@ In [Theme → Fonts](/cerf/qonlang/en/skin/#4-font-slots), **Corpus text size** 
 **Find duplicates**: the button next to the title finds sentences in the current language with identical or similar (≥80%) text. Pairs that differ only in their source are merged straight away, with the source written as "A & B"; similar but not identical pairs (or pairs with conflicting translations) are listed in a dialog where you tick the ones to merge. A merge keeps the upper sentence's text and analyses and fills in missing translations, tags and extra lines.
 
 ### Translation workbench {#workbench}
+
+<section class="q-stage" id="stage-corpus-workbench" data-stage-title="View 3 · Translation Workbench & Attachment Deck">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 3 · Translation Workbench & Attachment Deck</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="corpus-workbench" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/corpus-workbench.webp" alt="View 3 · Translation Workbench & Attachment Deck" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 When you know what a sentence should mean but not yet how to write it, build it backwards from the translation:
 
@@ -153,6 +205,23 @@ Every word gets some candidates, and the first is selected by default. Words tha
 
 ## 3. The interlinear editor
 
+<section class="q-stage" id="stage-corpus-editor" data-stage-title="View 2 · Interlinear Editor (Token Cards, Manual Split & Confirm)">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 2 · Interlinear Editor (Token Cards, Manual Split & Confirm)</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="corpus-editor" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/corpus-editor.webp" alt="View 2 · Interlinear Editor (Token Cards, Manual Split & Confirm)" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 Each word gets a small card with, from top to bottom: the original word, its segmentation (`kaso-da`), the gloss (`house-LOC`), the candidate drop-down, confirm ✓, **Refresh candidates**, and, when nothing is found, **New lexeme**. This opens a form with the surface text prefilled. You can edit the headword, enter definitions and optionally select relation types and target entries. Confirm to create the entry and link the token while retaining the sentence as written.
 
 - Both the segmentation and the gloss boxes can be edited; your edit becomes a custom analysis and moves to the top. The separator is shown as you wrote it, `-` or `=` (where you didn't write one it follows the morpheme type: clitics use `=`).
@@ -194,7 +263,7 @@ Below the search box is **Also rewrite the word in the sentence**, off by defaul
 | Markdown | A table |
 | HTML | Classes such as `gloss__row` / `gloss__w` / `gloss__m` / `gloss__g` / `gloss__script`, so you can style it on your own web page |
 | LaTeX | The `\gll` format of `gb4e` |
-| Custom template | `{{text}} {{translation}} {{source}} {{morphs}} {{gloss}} {{script}}`, with a per-word block `{{#tokens}}{{sep}}{{surface}} {{morphs}} {{gloss}}{{/tokens}}`; templates can be saved in the project |
+| Custom template | `&#123;&#123;text&#125;&#125; &#123;&#123;translation&#125;&#125; &#123;&#123;source&#125;&#125; &#123;&#123;morphs&#125;&#125; &#123;&#123;gloss&#125;&#125; &#123;&#123;script&#125;&#125;`, with a per-word block `&#123;&#123;#tokens&#125;&#125;&#123;&#123;sep&#125;&#125;&#123;&#123;surface&#125;&#125; &#123;&#123;morphs&#125;&#125; &#123;&#123;gloss&#125;&#125;&#123;&#123;/tokens&#125;&#125;`; templates can be saved in the project |
 
 Each script line in the preview uses that script’s own font. Segmentation and gloss use monospaced text. Plain text contains the characters and line breaks; select the corresponding font in the receiving application to see the same glyphs.
 
@@ -263,3 +332,5 @@ The abbreviations used in glosses (`PL`, `LOC`…) and their full names (in seve
 - How well the attachment deck sorts things depends on how much of the corpus is analysed: the more confirmed sentences there are, the clearer it is which morphemes go with which kind of word, on which side, and in what order. With no corpus yet it makes a rough guess from paradigms and dimensions; filling in a dimension's **For parts of speech** and glossing morphemes with Leipzig abbreviations (PL, PST…) both help it sort more accurately.
 - When the same word means different things in different sentences, just pick and confirm the right candidate in each; the first choice is only the default order. Filling in translations greatly reduces how often you have to pick.
 - To tidy up in bulk, complete the lexicon first and then **Re-analyze all** — faster than fixing words one by one.
+
+</div>

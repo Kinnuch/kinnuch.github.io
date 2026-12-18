@@ -1,13 +1,66 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/lexicon/index.html
 title: Qonlang · 词库
 description: 千语集「词库」页：显示与录入模式、自定义列与列宽、词条字段、义项与词源链、可逐步改的历史形式、重复合并、多选与批量标签、例句挂载、关系图、CSV 与 Lexicanter 导入、词典导出。
+lang: zh
+section: lexicon
+slug: lexicon
 ---
 
-# 词库
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">词库 <span class="q-badge">40 条</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-lexicon-list">词条列表</button>
+      <button type="button" data-stage-jump="stage-lexicon-edit">录入 &amp; 录音</button>
+      <button type="button" data-stage-jump="stage-lexicon-taxonomy">词类与维度</button>
+      <button type="button" data-stage-jump="stage-lexicon-graph">关系图</button>
+      <button type="button" data-stage-jump="stage-lexicon-import">CSV 导入</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="lx-io">列 / 收藏 / 导出词典</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="lx-card">词条卡详解</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>软件核心枢纽：</strong>发音与文字自动随音系和文字规则更新，屈折形随构形自动生成，例句随语料自动反查。点击上方五个标签直达对应实景图解！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/lexicon/) · 导航栏第六项
+<section class="q-stage" id="stage-lexicon-list" data-stage-title="主视图 · 虚拟滚动词条表 + 右侧完整词条卡（以 Aelith kaso 为例）">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 主视图 · 虚拟滚动词条表 + 右侧完整词条卡（以 Aelith kaso 为例）</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-list" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/lexicon-list.webp" alt="主视图 · 虚拟滚动词条表 + 右侧完整词条卡（以 Aelith kaso 为例）" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<section class="q-stage" id="stage-lexicon-taxonomy" data-stage-title="子页 · 词类与维度（复合词类、词干槽、语法维度与自定义检视器模块）">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 · 词类与维度（复合词类、词干槽、语法维度与自定义检视器模块）</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-taxonomy" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/lexicon-taxonomy.webp" alt="子页 · 词类与维度（复合词类、词干槽、语法维度与自定义检视器模块）" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 词库
 
 词库是项目的核心：每条记录是一个**词位**（lexeme）——单词、词类、义项、词源、词干与屈折形、发音、文字写法、关系、标签。
 
@@ -91,6 +144,23 @@ description: 千语集「词库」页：显示与录入模式、自定义列与�
 
 ## 3. 词条字段（录入模式）
 
+<section class="q-stage" id="stage-lexicon-edit" data-stage-title="录入模式 · 多义项、不规则发音、构形槽位、对重音影响与 1.4.0 词条录音">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 录入模式 · 多义项、不规则发音、构形槽位、对重音影响与 1.4.0 词条录音</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-edit" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/lexicon-edit.webp" alt="录入模式 · 多义项、不规则发音、构形槽位、对重音影响与 1.4.0 词条录音" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 语言有多套正字法时，在词条「发音」区域勾选要在显示模式列出的读音。初始全部勾选，可以按词条单独调整；修改显示选项会保留已录入的 IPA。只有一套正字法时直接显示读音。
 
 每张义项卡片右上角的「×」用于删除该义项。误删时可以撤销，继续录入时点击义项列表下方的「添加义项」。
@@ -143,6 +213,23 @@ description: 千语集「词库」页：显示与录入模式、自定义列与�
 若词头包含要拆出的前缀或后缀，先在词头框中选中开头或末尾的那一段，再点击所绑定语素旁的「拆分词头」；也可以在拆分面板里明确填写该部分，包含需要去掉的分隔符。核对「剩余词干」和保存名称，点击「确认保存词干」才会写入命名词干；原词头保持不变。已有同名且内容不同的词干会先要求确认替换。词干交替仍分别填写不同的命名词干，独立后缀仍单独绑定，不把交替和后缀合成一个固定词尾。
 
 ## 4. 词源链
+
+<section class="q-stage" id="stage-lexicon-graph" data-stage-title="词条关系图 · 祖语来源、派生复合词、同源网络与姊妹语对比">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 词条关系图 · 祖语来源、派生复合词、同源网络与姊妹语对比</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-graph" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/lexicon-graph.webp" alt="词条关系图 · 祖语来源、派生复合词、同源网络与姊妹语对比" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 拖动义项或词源成分旁的把手可调整顺序。复合来源候选会同时比较词头和已保存的屈折形，选择后保留来源词条与匹配的形态。
 
@@ -211,6 +298,23 @@ description: 千语集「词库」页：显示与录入模式、自定义列与�
 
 ## 7. 导入
 
+<section class="q-stage" id="stage-lexicon-import" data-stage-title="CSV 导入向导 · 列映射、词类/语域标记与右侧实时导入样例">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> CSV 导入向导 · 列映射、词类/语域标记与右侧实时导入样例</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-import" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/lexicon-import.webp" alt="CSV 导入向导 · 列映射、词类/语域标记与右侧实时导入样例" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 - **导入样例**：导入时右侧检视器显示「导入样例」——按现在的设置导入后前几条是什么样子（单词、词类、义项的词类与语域、标签、发音、词源等）；改了列映射、选项、标记的处理，样例马上跟着变，变了的地方先高亮再慢慢褪掉。项目里已经有同名单词的标「已有同名」。
 - **CSV**：向导里选文件或直接粘贴表格（TSV），逐列指定含义，下拉里按「导入为」只列能填的字段：词条可以填单词、语言、词类、释义（某语言）、语域、义项标签、标签、方言、语法特征、发音（哪套正字法）、文字写法（哪套文字）、词源类别、词源来源（来源语言）、词源中间态（说明）、词源说明、关系（种类）、词干、屈折形、构形、构形变体、备注（前缀）、检视器模块（标题）、对重音影响；语素可以填形式、语言、类型、第二形式、gloss、意义、异体形、语法特征、标签、词源各项、备注、对重音影响。列映射可存为预设。目标可以是词条或语素。向导右上角的「格式说明」打开下面的 [CSV 格式](#csv-format)。
   - 勾上「释义按分号拆成多个义项」（默认开）后，`A；B；C` 会变成三个义项，列表里显示成「1、A 2、B 3、C」；原文里已有的 `1、` 编号会去掉。
@@ -248,7 +352,7 @@ CSV、TSV、TXT 与粘贴表格共用以下词条选项，默认都不勾选；�
   - **HTML**：双栏打印样式，按首字母分组，词头、文字、发音、词类、义项、词干与屈折形、词源、备注（各项可选，义项语言可选）；义项自己的词类跟词条不一样时写在释义前面。
   - **Markdown**：适合放进 wiki。
   - **PDF**：桌面版直接输出文件，网页版走打印对话框。
-  - **逐条模板**：`{{lemma}} {{ipa}} {{pos}} {{script}} {{definition}} {{etymology}} {{notes}} {{tags}} {{language}}`，块 `{{#senses}}{{n}} {{pos}} {{text}} {{lang}}{{/senses}}`（`{{pos}}` 是义项自己的词类，跟词条一样时为空）、`{{#forms}}{{label}} {{text}}{{/forms}}`。右侧实时预览前几条；模板可保存进项目，导出文本或复制。
+  - **逐条模板**：`&#123;&#123;lemma&#125;&#125; &#123;&#123;ipa&#125;&#125; &#123;&#123;pos&#125;&#125; &#123;&#123;script&#125;&#125; &#123;&#123;definition&#125;&#125; &#123;&#123;etymology&#125;&#125; &#123;&#123;notes&#125;&#125; &#123;&#123;tags&#125;&#125; &#123;&#123;language&#125;&#125;`，块 `&#123;&#123;#senses&#125;&#125;&#123;&#123;n&#125;&#125; &#123;&#123;pos&#125;&#125; &#123;&#123;text&#125;&#125; &#123;&#123;lang&#125;&#125;&#123;&#123;/senses&#125;&#125;`（`&#123;&#123;pos&#125;&#125;` 是义项自己的词类，跟词条一样时为空）、`&#123;&#123;#forms&#125;&#125;&#123;&#123;label&#125;&#125; &#123;&#123;text&#125;&#125;&#123;&#123;/forms&#125;&#125;`。右侧实时预览前几条；模板可保存进项目，导出文本或复制。
 
 ### CSV 格式 {#csv-format}
 
@@ -312,3 +416,5 @@ seru,名词/动词,n. 光；v. 照亮,,,
 - 删除词条可撤销；引用它的关系与词源会显示为 `?`，不会报错。
 - 多语言项目里想批量看祖语与子语言的对应，用「全部语言」+ 列里勾「词源」。
 - 想把词库贴进自己的网站，优先用逐条模板，输出格式完全由你定。
+
+</div>

@@ -1,13 +1,47 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/docs/index.html
 title: Qonlang · Docs
 description: Markdown, HTML and LaTeX documents in Qonlang, with inline creation, embedded records, split preview and export.
+lang: en
+section: docs
+slug: docs
 ---
 
-# Docs
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Docs <span class="q-badge q-badge-accent">Markdown · HTML · LaTeX</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-docs-split">Visual / Split &amp; Templates</button>
+      <button type="button" data-stage-jump="stage-docs-latex">1.4.0 LaTeX &amp; ZIP</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="dc-tools">17 Tools &amp; Inline Create</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="dc-insp">6 Templates &amp; Export</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Grammar &amp; Paper Studio:</strong> New in 1.4.0—inline Create &amp; Embed for all 11 record types plus native LaTeX editing, safe split preview, and Overleaf ZIP export!</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/docs/) · tenth item in the navigation bar
+<section class="q-stage" id="stage-docs-split" data-stage-title="View 1 · Visual Split Editing, 17-Tool Bar, Folders & Classic Book Template">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 1 · Visual Split Editing, 17-Tool Bar, Folders & Classic Book Template</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="docs-split" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/docs-split.webp" alt="View 1 · Visual Split Editing, 17-Tool Bar, Folders & Classic Book Template" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Docs
 
 The Docs page holds **Markdown, HTML or LaTeX pages inside the project**: grammar notes, cultural background, translation notes, a coining log. Lexicanter's Docs and Inflections tables become Markdown pages here after import.
 
@@ -75,6 +109,23 @@ Set each page's **Body format** in the inspector. Markdown remains the default. 
 ## 2. Supported syntax
 
 ### LaTeX source and split preview {#latex}
+
+<section class="q-stage" id="stage-docs-latex" data-stage-title="View 2 · 1.4.0 LaTeX Source, KaTeX Split Preview & Overleaf ZIP Export">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 2 · 1.4.0 LaTeX Source, KaTeX Split Preview & Overleaf ZIP Export</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="docs-latex" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/docs-latex.webp" alt="View 2 · 1.4.0 LaTeX Source, KaTeX Split Preview & Overleaf ZIP Export" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 Set **Body format** to **LaTeX**. Edit the source on the left and check the preview on the right. Paste a full document or enter a fragment and choose **Document template** to add a preamble and document environment. The visual editor remains available for Markdown and HTML. Changing formats preserves the source.
 
@@ -215,3 +266,5 @@ Positions count UTF-16 code units in the source, starting at zero. The range inc
 - **Check formatting.** Set `section` to `paragraphs` in `inspect_document` to read visible paragraphs. Pass `docId` and temporary `source` to `preview_document` to see sanitized HTML without changing the project. For long pages, continue reading the source or preview at `nextStart`.
 - **Insert a reference.** Find the target by kind with `list_document_targets` and pass its ID as `targetId` to `insert_document_reference`. Inspect `section: "references"` to check links and missing targets.
 - **Add bookmarks and notes.** Inspect `section: "anchors"` for headings and bookmarks or `section: "notes"` for notes. Use `insert_document_anchor` to add a bookmark or link and `edit_document_note` to add, change or remove a footnote or sidenote. Insertions take `docId`, `revision` and a source `position`. When editing or removing a note, use `noteId` in place of the position.
+
+</div>

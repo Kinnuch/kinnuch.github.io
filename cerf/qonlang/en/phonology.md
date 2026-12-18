@@ -1,13 +1,50 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/phonology/index.html
 title: Qonlang · Phonology
 description: The Phonology page in Qonlang — phoneme inventory and features, classes, spelling-to-IPA rules with case equivalence, syllabification, stress and tone, phonotactic checks, and a word generator that learns from the lexicon.
+lang: en
+section: phonology
+slug: phonology
 ---
 
-# Phonology
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Phonology <span class="q-badge q-badge-accent">Aelith</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-phonology-inventory">Phonemes</button>
+      <button type="button" data-stage-jump="stage-phonology-classes">Classes</button>
+      <button type="button" data-stage-jump="stage-phonology-orthography">Orthography</button>
+      <button type="button" data-stage-jump="stage-phonology-prosody">Syllables</button>
+      <button type="button" data-stage-jump="stage-phonology-wordgen">Wordgen</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ph-insp">Features &amp; Spellings</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="phw-gen">Natural Wordgen</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Five Sub-Tabs:</strong> Click any tab above to jump to its real Qonlang 1.4.0 annotated view, or click numbered arrows to inspect how phonemes, classes, orthography, stress, and wordgen work.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/phonology/) · second item in the navigation bar
+<section class="q-stage" id="stage-phonology-inventory" data-stage-title="Tab 1 · Phonemes: Clickable IPA Chart, Regrouping & Auto-Naming">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tab 1 · Phonemes: Clickable IPA Chart, Regrouping & Auto-Naming</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-inventory" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/phonology-inventory.webp" alt="Tab 1 · Phonemes: Clickable IPA Chart, Regrouping & Auto-Naming" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Phonology
 
 The Phonology page has five sub-pages: **Phonemes**, **General classes**, **Orthography**, **Syllables & prosody** and **Phonotactics & generator**. Everything here belongs to the current language selected in the top bar.
 
@@ -36,6 +73,23 @@ Each phoneme's **features** (type, voicing, place, manner, height, backness, rou
 
 ## 2. General classes
 
+<section class="q-stage" id="stage-phonology-classes" data-stage-title="Tab 2 · General Classes: Language-Wide Classes & Features">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tab 2 · General Classes: Language-Wide Classes & Features</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-classes" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/phonology-classes.webp" alt="Tab 2 · General Classes: Language-Wide Classes & Features" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 Classes are the sets such as `V`, `C` and `{Vlong}` used in the rule language. There are two ways to build one:
 
 - **By members**: list the members directly. Without separators, the input is split by character; separate multi-character members with spaces or commas, as in `ts ng`.
@@ -57,6 +111,23 @@ Keyboard `g` and IPA `ɡ` are equivalent in rules, transcription, search, segmen
 
 ## 3. Orthography
 
+<section class="q-stage" id="stage-phonology-orthography" data-stage-title="Tab 3 · Orthography: Multiple Scripts, @phonemes & Live Tester">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tab 3 · Orthography: Multiple Scripts, @phonemes & Live Tester</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-orthography" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/phonology-orthography.webp" alt="Tab 3 · Orthography: Multiple Scripts, @phonemes & Live Tester" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 A language can have several orthographies (a Latin romanisation, a Cyrillic transcription, a scholarly transcription…), one of which is the **primary orthography** — lemmas in the lexicon are entered in it. There is one button per orthography at the top; press one and drag it onto another to change their order.
 
 Enter a spelling for a phoneme in the inspector, then select the same orthography on the **Orthography** tab. **Phoneme spelling entries** shows the generated rows. For example, entering `sh` for `ʃ` gives you `sh → ʃ`. Forward transcription accepts every listed spelling.
@@ -73,6 +144,23 @@ The rule language is exactly the same as on the Sound changes page (see [Rule la
 The try-out follows the setting immediately. Existing automatic pronunciations are recomputed lazily for the displayed entry card, inspector or corpus hover card; opening a project does not scan the lexicon or rewrite stored data. Pronunciation search, filters and sorting still use stored fields; use the button below to refresh the whole lexicon when needed. **Re-transcribe all entries** recomputes every entry of the current language from the primary orthography; pronunciations marked **irregular** in an entry are not overwritten.
 
 ## 4. Syllables & prosody
+
+<section class="q-stage" id="stage-phonology-prosody" data-stage-title="Tab 4 · Syllables & Prosody: Templates, Splits & Custom Stress">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tab 4 · Syllables & Prosody: Templates, Splits & Custom Stress</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-prosody" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/phonology-prosody.webp" alt="Tab 4 · Syllables & Prosody: Templates, Splits & Custom Stress" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 Define pitch accent patterns in Syllables & prosody, choose syllables or morae as the timing unit, and assign a pattern to an entry. The contour shows high and low levels and the following position, distinguishing final drop from a flat ending. Stress notation can be set in Settings or overridden for a language.
 
@@ -122,6 +210,23 @@ Transcription and syllabification are separate steps. Without an `eo` merger, wi
 
 ## 5. Phonotactics & generator
 
+<section class="q-stage" id="stage-phonology-wordgen" data-stage-title="Tab 5 · Phonotactics & Word Generator: Audit & Lexicon-Learning Gen">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tab 5 · Phonotactics & Word Generator: Audit & Lexicon-Learning Gen</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-wordgen" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/phonology-wordgen.webp" alt="Tab 5 · Phonotactics & Word Generator: Audit & Lexicon-Learning Gen" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 You can continue using the interface or cancel while words are being generated. After switching languages or projects, or changing generation settings, generate again to use the new inputs.
 
 After assembling the whole word, the generator folds the active orthography’s multigraph spellings, including across joins. A display fold eo → ê can make qeostist appear as qêstist. Copy and Add to lexicon use that spelling. **Displayed spelling and actual IPA are separate:** a local placeholder not declared as a phoneme returns to its original units in IPA. Different spelling and IPA are shown separately. To check pronunciation directly, select **IPA** under Syllables & prosody → Test → Input as and enter the IPA without spelling conversion. Existing entry pronunciations can also be inspected in Lexicon; irregular ones keep their manual value.
@@ -157,3 +262,5 @@ In spelling mode, class members in a syllable template can still be entered in I
 - **Tone marks disturb syllabification**: add the tone letters to the tone table and they will be ignored during analysis.
 - **A spelling like th is split into two sounds**: use an actual replacement `th > θ`, or enter th in the θ phoneme’s **Spelling per orthography**. A local `th|θ` placeholder only remains θ in output when the target is explicitly declared as a phoneme or another preservation rule applies; the declaration alone is not an actual replacement. Use Spelling input to test spelling, or IPA input to test the pronunciation directly.
 - **A symbol should count as both consonant and vowel**: create a class just for it and refer to that class in the syllable template.
+
+</div>

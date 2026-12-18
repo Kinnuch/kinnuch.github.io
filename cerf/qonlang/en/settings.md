@@ -1,13 +1,47 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/settings/index.html
 title: Qonlang · Settings
 description: The Settings page in Qonlang — application settings grouped into cards (interface, saving & startup, updates, display) and project settings (basics, languages & fonts, word splitting & gloss, paradigms), exporting as a folder, one CSV, a read-only copy or a study pack, and clearing data.
+lang: en
+section: settings
+slug: settings
 ---
 
-# Settings
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Settings <span class="q-badge">6 Sections + Inspector</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-settings-project">Project &amp; Exports</button>
+      <button type="button" data-stage-jump="stage-settings-app">General / Analysis / Keys</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="st-tabs">GPU / LLM / Shortcuts</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="stp-exp">1.4.0 Field Sheet &amp; Study Pack</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Two-Pane Settings:</strong> Pick any setting on the left to adjust it in the right inspector with live Before / After comparison cards.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/settings/) · at the very bottom of the navigation bar
+<section class="q-stage" id="stage-settings-project" data-stage-title="Project Settings & 5 Full Exports (Folder, CSV, 1.4.0 Field-Survey Excel, Read-Only, Qonsona Pack)">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Project Settings & 5 Full Exports (Folder, CSV, 1.4.0 Field-Survey Excel, Read-Only, Qonsona Pack)</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="settings-project" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/settings-project.webp" alt="Project Settings & 5 Full Exports (Folder, CSV, 1.4.0 Field-Survey Excel, Read-Only, Qonsona Pack)" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Settings
 
 With a project open, use the six sections at the top of **Settings** to jump to **Project settings**, **General settings**, **Analysis settings**, **MCP and plugins**, **Shortcuts** or **Other settings**. You can also search in the top bar.
 
@@ -49,6 +83,23 @@ Choose **Support development** on the start page to see the developer's personal
 Scan the code with WeChat, then enter and confirm the amount in WeChat. Contributions support Qonlang development.
 
 ## 1. Application (stored in the data folder, per computer)
+
+<section class="q-stage" id="stage-settings-app" data-stage-title="General, Analysis (GPU / External LLM), Shortcuts & Live Before/After Inspector">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> General, Analysis (GPU / External LLM), Shortcuts & Live Before/After Inspector</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="settings-app" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/settings-app.webp" alt="General, Analysis (GPU / External LLM), Shortcuts & Live Before/After Inspector" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 Under **General settings → Folder view**, select **Folder view** to switch between **Icons** and **Details**. Select **Visible details** to choose tags, creation time, file size and type. The help icon beside file size explains how it is calculated. Changes apply to the open project. On the start page, they set local defaults.
 
@@ -231,3 +282,5 @@ At the top, fill in the author credit and tick the languages to export (language
 Items that are not in any lesson still show up in the study app's word list and reviews. Entries, sentences and documents deleted from the project are dropped from lessons, hidden items, levels and recordings the next time this page opens.
 
 A study pack is a JSON file: it starts with `"format": "qonlang-study-pack"`, `version`, the export time and the Qonlang version; `study` holds the settings above (recordings embedded as data URLs) and `project` is the complete project, the same as in a project file. **Open project** in Qonlang does not accept study packs; keep editing the original project file. Study packs cannot be exported from a read-only copy.
+
+</div>

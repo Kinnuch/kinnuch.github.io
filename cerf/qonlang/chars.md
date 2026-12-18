@@ -1,13 +1,43 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/chars/index.html
 title: Qonlang · 字符面板
 description: 千语集的 IPA 字符面板：肺部辅音表、元音图、附标与超音段、自由组合附标、最近与收藏、项目音位与字形，Ctrl+I 随处插入。
+lang: zh
+section: chars
+slug: chars
 ---
 
-# 字符面板
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">字符面板 <span class="q-badge">Ctrl+I 随处唤出</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ch-search">按特征搜索 &amp; 12 页签</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="ch-grid">不抢焦点插入 &amp; 星标收藏</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>随叫随到：</strong>任意输入框按 <code>Ctrl+I</code> 直接打开「收藏」页签，点击字符即插光标处不失焦，悬浮星标一键收藏，还含「组合」叠加附标和「项目字符」！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/chars/) · 导航栏左下角的键盘图标，或任意文本框里按 `Ctrl+I`
+<section class="q-stage" id="stage-chars-panel" data-stage-title="浮动字符面板：IPA 全表、特征检索、星标收藏、附标组合与项目字符">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 浮动字符面板：IPA 全表、特征检索、星标收藏、附标组合与项目字符</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="chars-panel" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/chars-panel.webp" alt="浮动字符面板：IPA 全表、特征检索、星标收藏、附标组合与项目字符" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 字符面板
 
 字符面板是一个浮动窗口（可拖动、可缩放），点一个符号就插入到**最后聚焦的输入框**的光标处，不打断输入。任何页面都能用。
 
@@ -45,3 +75,5 @@ description: 千语集的 IPA 字符面板：肺部辅音表、元音图、附�
 
 - 面板打开时点击不会让输入框失焦，可以连续插入。
 - 在主题里给「语言数据」槽选一款 IPA 覆盖完整的字体（Charis SIL / Gentium Plus），附标叠加才显示正确。
+
+</div>

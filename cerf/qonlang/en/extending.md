@@ -1,13 +1,43 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/extending/index.html
 title: Qonlang · Plugins and MCP
 description: The ways Qonlang opens up — plugins (inspector panels, pages, commands, import/export, paradigm generators), the built-in Interface translation plugin, and the MCP server that lets Claude, Cursor and other LLM clients search your lexicon, run sound changes and, once you confirm, change the project.
+lang: en
+section: extending
+slug: extending
 ---
 
-# Plugins and MCP
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Plugins &amp; MCP <span class="q-badge q-badge-accent">128 MCP Tools</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ex-plug">UI Translate &amp; 1.4.0 Voice Support</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="ex-mcp">Connect Claude / Cursor (MCP)</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Extensions &amp; AI Hub:</strong> Toggle built-in Interface Translation and Voice Support, install custom ES-module JS plugins, or connect Claude/Cursor via 128 audited local MCP tools!</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/extending/) · Settings → MCP and plugins
+<section class="q-stage" id="stage-extending-plugins" data-stage-title="Settings → MCP & Plugins: Local 128-Tool MCP Server & Built-In Plugins">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Settings → MCP & Plugins: Local 128-Tool MCP Server & Built-In Plugins</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="extending-plugins" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/extending-plugins.webp" alt="Settings → MCP & Plugins: Local 128-Tool MCP Server & Built-In Plugins" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Plugins and MCP
 
 Qonlang includes **Interface translation** and **Pronunciation audio**. Both start off. Enable them in **Settings → MCP and plugins**. The desktop app also supports external JavaScript plugins and MCP clients.
 
@@ -298,3 +328,5 @@ Use `offset` and `limit` to page through records. The default is 20 per page and
 - Even if routine confirmations are off, deletion, recent project access, opening and saving projects, undo, redo and local preference changes still need approval. A pending write is rejected if the project, language or connection changes. Only one write may wait for approval at a time.
 - Undo applies to project edits. Saving and exporting are separate operations. The application uses native dialogs for file destinations. Closing a project will not discard unsaved edits. Read-only projects block project writes and protected data exports.
 - The server listens locally. Share the token only with trusted clients. Keep it out of public conversations and examples. Preference tools cannot read the token, switch off confirmation, set external model credentials or install plugins. Check what project information you are willing to share before using a remote model.
+
+</div>

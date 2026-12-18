@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/morphemes/index.html
 title: Qonlang · 语素
 description: 千语集「语素」页：词根、词缀、附着词、小品词的统一表，异体形与环境、按维度取值挑异体形，在构形生成器与语料切分中的用法。
+lang: zh
+section: morphemes
+slug: morphemes
 ---
 
-# 语素
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">语素 <span class="q-badge">17 条</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-hotspot="mo-table">词条表</button>
+      <button type="button" data-hotspot="mo-head">统计</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="mo-head">显示 / 录入</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="mo-head">CSV 导入 / 导出</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="mo-allo">异体形 &amp; 维度条件</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>核心联动：</strong>构形用 <code>@语素名</code> 自动调用这里的异体形，语料自动剥离这里的词缀并取 gloss，音变规则也能用 <code>@名</code> 引用全部异体形！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/morphemes/) · 导航栏第五项
+<section class="q-stage" id="stage-morphemes-list" data-stage-title="语素列表与右侧录入检视器（异体形环境、拼写/IPA 判定与维度取值条件）">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 语素列表与右侧录入检视器（异体形环境、拼写/IPA 判定与维度取值条件）</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="morphemes-list" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/morphemes-list.webp" alt="语素列表与右侧录入检视器（异体形环境、拼写/IPA 判定与维度取值条件）" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 语素
 
 语素页是**词根、词缀、附着词、小品词的统一表**。它和词库的分工是：词库存「词位」（有词类、义项、屈折形的成品词），语素页存「零件」。祖语的词根表通常放在这里。
 
@@ -108,3 +143,5 @@ description: 千语集「语素」页：词根、词缀、附着词、小品词�
 
 - 同一门语言里形式相同但意义不同的两个语素（同形异义）可以并存，gloss 不同即可。
 - 标题栏「导出」导出语素 CSV（跟着当前语言走）；词库页的导出菜单里也有。
+
+</div>

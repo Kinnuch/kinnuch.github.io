@@ -1,0 +1,238 @@
+<!doctype html>
+{%- assign is_en = false -%}
+{%- if page.lang == 'en' or page.url contains '/cerf/qonlang/en/' -%}
+  {%- assign is_en = true -%}
+{%- endif -%}
+{%- assign base = '/cerf/qonlang/' -%}
+{%- if is_en -%}{%- assign base = '/cerf/qonlang/en/' -%}{%- endif -%}
+{%- assign slug = page.slug | default: '' -%}
+{%- if slug == 'index' -%}{%- assign slug = '' -%}{%- endif -%}
+{%- if is_en -%}
+  {%- if slug == '' -%}
+    {%- assign other_url = '/cerf/qonlang/' -%}
+  {%- else -%}
+    {%- assign other_url = '/cerf/qonlang/' | append: slug | append: '/' -%}
+  {%- endif -%}
+{%- else -%}
+  {%- if slug == '' -%}
+    {%- assign other_url = '/cerf/qonlang/en/' -%}
+  {%- else -%}
+    {%- assign other_url = '/cerf/qonlang/en/' | append: slug | append: '/' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign sec = page.section | default: 'overview' -%}
+<html lang="{% if is_en %}en{% else %}zh-Hans{% endif %}" data-guide-lang="{% if is_en %}en{% else %}zh{% endif %}" data-guide-section="{{ sec }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} &#8211; {% endif %}{{ site.title }}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  <link rel="shortcut icon" href="/images/fav.ico">
+  <link rel="icon" type="image/png" href="/images/fav.png">
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/cerf/qonlang/assets/guide-shell.css?v=20261218">
+  <script src="https://cdn.counter.dev/script.js" data-id="4c8f7caa-2b55-46cd-a995-2c4633303773" data-utcoffset="8"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T5N5JY1E21"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T5N5JY1E21');
+  </script>
+</head>
+<body class="q-guide-body">
+  <div class="q-shell" id="q-shell" data-section="{{ sec }}">
+    <!-- Left Navigation Rail — exact mirror of Qonlang Shell.svelte -->
+    <nav class="q-nav" id="q-nav" aria-label="{% if is_en %}Qonlang Modules{% else %}千语集模块导航{% endif %}">
+      <a class="q-nav-logo{% if sec == 'overview' %} active{% endif %}" href="{{ base }}" title="{% if is_en %}Qonlang Guide Overview{% else %}千语集 · 使用指南总览{% endif %}">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85.549 79.367" aria-hidden="true"><path fill="currentColor" d="M73.149,70.92c-4.597-3.376-14.031-10.694-17.676-13.53c6.583-6.669,11.684-14.201,11.684-23.373 c0-12.006-8.837-20.941-19.779-20.425c-9.609,0.454-16.081,8.457-18.846,15.766c0-5.587,0-13.498,0-17.822 c0-8.466,5.855-10.439,5.855-10.439L33.865,0c0,0-15.378,3.724-15.378,17.153c0,5.042,0,16.557,0,24.148 c0,8.466-4.014,9.597-4.014,9.597l0.522,1.096c0,0,13.536-2.882,13.536-16.311c0,0,0-1.531,0-3.859 c3.664-5.951,9.628-9.056,14.876-9.311c8.371-0.407,15.905,5.596,15.905,16.504c0,6.345-1.414,12.182-5.106,17.387 c-0.141-0.11-0.224-0.175-0.224-0.175c-10.658-8.169-22.672,1.373-22.672,1.373l0.552,1.081c0,0,4.464-2.233,10.612,2.287 c1.127,0.829,2.498,1.883,3.988,3.054c-5.376,3.261-10.692,4.121-15.683,4.121c-12.284,0-20.469-10.207-22.173-18.911 c-1.623-8.293-0.787-18.04,5.467-24.736l-0.855-0.84C4.741,31.178,0,39.159,0,50.602C0,65.299,9.589,75.21,22.852,75.21 c8.836,0,17.041-3.203,24.904-10.164c4.751,3.773,10.373,8.43,13.651,11.187c9.875,8.307,24.142-2.529,24.142-2.529l-0.552-1.081 C84.996,72.623,79.84,75.833,73.149,70.92z"/></svg>
+      </a>
+
+      <a class="q-nav-btn{% if sec == 'getting-started' %} active{% endif %}" href="{{ base }}getting-started/" title="{% if is_en %}Start &amp; Basics{% else %}开始使用 / 首页{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="q-nav-label">{% if is_en %}Start{% else %}首页{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'languages' %} active{% endif %}" href="{{ base }}languages/" title="{% if is_en %}Languages{% else %}语言{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span class="q-nav-label">{% if is_en %}Languages{% else %}语言{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'phonology' %} active{% endif %}" href="{{ base }}phonology/" title="{% if is_en %}Phonology{% else %}音系{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+        <span class="q-nav-label">{% if is_en %}Phonology{% else %}音系{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'script' %} active{% endif %}" href="{{ base }}script/" title="{% if is_en %}Script{% else %}文字{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
+        <span class="q-nav-label">{% if is_en %}Script{% else %}文字{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'sound-changes' %} active{% endif %}" href="{{ base }}sound-changes/" title="{% if is_en %}Sound Changes{% else %}音变{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+        <span class="q-nav-label">{% if is_en %}Changes{% else %}音变{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'morphemes' %} active{% endif %}" href="{{ base }}morphemes/" title="{% if is_en %}Morphemes{% else %}语素{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+        <span class="q-nav-label">{% if is_en %}Morphemes{% else %}语素{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'lexicon' %} active{% endif %}" href="{{ base }}lexicon/" title="{% if is_en %}Lexicon{% else %}词库{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+        <span class="q-nav-label">{% if is_en %}Lexicon{% else %}词库{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'paradigms' %} active{% endif %}" href="{{ base }}paradigms/" title="{% if is_en %}Paradigms{% else %}构形{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+        <span class="q-nav-label">{% if is_en %}Paradigms{% else %}构形{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'corpus' %} active{% endif %}" href="{{ base }}corpus/" title="{% if is_en %}Corpus{% else %}语料{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 12a2 2 0 0 0 2-2V8H8"/><path d="M14 12a2 2 0 0 0 2-2V8h-2"/></svg>
+        <span class="q-nav-label">{% if is_en %}Corpus{% else %}语料{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'phrasebook' %} active{% endif %}" href="{{ base }}phrasebook/" title="{% if is_en %}Phrasebook{% else %}短语{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+        <span class="q-nav-label">{% if is_en %}Phrases{% else %}短语{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'docs' %} active{% endif %}" href="{{ base }}docs/" title="{% if is_en %}Docs{% else %}文档{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span class="q-nav-label">{% if is_en %}Docs{% else %}文档{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'extending' %} active{% endif %}" href="{{ base }}extending/" title="{% if is_en %}Plugins &amp; MCP{% else %}插件与 MCP{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg>
+        <span class="q-nav-label">{% if is_en %}Plugins{% else %}插件{% endif %}</span>
+      </a>
+
+      <div class="q-grow"></div>
+
+      <a class="q-nav-btn{% if sec == 'skin' %} active{% endif %}" href="{{ base }}skin/" title="{% if is_en %}Theme{% else %}主题{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+        <span class="q-nav-label">{% if is_en %}Theme{% else %}主题{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'chars' %} active{% endif %}" href="{{ base }}chars/" title="{% if is_en %}Character Panel{% else %}字符面板{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+        <span class="q-nav-label">{% if is_en %}Chars{% else %}字符{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'settings' %} active{% endif %}" href="{{ base }}settings/" title="{% if is_en %}Settings{% else %}设置{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="q-nav-label">{% if is_en %}Settings{% else %}设置{% endif %}</span>
+      </a>
+      <a class="q-nav-btn{% if sec == 'faq' %} active{% endif %}" href="{{ base }}faq/" title="{% if is_en %}FAQ &amp; Quick Finder{% else %}常见问题 FAQ{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span class="q-nav-label">FAQ</span>
+      </a>
+    </nav>
+
+    <!-- Top Bar — exact mirror of Qonlang Shell.svelte topbar -->
+    <header class="q-topbar">
+      <div class="q-row q-top-left">
+        <button type="button" class="q-btn q-ghost q-icon q-mobile-nav-btn" id="q-mobile-nav-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <button type="button" class="q-btn q-ghost q-icon" data-inspect-top="back" title="{% if is_en %}Back (Alt+Left) — click to inspect{% else %}返回（Alt+←）— 点击查看说明{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        </button>
+        <button type="button" class="q-btn q-ghost q-icon" data-inspect-top="undo" title="{% if is_en %}Undo (Ctrl+Z) — click to inspect{% else %}撤销（Ctrl+Z）— 点击查看说明{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+        </button>
+        <button type="button" class="q-btn q-ghost q-icon" data-inspect-top="redo" title="{% if is_en %}Redo (Ctrl+Y) — click to inspect{% else %}重做（Ctrl+Y）— 点击查看说明{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+        </button>
+        <button type="button" class="q-btn q-ghost q-icon" data-inspect-top="refresh" title="{% if is_en %}Refresh (F5) — click to inspect{% else %}刷新当前页（F5）— 点击查看说明{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+
+        <a class="q-pname" href="{{ base }}">Qonlang</a>
+        <span class="q-badge q-badge-accent">v1.4.0</span>
+        <span class="q-badge q-hide-sm">{% if is_en %}Interactive Guide{% else %}交互图解指南{% endif %}</span>
+
+        <div class="q-search-wrap" id="q-search-wrap">
+          <svg class="q-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="q-guide-search" class="q-search-input" autocomplete="off"
+            placeholder="{% if is_en %}Search features, controls, FAQ… (Ctrl+K){% else %}搜索功能、界面按钮、FAQ…（Ctrl+K）{% endif %}"
+            aria-label="{% if is_en %}Search guide{% else %}搜索使用指南{% endif %}">
+          <button type="button" class="q-search-help" data-inspect-top="search-help" title="{% if is_en %}Advanced search syntax — click to inspect{% else %}高级搜索语法说明 — 点击查看{% endif %}">?</button>
+          <div class="q-search-drop" id="q-search-drop" hidden></div>
+        </div>
+      </div>
+
+      <div class="q-topbar-actions">
+        <div class="q-lang-box">
+          <button type="button" class="q-tiny-q" data-inspect-top="current-lang" title="{% if is_en %}What is Current Language in Qonlang?{% else %}软件里的「当前语言」怎么用？点击查看{% endif %}">{% if is_en %}Language{% else %}当前语言{% endif %} <span class="q-dot">?</span></button>
+          <a class="q-btn q-sm q-lang-switch" href="{{ other_url }}" title="{% if is_en %}Switch to Chinese Guide{% else %}切换到英文版指南{% endif %}">
+            {% if is_en %}中文版{% else %}English{% endif %}
+          </a>
+        </div>
+
+        <button type="button" class="q-btn q-icon" data-inspect-top="save" title="{% if is_en %}Save &amp; Auto-save (Ctrl+S) — click to inspect{% else %}保存与自动保存（Ctrl+S）— 点击查看说明{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+        </button>
+        <button type="button" class="q-btn q-ghost q-icon active" id="q-toggle-inspector" title="{% if is_en %}Toggle Guide Inspector (Ctrl+\){% else %}折叠 / 展开右侧导览检视器（Ctrl+\）{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+        </button>
+        <button type="button" class="q-btn q-ghost q-icon" id="q-toggle-syntax" title="{% if is_en %}Rule Syntax Reference{% else %}规则语法速查{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg>
+        </button>
+        <button type="button" class="q-btn q-ghost q-icon" id="q-toggle-theme" title="{% if is_en %}Toggle Light / Dark Theme{% else %}切换浅色 / 深色主题{% endif %}">
+          <svg class="q-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="q-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a class="q-btn q-ghost q-icon" href="/cerf/" title="{% if is_en %}Back to Kinnuch.github.io{% else %}返回 Kinnuch 主站{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <main class="q-main" id="q-main">
+      <div class="q-page" id="q-page">
+        {{ content }}
+        <footer class="q-guide-foot">
+          <div class="q-foot-row">
+            <span>Qonlang v1.4.0 · <a href="https://github.com/Kinnuch/Qonlang" target="_blank" rel="noopener">GitHub</a> · <a href="{{ base }}faq/">FAQ</a> · <a href="{{ other_url }}">{% if is_en %}中文版{% else %}English{% endif %}</a></span>
+            <span><a href="/cerf/">{% if is_en %}← Back to Cerf Tools{% else %}← 返回 Cerf 工具页{% endif %}</a></span>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Right Guide Inspector — exact mirror of Qonlang right inspector -->
+    <aside class="q-inspector" id="q-inspector" aria-label="{% if is_en %}Guide Inspector{% else %}指南检视器{% endif %}">
+      <div class="q-resizer" id="q-resizer" title="{% if is_en %}Drag to resize, double-click to reset{% else %}拖动调整宽度，双击还原{% endif %}"></div>
+      <div class="q-inspector-head">
+        <div class="q-seg q-insp-tabs" role="tablist">
+          <button type="button" role="tab" class="active" data-insp-tab="detail">{% if is_en %}Guide{% else %}点击详解{% endif %}</button>
+          <button type="button" role="tab" data-insp-tab="outline">{% if is_en %}Outline{% else %}本页目录{% endif %}</button>
+          <button type="button" role="tab" data-insp-tab="syntax">{% if is_en %}Rule Syntax{% else %}规则语法{% endif %}</button>
+        </div>
+        <button type="button" class="q-btn q-ghost q-icon q-sm q-insp-close" id="q-insp-close" title="{% if is_en %}Close Inspector{% else %}收起检视器{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="q-inspector-body" id="q-insp-detail"></div>
+      <div class="q-inspector-body" id="q-insp-outline" hidden></div>
+      <div class="q-inspector-body" id="q-insp-syntax" hidden></div>
+    </aside>
+  </div>
+
+  <!-- Lightbox Modal for full-size annotated screenshots -->
+  <div class="q-lightbox" id="q-lightbox" hidden role="dialog" aria-modal="true">
+    <div class="q-lightbox-backdrop" id="q-lightbox-close-bg"></div>
+    <div class="q-lightbox-inner">
+      <div class="q-lightbox-bar">
+        <strong id="q-lightbox-title"></strong>
+        <button type="button" class="q-btn q-sm" id="q-lightbox-close">{% if is_en %}Close (Esc){% else %}关闭 (Esc){% endif %}</button>
+      </div>
+      <div class="q-lightbox-stage" id="q-lightbox-stage"></div>
+    </div>
+  </div>
+
+  <!-- Mobile backdrop -->
+  <div class="q-backdrop" id="q-backdrop" hidden></div>
+
+  <script src="/cerf/qonlang/assets/guide-data.js?v=20261218"></script>
+  <script src="/cerf/qonlang/assets/guide-syntax.js?v=20261218"></script>
+  <script src="/cerf/qonlang/assets/guide-shell.js?v=20261218"></script>
+</body>
+</html>

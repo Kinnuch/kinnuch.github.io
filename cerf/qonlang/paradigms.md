@@ -1,13 +1,52 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/paradigms/index.html
 title: Qonlang · 构形
 description: 千语集「构形」页：语法维度组合成槽位、维度上锁与筛选、槽位筛选与批量启用停用、简洁模式与复杂模式、流水线步骤、按条件换字母、微调与中缀位置写法、变体、@语素异体形、构形继承、一个词类绑几个构形、槽位继承与影响发音、测试台、推导写入与一致性检查。
+lang: zh
+section: paradigms
+slug: paradigms
 ---
 
-# 构形
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">构形 <span class="q-badge">导航栏第 7 项</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-paradigms-slots">可视化流水线</button>
+      <button type="button" data-stage-jump="stage-paradigms-table">表格 / 树形 &amp; 变体</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="pd-dims">维度锁</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="pd-tabs">一致性检查</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="pd-bench">右侧测试台</button>
+    </div>
+  </div>
+  <div class="q-booktabs">
+    <button type="button" class="q-booktab active" data-stage-jump="stage-paradigms-slots">名词（数 × 格 · 含发音步骤与条件后缀）</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-paradigms-table">二维变格表 &amp; 变体管理</button>
+  </div>
+  <div class="q-mod-hint"><strong>核心工作流：</strong>选定维度 → 组装每格流水线（支持继承、条件分支、嵌套构形与发音步骤）→ 绑定词类 → 在右侧测试台验证 → 一键推导写入词库！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/paradigms/) · 导航栏第七项（旧称「范式」）
+<section class="q-stage" id="stage-paradigms-slots" data-stage-title="视图 1 · 可视化槽位流水线、发音步骤、维度锁与右侧测试台">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 1 · 可视化槽位流水线、发音步骤、维度锁与右侧测试台</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="paradigms-slots" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/paradigms-slots.webp" alt="视图 1 · 可视化槽位流水线、发音步骤、维度锁与右侧测试台" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 构形
 
 构形（paradigm）把**语法维度**组合成**槽位**，再给每个槽位一个**生成器**，就能从词干自动推导全部屈折形。屈折、黏着、模板交替、重叠都能表达；没有屈折的语言可以完全不用这一页。
 
@@ -70,6 +109,23 @@ description: 千语集「构形」页：语法维度组合成槽位、维度上�
 筛着的时候漏斗是亮的，「槽位」后面写成「4 / 8」这样；表格、树形图里没筛出来的格子变淡，点到这样的格子会提示，点击提示里的「清空筛选」就跳过去。只看已启用（或已停用）时，刚勾掉的那一行先留在原地，不会一点就从列表里消失，改了筛选才重新算。每个构形的筛选各记各的，切到别的模块再回来还在，关掉项目就清空。顶栏搜索和[上锁后点维度](#lock-dims)的筛选跟它叠在一起算。
 
 ## 3. 变体
+
+<section class="q-stage" id="stage-paradigms-table" data-stage-title="视图 2 · 语法书二维表格 / 树形图看法与多变体继承">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 2 · 语法书二维表格 / 树形图看法与多变体继承</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="paradigms-table" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/paradigms-table.webp" alt="视图 2 · 语法书二维表格 / 树形图看法与多变体继承" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 同一个槽位有两套并行的说法时（口语 / 文言、A 式 / B 式），不必新建整个构形：
 
@@ -256,3 +312,5 @@ description: 千语集「构形」页：语法维度组合成槽位、维度上�
 Aelith（示例项目）的名词构形：维度 数 × 格，每个槽位都是「后缀 → 跑音变」两步：后缀写成带原音位的形式 `¢lAr`、`¢dA`，规则集里 `A` 按前面元音的前后性实现为 `a / e`，`Ŭ` 是连接元音，词干以元音结尾时脱落，`¢` 最后删掉。
 
 黏着的**动词头**也可以整个交给构形：维度选 感音 × 式 × 体 × 时，每个槽位一条流水线——`微调 -·` 去掉词头末尾的中点，依次 `后缀 @某感音`、`后缀 @某式`……（`@` 引用语素表里不可再分的语素，异体形按环境挑），后面还有插槽时用一步微调去掉前一个插槽的标记元音，最后 `微调 +·` 把中点加回来。语素表因此只留原子语素，复合出来的词头全由构形推导，语料里悬停时也能一段段拆开看。
+
+</div>

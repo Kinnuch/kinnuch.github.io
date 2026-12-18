@@ -1,13 +1,50 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/phonology/index.html
 title: Qonlang · 音系
 description: 千语集「音系」页：音位表与特征、音类、拼写转IPA与大小写同音、按正字法划音节、自定义重音规则与声调、配列检查，以及参考词库的造词。
+lang: zh
+section: phonology
+slug: phonology
 ---
 
-# 音系
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">音系 <span class="q-badge q-badge-accent">Aelith</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-phonology-inventory">音位</button>
+      <button type="button" data-stage-jump="stage-phonology-classes">通用音类</button>
+      <button type="button" data-stage-jump="stage-phonology-orthography">正字法</button>
+      <button type="button" data-stage-jump="stage-phonology-prosody">音节与韵律</button>
+      <button type="button" data-stage-jump="stage-phonology-wordgen">配列与造词</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ph-insp">音位特征与拼写</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="phw-gen">参考词库造词</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>五大子页联动：</strong>音位、通用音类、正字法规则和音节韵律会被词库自动标音、音变规则（σ 与重音）、构形数音和语料自动引用。点击上方五个子页直达对应实景图解！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/phonology/) · 导航栏第二项
+<section class="q-stage" id="stage-phonology-inventory" data-stage-title="子页 1 · 音位表：IPA 点击建库、拖拽换组与自动音位命名">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 1 · 音位表：IPA 点击建库、拖拽换组与自动音位命名</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-inventory" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/phonology-inventory.webp" alt="子页 1 · 音位表：IPA 点击建库、拖拽换组与自动音位命名" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 音系
 
 音系页有五个子页：**音位**、**通用音类**、**正字法**、**音节与韵律**、**配列与造词**。所有内容都属于顶栏选中的当前语言。
 
@@ -36,6 +73,23 @@ IPA 表的发音部位、发音方式、元音舌位和非肺部音分组跟随�
 
 ## 2. 通用音类
 
+<section class="q-stage" id="stage-phonology-classes" data-stage-title="子页 2 · 通用音类：跨模块共享的命名音类与特征">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 2 · 通用音类：跨模块共享的命名音类与特征</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-classes" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/phonology-classes.webp" alt="子页 2 · 通用音类：跨模块共享的命名音类与特征" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 音类就是规则语言里的 `V`、`C`、`{Vlong}` 这类集合。两种建法：
 
 - **按成员**：直接列出成员；没有分隔符时按字符拆，多字符成员请用空格或逗号分隔，例如 `ts ng`。
@@ -57,6 +111,23 @@ IPA 表的发音部位、发音方式、元音舌位和非肺部音分组跟随�
 
 ## 3. 正字法
 
+<section class="q-stage" id="stage-phonology-orthography" data-stage-title="子页 3 · 正字法：多套正字法、@phonemes 自动生成与测试台">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 3 · 正字法：多套正字法、@phonemes 自动生成与测试台</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-orthography" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/phonology-orthography.webp" alt="子页 3 · 正字法：多套正字法、@phonemes 自动生成与测试台" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 一门语言可以有多套正字法（拉丁转写、西里尔转写、学术转写……），其中一套是**主正字法**——词库的词头就按它录入。上方一套正字法一个按钮，按住拖到另一个上可以换先后。
 
 在音位检视器的「各正字法写法」里填写拼写，然后在「正字法」选中同一套方案，即可在「音位写法条目」里看到对应行。比如为音位 `ʃ` 填入 `sh`，就会生成 `sh → ʃ`。有多种写法时，正向转写都能接收。
@@ -73,6 +144,23 @@ IPA 表的发音部位、发音方式、元音舌位和非肺部音分组跟随�
 修改大小写设置后，试写立即采用新设置；已有普通自动读音在词条卡、检视器和语料悬浮卡中按当前词惰性显示，不会打开工程就扫描全库或改写存盘。发音搜索、过滤与排序仍用已存字段，需要时可用下面的按钮更新全库。**重新标音**按钮把当前语言全部词条按主正字法重算一遍；词条里标了「不规则」的发音不会被覆盖。
 
 ## 4. 音节与韵律
+
+<section class="q-stage" id="stage-phonology-prosody" data-stage-title="子页 4 · 音节与韵律：音节模板、辅音丛例外与自定义重音规则">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 4 · 音节与韵律：音节模板、辅音丛例外与自定义重音规则</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-prosody" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/phonology-prosody.webp" alt="子页 4 · 音节与韵律：音节模板、辅音丛例外与自定义重音规则" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 在「音节与韵律」为当前语言建立音高重音模式，可以按音节或拍指定高低和下降位置，再在词条中指定模式。音高图按读音单位显示高低；词末之后的标记用来区分尾高和平板。重音记号可在设置中指定，语言也可使用自己的记号。
 
@@ -122,6 +210,23 @@ IPA 长度符号 `ː`（长）和 `ˑ`（半长）会保留在前面的音段上
 
 ## 5. 配列与造词
 
+<section class="q-stage" id="stage-phonology-wordgen" data-stage-title="子页 5 · 配列与造词：违规检查与自然词库学习造词器">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 5 · 配列与造词：违规检查与自然词库学习造词器</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="phonology-wordgen" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/phonology-wordgen.webp" alt="子页 5 · 配列与造词：违规检查与自然词库学习造词器" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 点击「生成」后可继续使用界面，也可取消本次计算。切换语言、工程或修改造词条件后，再次生成即可使用新的设置。
 
 造词会在整词拼接后折合当前正字法的多合写法，包括跨越拼接处的组合。例如用于显示的 eo → ê 可使候选 qeostist 写作 qêstist；复制和加入词库采用这一拼写。**显示的拼写与实际 IPA 分开**：局部占位未登记为音位时，IPA 仍还原原单位。结果写法与 IPA 不同时，两者分别显示。要核对原音标，可在「音节与韵律 → 测试」把「输入按」切到 **IPA**，直接填音标而不先转写拼写；也可去词库查看词条的发音行，不规则读音照手填值。
@@ -157,3 +262,5 @@ IPA 长度符号 `ː`（长）和 `ˑ`（半长）会保留在前面的音段上
 - **声调符号影响划分**：把声调字母加进声调表，分析时会忽略它们。
 - **th 这类写法被拆成两个音**：在正字法中用真实替换 `th > θ`，或在 θ 音位的「各正字法中的写法」填 th。局部占位 `th|θ` 只有明确登记目标音位等保留条件时才作为 θ 输出；它本身不等于真实替换。测试拼写时「输入按」选拼写，直接测试音标时选 IPA。
 - **一个符号想同时算辅音和元音**：给它单独建一个音类，在音节模板里引用。
+
+</div>

@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/getting-started/index.html
 title: Qonlang · 开始使用
 description: 千语集的安装、首页、起步模板、项目文件与保存备份机制。
+lang: zh
+section: getting-started
+slug: getting-started
 ---
 
-# 开始使用
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">开始使用 · 首页 <span class="q-badge">起步与安装</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-welcome-home">首页全景</button>
+      <button type="button" data-stage-jump="stage-welcome-examples">示例工程面板</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="wl-gallery">每日一句</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="wl-games">四款小游戏</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="wl-actions">+ 新建项目 / 模板</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>首页即入口：</strong>这里集中了新建模板、示例工程、每日一句画廊、最近项目卡片、四款词库小游戏与底部规则语法/FAQ/更新日志。点击任意控件或截图箭头查看详解。</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/getting-started/)
+<section class="q-stage" id="stage-welcome-home" data-stage-title="首页全景：起步模板、每日一句、最近项目与四款小游戏">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 首页全景：起步模板、每日一句、最近项目与四款小游戏</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="welcome-home" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/welcome-home.webp" alt="首页全景：起步模板、每日一句、最近项目与四款小游戏" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 开始使用
 
 ## 1. 安装与启动
 
@@ -66,6 +101,23 @@ description: 千语集的安装、首页、起步模板、项目文件与保存�
 
 ## 3. 项目文件
 
+<section class="q-stage" id="stage-welcome-examples" data-stage-title="示例工程面板：只读试用或一键复制 Aelith / Tsahun">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 示例工程面板：只读试用或一键复制 Aelith / Tsahun</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="welcome-examples" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/welcome-examples.webp" alt="示例工程面板：只读试用或一键复制 Aelith / Tsahun" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 - 一个项目 = 一个 `*.laim.json` 文件，里面是全部语言、规则集、词类维度、语素、词条、构形、例句、短语、缩写表、文档页与项目设置。文字里内嵌的字体也以 data URL 存在里面，所以换机器打开仍能显示。
 - **设置 → 项目设置 → 导出 → 导出为文件夹格式**：每个集合一个 JSON、规则集另出一份纯文本、文档页导出为 `.md`，便于放进 git 看 diff。
 - **自动保存**：设置里的间隔（秒，0 关闭）。另外每 5 秒会写一份快照到数据目录，意外崩溃后重启会提示恢复。
@@ -113,3 +165,5 @@ description: 千语集的安装、首页、起步模板、项目文件与保存�
 ## 6. 网页版
 
 同一套代码可以用 `npm run build:web` 打成静态站点，在浏览器里用 File System Access API 读写本地项目文件，IndexedDB 存快照与字体。功能一致，只是 PDF 导出走浏览器打印对话框。
+
+</div>

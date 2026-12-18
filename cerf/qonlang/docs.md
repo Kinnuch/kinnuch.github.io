@@ -1,13 +1,47 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/docs/index.html
 title: Qonlang · 文档
 description: 千语集项目文档支持 Markdown、HTML 与 LaTeX，包含原位新增和嵌入、例句反查、分栏预览和文件导出。
+lang: zh
+section: docs
+slug: docs
 ---
 
-# 文档
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">文档 <span class="q-badge q-badge-accent">Markdown · HTML · LaTeX</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-docs-split">可视化 / 分栏 &amp; 排版模板</button>
+      <button type="button" data-stage-jump="stage-docs-latex">1.4.0 LaTeX 分栏与 ZIP</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="dc-tools">17 项工具 &amp; 11 类原位嵌入</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="dc-insp">6 套模板 &amp; 导出</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>语法书与论文写作台：</strong>1.4.0 新增 11 类内容找不到时「原位新增并嵌入」与完整 LaTeX 源码/分栏预览/Overleaf ZIP 导出！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/docs/) · 导航栏第十项
+<section class="q-stage" id="stage-docs-split" data-stage-title="视图 1 · Markdown/HTML 可视化分栏、17 项工具栏、目录树与「经典书刊」模板">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 1 · Markdown/HTML 可视化分栏、17 项工具栏、目录树与「经典书刊」模板</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="docs-split" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/docs-split.webp" alt="视图 1 · Markdown/HTML 可视化分栏、17 项工具栏、目录树与「经典书刊」模板" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 文档
 
 文档页放**项目内的 Markdown、HTML 或 LaTeX 页面**：语法说明、文化背景、翻译笔记、造词日志。Lexicanter 的 Docs 与 Inflections 表导入后也变成这里的 Markdown 页面。
 
@@ -75,6 +109,23 @@ description: 千语集项目文档支持 Markdown、HTML 与 LaTeX，包含原�
 ## 2. 支持的语法
 
 ### LaTeX 源码与分栏预览 {#latex}
+
+<section class="q-stage" id="stage-docs-latex" data-stage-title="视图 2 · 1.4.0 LaTeX 源码与实时 KaTeX 分栏预览 + Overleaf ZIP 导出">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 2 · 1.4.0 LaTeX 源码与实时 KaTeX 分栏预览 + Overleaf ZIP 导出</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="docs-latex" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/docs-latex.webp" alt="视图 2 · 1.4.0 LaTeX 源码与实时 KaTeX 分栏预览 + Overleaf ZIP 导出" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 在检视器将「正文格式」选为 **LaTeX**，左边编辑源码，右边预览。可以只写正文，也可以粘贴含导言区的完整文档。「文档模板」会把现有正文放进完整模板。Markdown 和 HTML 的可视化编辑模式仍然保留。切换格式不会自动改写已有源码。
 
@@ -215,3 +266,5 @@ Markdown 中，`[]{#document-targets}` 是标记，`[查看示例](#document-tar
 - **核对排版**　`inspect_document` 的 `section` 选 `paragraphs` 可读到可见段落。用 `preview_document` 传入 `docId` 和临时正文 `source`，即可预览过滤后的 HTML，不会写入项目。长文按返回的 `nextStart` 继续读取源码或预览。
 - **插入引用**　用 `list_document_targets` 按类型查目标，将其 ID 填入 `insert_document_reference` 的 `targetId`。用 `section: "references"` 核对引用和缺失的目标。
 - **添加书签和注释**　用 `section: "anchors"` 查看标题和书签，`section: "notes"` 查看注释。用 `insert_document_anchor` 添加书签或链接，用 `edit_document_note` 增删或修改脚注、旁注。插入时传 `docId`、`revision` 和源码位置 `position`。修改或删除注释时改用 `noteId` 定位。
+
+</div>

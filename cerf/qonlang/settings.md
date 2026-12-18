@@ -1,13 +1,47 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/settings/index.html
 title: Qonlang · 设置
 description: 千语集「设置」页：按卡片分组的应用设置（界面、保存与启动、更新、显示）与项目设置（基本信息、语言与字体、分词与 gloss、构形），导出为文件夹、一个 CSV、纯欣赏副本或学习包，清空内容。
+lang: zh
+section: settings
+slug: settings
 ---
 
-# 设置
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">设置 <span class="q-badge">六大分区 + 右侧对照</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-settings-project">项目设置 &amp; 导出</button>
+      <button type="button" data-stage-jump="stage-settings-app">通用 / 分析 / 快捷键</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="st-tabs">GPU / 外部模型 / 快捷键</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="stp-exp">1.4.0 田野调查表 &amp; 学习包</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>双栏设置架构：</strong>左侧按项目设置、通用设置、分析设置、MCP与插件、快捷键和其他设置六大分区排布，点击任意条目在右侧检视器调节并实时对照「调整前 / 调整后」！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/settings/) · 导航栏最底部
+<section class="q-stage" id="stage-settings-project" data-stage-title="分区 1 · 项目设置与五大导出（文件夹、单 CSV、1.4.0 田野调查速查表、纯欣赏、Qonsona 学习包）">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 分区 1 · 项目设置与五大导出（文件夹、单 CSV、1.4.0 田野调查速查表、纯欣赏、Qonsona 学习包）</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="settings-project" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/settings-project.webp" alt="分区 1 · 项目设置与五大导出（文件夹、单 CSV、1.4.0 田野调查速查表、纯欣赏、Qonsona 学习包）" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 设置
 
 打开工程后，设置页顶部有「项目设置」「通用设置」「分析设置」「MCP与插件」「快捷键」和「其他设置」六个分区。点击分区可直接定位，也可在顶栏搜索设置项。
 
@@ -49,6 +83,23 @@ description: 千语集「设置」页：按卡片分组的应用设置（界面�
 请用微信扫一扫，在微信里填写并确认金额。支持款用于 Qonlang 开发。
 
 ## 1. 应用（存在数据目录，跟随本机）
+
+<section class="q-stage" id="stage-settings-app" data-stage-title="分区 2–6 · 通用设置、分析设置（GPU/外部 LLM）、快捷键与调整前后实时对照">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 分区 2–6 · 通用设置、分析设置（GPU/外部 LLM）、快捷键与调整前后实时对照</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="settings-app" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/settings-app.webp" alt="分区 2–6 · 通用设置、分析设置（GPU/外部 LLM）、快捷键与调整前后实时对照" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 在「通用设置 → 文件夹视图」中，选择「文件夹视图」可切换图标或详细信息布局。选择「显示的信息」，即可勾选标签、创建时间、文件大小和类型。点击「文件大小」旁的问号可查看计算方式。打开工程后，这些选择保存在当前工程中。在开始页修改的是本机默认值。
 
@@ -231,3 +282,5 @@ description: 千语集「设置」页：按卡片分组的应用设置（界面�
 没有排进任何一课的内容仍会出现在学习软件的词库与复习里。项目里删掉的词条、例句、文档，下次打开这一页时会自动从课程、隐藏、级别与录音里去掉。
 
 学习包是一个 JSON 文件：开头是 `"format": "qonlang-study-pack"`、`version`、导出时间与千语集版本，`study` 是上面这些设置（录音以 data URL 内嵌），`project` 是完整的项目，与项目文件的内容相同。千语集的「打开项目」不接收学习包，编辑请继续使用原来的项目文件。纯欣赏副本不能导出学习包。
+
+</div>

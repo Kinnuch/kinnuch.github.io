@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/languages/index.html
 title: Qonlang · 语言
 description: 千语集「语言」页：语系树与拖着排、树状图、语系 / 语族 / 语支分组与统计对比、两门语言的对比、语言属性、历时阶段与合并为阶段、方言与语域标签、当前语言的作用。
+lang: zh
+section: languages
+slug: languages
 ---
 
-# 语言
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">语言 <span class="q-badge">导航栏第 1 项</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-languages-tree">列表视图</button>
+      <button type="button" data-stage-jump="stage-languages-graph">树状图</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="lg-add">添加分组</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="lg-tree">双语对比</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="lg-insp">历时阶段 &amp; 属性</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>联动提示：</strong>语言与历时阶段被音变阶段绑定、词库词源链与历史形式、文档归属直接引用；点选语言即同步切换顶栏「当前语言」。</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/languages/) · 导航栏第一项
+<section class="q-stage" id="stage-languages-tree" data-stage-title="语言列表视图：语系树、分组、历时阶段与右侧检视器">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 语言列表视图：语系树、分组、历时阶段与右侧检视器</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="languages-tree" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/languages-tree.webp" alt="语言列表视图：语系树、分组、历时阶段与右侧检视器" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 语言
 
 「语言」页管理项目里的所有语言以及它们之间的谱系关系。一个项目可以只有一门语言，也可以是一整个语系。
 
@@ -64,6 +99,23 @@ description: 千语集「语言」页：语系树与拖着排、树状图、语�
 
 ## 2. 语言属性（检视器）
 
+<section class="q-stage" id="stage-languages-graph" data-stage-title="语言树状图：直观谱系拓扑与右键折叠分支">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 语言树状图：直观谱系拓扑与右键折叠分支</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="languages-graph" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/languages-graph.webp" alt="语言树状图：直观谱系拓扑与右键折叠分支" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 | 字段 | 说明 |
 |---|---|
 | 名称 | 显示在各处的名字 |
@@ -118,3 +170,5 @@ description: 千语集「语言」页：语系树与拖着排、树状图、语�
 - **词库**的词源来源可以指向另一门语言的词条（继承、借词）。
 - **文档**页可以归属某门语言，也可以是整个项目通用。
 - **词库**的关系图、**词源**编辑器搜来源时，在哪门语言里找，就按那门语言的「模糊匹配时忽略的字符」比较。
+
+</div>

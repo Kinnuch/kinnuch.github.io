@@ -1,13 +1,43 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/chars/index.html
 title: Qonlang · Character panel
 description: Qonlang's IPA character panel — pulmonic consonant chart, vowel chart, diacritics and suprasegmentals, free diacritic composition, recent and saved symbols, project phonemes and glyphs, inserted anywhere with Ctrl+I.
+lang: en
+section: chars
+slug: chars
 ---
 
-# Character panel
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Character Panel <span class="q-badge">Ctrl+I Anywhere</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ch-search">Feature Search &amp; 12 Tabs</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="ch-grid">Click-Insert &amp; Star Favorites</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Always at Hand:</strong> Press <code>Ctrl+I</code> in any text box to jump to Favorites without stealing focus; stack diacritics in Compose or click custom glyphs in Project characters.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/chars/) · the keyboard icon at the bottom left of the navigation bar, or `Ctrl+I` in any text box
+<section class="q-stage" id="stage-chars-panel" data-stage-title="Floating Character Panel: IPA Tables, Feature Search, Favorites & Project Glyphs">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Floating Character Panel: IPA Tables, Feature Search, Favorites & Project Glyphs</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="chars-panel" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/chars-panel.webp" alt="Floating Character Panel: IPA Tables, Feature Search, Favorites & Project Glyphs" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Character panel
 
 The character panel is a floating window (movable and resizable). Clicking a symbol inserts it at the cursor of **the input that last had focus**, without interrupting your typing. It works on every page.
 
@@ -45,3 +75,5 @@ Pick a base character, then click diacritics one after another; the preview show
 
 - Clicking in the panel doesn't take focus away from the input, so you can insert several symbols in a row.
 - In Theme, choose a font with complete IPA coverage (Charis SIL / Gentium Plus) for the "language data" slot so that stacked diacritics display correctly.
+
+</div>

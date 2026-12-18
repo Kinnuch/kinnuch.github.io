@@ -1,13 +1,44 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/phrasebook/index.html
 title: Qonlang · 短语
 description: 千语集「短语」页：按分类整理常用语，译文、按正字法规则自动标音、变体、标签，与语料例句的分工。
+lang: zh
+section: phrasebook
+slug: phrasebook
 ---
 
-# 短语
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">短语 <span class="q-badge">导航栏第 9 项</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="pb-head">列表 / 画廊 / 瀑布流</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="pb-cards">悬浮查词与改词</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="pb-insp">变体 / 自动标音 / 工作台</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>常用语与对话册：</strong>按「/」层级分类整理日常短语，与语料共用悬浮查词、译文工作台和工程共享文件夹。</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/phrasebook/) · 导航栏第九项
+<section class="q-stage" id="stage-phrasebook-main" data-stage-title="短语簿主视图：分类浏览、自动标音、变体管理与文件夹检视器">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 短语簿主视图：分类浏览、自动标音、变体管理与文件夹检视器</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="phrasebook-main" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/phrasebook-main.webp" alt="短语簿主视图：分类浏览、自动标音、变体管理与文件夹检视器" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 短语
 
 短语收**常用语句**：问候、数字、旅行手册式的对话、教程里的固定句式。它和语料页的分工：例句用于 gloss 分析，短语用于整理和展示。Lexicanter 的 Phrasebook 导入后就落在这里。
 
@@ -84,3 +115,5 @@ description: 千语集「短语」页：按分类整理常用语，译文、按�
 | `发音`、`ipa`，或正字法名 | 这套正字法的发音（主正字法写「发音」，其余写正字法名） |
 
 导出的 CSV 就是这几列，可以直接导回来；原文重复的条目跳过。导入面板右上角的「格式说明」打开这一节。
+
+</div>

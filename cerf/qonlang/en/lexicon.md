@@ -1,13 +1,50 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/lexicon/index.html
 title: Qonlang · Lexicon
 description: The Lexicon page in Qonlang — View and Edit modes, custom columns and widths, entry fields, senses and etymology chains, the history row and correcting a step, merging duplicates, multi-select and batch tags, example sentences, the relation graph and compare view, CSV and Lexicanter import, dictionary export.
+lang: en
+section: lexicon
+slug: lexicon
 ---
 
-# Lexicon
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Lexicon <span class="q-badge">40 entries</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-lexicon-list">Entries</button>
+      <button type="button" data-stage-jump="stage-lexicon-edit">Edit &amp; Audio</button>
+      <button type="button" data-stage-jump="stage-lexicon-taxonomy">POS &amp; Dims</button>
+      <button type="button" data-stage-jump="stage-lexicon-graph">Relation Graph</button>
+      <button type="button" data-stage-jump="stage-lexicon-import">CSV Import</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="lx-io">Columns &amp; Export</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="lx-card">Entry Card</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Core Hub:</strong> Pronunciations, custom scripts, derived inflections, and example sentences update automatically. Click the 5 tabs above to jump across real views!</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/lexicon/) · sixth item in the navigation bar
+<section class="q-stage" id="stage-lexicon-list" data-stage-title="Main View · Virtualized Table + Right Entry Card (Aelith kaso)">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Main View · Virtualized Table + Right Entry Card (Aelith kaso)</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-list" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/lexicon-list.webp" alt="Main View · Virtualized Table + Right Entry Card (Aelith kaso)" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Lexicon
 
 The lexicon is the heart of a project: each record is a **lexeme** — the word, part of speech, senses, etymology, stems and inflected forms, pronunciations, script forms, relations and tags.
 
@@ -91,6 +128,23 @@ Press the up or down arrow in the list to select an adjacent entry in the curren
 
 ## 3. Entry fields (Edit mode)
 
+<section class="q-stage" id="stage-lexicon-edit" data-stage-title="Edit Mode · Senses, Irregular IPA, Paradigms, Stress & 1.4.0 Entry Audio">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Edit Mode · Senses, Irregular IPA, Paradigms, Stress & 1.4.0 Entry Audio</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-edit" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/lexicon-edit.webp" alt="Edit Mode · Senses, Irregular IPA, Paradigms, Stress & 1.4.0 Entry Audio" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 If the language has multiple orthographies, use the checkboxes in the entry’s pronunciation section to choose which readings appear in display mode. All readings are initially visible. The choice belongs to the entry and preserves the stored IPA. A single orthography is displayed automatically.
 
 Use the × at the top right of a sense card to remove that sense. Use Undo to restore it or select Add sense below the list to continue editing.
@@ -143,6 +197,23 @@ In Edit mode, choose **Add morpheme slot**, name the slot, then explicitly selec
 To separate an initial or final morpheme from the headword, select that part in the headword box and choose **Split headword** beside the binding, or enter the part explicitly in the split panel, including its separator. Check **Remaining stem** and its name, then choose **Confirm stem** to save it as a named stem. The original headword is unchanged. Replacing a different value under an existing stem name requires confirmation. Keep alternating stems as separate named stems and bind an independent suffix separately, rather than treating the alternation and suffix as one fixed ending.
 
 ## 4. Etymology chains
+
+<section class="q-stage" id="stage-lexicon-graph" data-stage-title="Relation Graph · Etymology Tree, Derivatives, Cognates & Compare">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Relation Graph · Etymology Tree, Derivatives, Cognates & Compare</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-graph" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/lexicon-graph.webp" alt="Relation Graph · Etymology Tree, Derivatives, Cognates & Compare" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 Drag a sense or etymology source by its handle to change its position. Compound suggestions compare both headwords and saved inflected forms. Choosing a form retains the source entry and the matching inflection.
 
@@ -211,6 +282,23 @@ When an entry has **several senses** and a corpus word matches it as a whole, th
 
 ## 7. Importing
 
+<section class="q-stage" id="stage-lexicon-import" data-stage-title="CSV Import Wizard · Mapping, Markers & Real-Time Import Preview">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> CSV Import Wizard · Mapping, Markers & Real-Time Import Preview</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-import" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/lexicon-import.webp" alt="CSV Import Wizard · Mapping, Markers & Real-Time Import Preview" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 - **Import preview**: while importing, the inspector shows an **import preview** — what the first few entries will look like with the current settings (word, part of speech, sense parts of speech and registers, tags, pronunciation, etymology and so on). Change the column mapping, options or marker handling and the preview updates immediately, with changed parts highlighted and fading. Words that already exist in the project are marked as such.
 - **CSV**: in the wizard, choose a file or paste a table (TSV) directly, then assign a meaning to each column. The drop-down only lists fields that can be filled for the chosen **Import as**: for entries — word, language, part of speech, definition (per language), register, sense tag, tags, dialect, grammatical feature, pronunciation (per orthography), script form (per script), etymology type, etymology source (source language), etymology stage (with a description), etymology notes, relation (kind), stem, inflected form, paradigm, paradigm variant, notes (with a prefix), inspector module (title) and affects stress; for morphemes — form, language, type, second form, gloss, meaning, allomorphs, grammatical feature, tags, the etymology fields, notes and affects stress. Column mappings can be saved as presets. The target can be entries or morphemes. **Format help** at the top right of the wizard opens the [CSV format](#csv-format) section below.
   - With **Split definitions into senses on semicolons** ticked (the default), `A；B；C` becomes three senses, shown in the list as "1、A 2、B 3、C"; existing `1、` numbering in the source is removed.
@@ -248,7 +336,7 @@ The export menu:
   - **HTML**: a two-column print layout grouped by initial letter, with headword, script, pronunciation, part of speech, senses, stems and inflected forms, etymology and notes (each optional; the sense languages are selectable). When a sense's part of speech differs from the entry's, it is written before the definition.
   - **Markdown**: suitable for a wiki.
   - **PDF**: the desktop app writes the file directly; the web version goes through the print dialog.
-  - **Per-entry template**: `{{lemma}} {{ipa}} {{pos}} {{script}} {{definition}} {{etymology}} {{notes}} {{tags}} {{language}}`, with blocks `{{#senses}}{{n}} {{pos}} {{text}} {{lang}}{{/senses}}` (`{{pos}}` is the sense's own part of speech, empty when it equals the entry's) and `{{#forms}}{{label}} {{text}}{{/forms}}`. A live preview of the first few entries appears on the right; templates can be saved in the project, exported as text or copied.
+  - **Per-entry template**: `&#123;&#123;lemma&#125;&#125; &#123;&#123;ipa&#125;&#125; &#123;&#123;pos&#125;&#125; &#123;&#123;script&#125;&#125; &#123;&#123;definition&#125;&#125; &#123;&#123;etymology&#125;&#125; &#123;&#123;notes&#125;&#125; &#123;&#123;tags&#125;&#125; &#123;&#123;language&#125;&#125;`, with blocks `&#123;&#123;#senses&#125;&#125;&#123;&#123;n&#125;&#125; &#123;&#123;pos&#125;&#125; &#123;&#123;text&#125;&#125; &#123;&#123;lang&#125;&#125;&#123;&#123;/senses&#125;&#125;` (`&#123;&#123;pos&#125;&#125;` is the sense's own part of speech, empty when it equals the entry's) and `&#123;&#123;#forms&#125;&#125;&#123;&#123;label&#125;&#125; &#123;&#123;text&#125;&#125;&#123;&#123;/forms&#125;&#125;`. A live preview of the first few entries appears on the right; templates can be saved in the project, exported as text or copied.
 
 ### CSV format {#csv-format}
 
@@ -297,6 +385,23 @@ When importing, switch **Import as** to **Morphemes** in the wizard. Allomorphs 
 
 ## 9. Connections
 
+<section class="q-stage" id="stage-lexicon-taxonomy" data-stage-title="Sub-Page · Parts of Speech, Grammatical Dimensions & Custom Modules">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Sub-Page · Parts of Speech, Grammatical Dimensions & Custom Modules</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="lexicon-taxonomy" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/lexicon-taxonomy.webp" alt="Sub-Page · Parts of Speech, Grammatical Dimensions & Custom Modules" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 | Source | Effect |
 |---|---|
 | Phonology → orthography rules | **Pronunciation** is generated automatically |
@@ -312,3 +417,5 @@ When importing, switch **Import as** to **Morphemes** in the wizard. Allomorphs 
 - Deleting an entry can be undone; relations and etymologies that referred to it show `?` instead of raising errors.
 - To review proto-language and daughter-language correspondences in bulk in a multi-language project, use **All languages** and tick **Etymology** under **Columns**.
 - To put the lexicon on your own website, prefer the per-entry template — the output format is entirely up to you.
+
+</div>

@@ -1,13 +1,54 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/sound-changes/index.html
 title: Qonlang · Sound changes
 description: The Sound changes page in Qonlang — rule sets and their three views, stage snapshots bound to languages, the test bench with rule-by-rule traces, the complete rule language (syllable boundaries σ, stress rules, features), importing Yinbianji / Lexicanter / SCA² rules, and evolving the whole lexicon.
+lang: en
+section: sound-changes
+slug: sound-changes
 ---
 
-# Sound changes
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Sound Changes <span class="q-badge">Nav #4</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-sca-rules">Rule List</button>
+      <button type="button" data-stage-jump="stage-sca-chain">Chain Graph</button>
+      <button type="button" data-stage-jump="stage-sca-evolve">Evolve Lexicon</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="sca-bench">Test Bench</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="scc-bi">Bidirectional Tables</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="sce-panel">Evolve All Words</button>
+    </div>
+  </div>
+  <div class="q-booktabs">
+    <button type="button" class="q-booktab active" data-stage-jump="stage-sca-rules">Written → Spoken</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-sca-chain">Chain Graph View</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-sca-evolve">Batch Evolution</button>
+  </div>
+  <div class="q-mod-hint"><strong>Tip:</strong> Click the open-book icon in the top-right bar anytime to open the interactive Rule Syntax quick reference inside the inspector!</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/sound-changes/) · fourth item in the navigation bar
+<section class="q-stage" id="stage-sca-rules" data-stage-title="View 1 · Visual Rule List, Simultaneous Groups, Stress/Features & Test Bench">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 1 · Visual Rule List, Simultaneous Groups, Stress/Features & Test Bench</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="sca-rules" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/sca-rules.webp" alt="View 1 · Visual Rule List, Simultaneous Groups, Stress/Features & Test Bench" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Sound changes
 
 The Sound changes page manages **rule sets**. A rule set is a piece of rule text — class declarations, digraphs, stage snapshots and rules — applied from top to bottom. The same rule language is also used for orthography transcription, script mapping and the morphophonemic rules in paradigms, so the syntax described on this page applies throughout the app.
 
@@ -45,6 +86,23 @@ The status bar at the bottom shows the number of rules, stages, classes and diag
 Select a rule and click **Add comment line** at the foot of its stage to insert a note after the rule. With no row selected in that stage, the note goes at the end. You can edit, move or delete a note. Comment lines beginning with `;` are saved in the rule source and skipped when the rules run.
 
 ## 2. Stage snapshots and language bindings
+
+<section class="q-stage" id="stage-sca-chain" data-stage-title="View 2 · Sound-Change Chain Graph (Splits/Mergers) & Bidirectional Tables">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 2 · Sound-Change Chain Graph (Splits/Mergers) & Bidirectional Tables</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="sca-chain" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/sca-chain.webp" alt="View 2 · Sound-Change Chain Graph (Splits/Mergers) & Bidirectional Tables" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 `-* name` records the word form **at the moment that line is reached** and gives it a name. The test bench shows one column per stage; **Languages for stages** in the inspector binds each stage to a language in the project. When the bound language has [historical stages](/cerf/qonlang/en/languages/#historical-stages), use the second drop-down under the same stage name to choose a period or leave **(any stage)** selected. The two controls stack in narrow inspectors. Bindings are used for:
 
@@ -311,6 +369,23 @@ After picking the files, you first confirm the rule set name and file format in 
 
 ## 7. Evolving the lexicon
 
+<section class="q-stage" id="stage-sca-evolve" data-stage-title="Evolve Lexicon Panel: Batch Proto → Daughter Evolution">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Evolve Lexicon Panel: Batch Proto → Daughter Evolution</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="sca-evolve" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/sca-evolve.webp" alt="Evolve Lexicon Panel: Batch Proto → Daughter Evolution" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 The **Evolve lexicon** button at the bottom opens a panel that runs **every entry of the source language** through the current rule set into the **target language**, creating etymology links automatically. Headwords containing spaces are evolved word by word (just like the test bench); the `ˈ` marks added by stress rules in the rule set are not carried into the new headwords.
 
 After choosing **Preview** or **Write to target**, select **Cancel** below the progress bar to stop it. Cancelling before the batch is applied preserves the lexicon as it was before the run.
@@ -333,3 +408,5 @@ The workflow is **Preview** (a table listing input, output, the existing word in
 - Once stages are bound to languages, both the paradigm step that runs sound changes and lexicon evolution use them.
 - In [Lexicon](/cerf/qonlang/en/lexicon/) → Add compound, a join step can **Apply sound changes to the combined result** using an existing rule set. This final phase can match across the two sources. New deletion, insertion or separator steps are automatically placed before it; multiple whole-word rule sets run in order. For the functional test strings `ab` + `pa`, the assembled `abpa` becomes `appa` with `b > p / _p`. No selected rule set means no change; invalid rules show diagnostics and block creation. The final headword remains editable, both real source references are retained, and the source entries are unchanged.
 - Orthography rules and script mapping rules use the same syntax but are stored separately.
+
+</div>

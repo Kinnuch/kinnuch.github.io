@@ -1,13 +1,52 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/paradigms/index.html
 title: Qonlang · Paradigms
 description: The Paradigms page in Qonlang — combining grammatical dimensions into slots, locking and filtering dimensions, filtering slots and enabling or disabling them in batches, simple and complex mode, pipeline steps, letters that change by condition, adjustments and infix positions, variants, @morpheme allomorphs, paradigm inheritance, several paradigms per part of speech, slots based on other slots and slots that affect pronunciation, the test bench, writing derived forms and reconciliation.
+lang: en
+section: paradigms
+slug: paradigms
 ---
 
-# Paradigms
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Paradigms <span class="q-badge">Nav #7</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-paradigms-slots">Visual Pipelines</button>
+      <button type="button" data-stage-jump="stage-paradigms-table">Matrix / Tree &amp; Variants</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="pd-dims">Lock Dims</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="pd-tabs">Reconcile</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="pd-bench">Test Bench</button>
+    </div>
+  </div>
+  <div class="q-booktabs">
+    <button type="button" class="q-booktab active" data-stage-jump="stage-paradigms-slots">Noun (Pipelines, Conditions &amp; Pron Steps)</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-paradigms-table">Matrix Table &amp; Variants</button>
+  </div>
+  <div class="q-mod-hint"><strong>Workflow:</strong> Pick dimensions → chain pipeline steps (inheritance, conditions, nested paradigms, pronunciation tweaks) → bind POS → verify in Test Bench → derive into Lexicon!</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/paradigms/) · seventh item in the navigation bar
+<section class="q-stage" id="stage-paradigms-slots" data-stage-title="View 1 · Visual Slot Pipelines, Pronunciation Steps & Right Test Bench">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 1 · Visual Slot Pipelines, Pronunciation Steps & Right Test Bench</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="paradigms-slots" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/paradigms-slots.webp" alt="View 1 · Visual Slot Pipelines, Pronunciation Steps & Right Test Bench" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Paradigms
 
 A paradigm combines **grammatical dimensions** into **slots** and gives each slot a **generator**, so every inflected form can be derived from the stem automatically. Inflection, agglutination, templatic alternation and reduplication can all be expressed; a language without inflection can ignore this page entirely.
 
@@ -70,6 +109,23 @@ In the visual view there is a funnel right above the column of checkboxes (in th
 While a filter is on, the funnel is highlighted and the count after **Slots** reads like "4 / 8". In the table and tree views the cells that don't match are faded; clicking one tells you it is filtered out, and the **Clear filter** button in that message jumps straight to it. When only enabled (or only disabled) slots are showing, a row you just ticked or unticked stays where it is instead of vanishing under the mouse; the list is worked out again when you change the filter. Each paradigm remembers its own filter, also when you switch to another module and back; closing the project clears it. The top-bar search and the [dimension filter of a locked paradigm](#lock-dims) apply on top of it.
 
 ## 3. Variants
+
+<section class="q-stage" id="stage-paradigms-table" data-stage-title="View 2 · Matrix Table / Tree Layouts & Paradigm Variants">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> View 2 · Matrix Table / Tree Layouts & Paradigm Variants</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="paradigms-table" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/paradigms-table.webp" alt="View 2 · Matrix Table / Tree Layouts & Paradigm Variants" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 When a slot has two parallel forms (colloquial / literary, form A / form B), you don't need a whole new paradigm:
 
@@ -256,3 +312,5 @@ Below it, the same report includes a check-up of the whole project (it runs even
 The noun paradigm of Aelith (an example project): dimensions number × case, and every slot is two steps, "suffix → sound change". The suffixes are written with archiphonemes, `¢lAr` and `¢dA`; in the rule set, `A` is realised as `a / e` depending on whether the preceding vowel is back or front, `Ŭ` is a linking vowel dropped after stems ending in a vowel, and `¢` is deleted at the end.
 
 An agglutinative **verb head** can be handed over to paradigms entirely too: pick the dimensions mood-particle × mood × aspect × tense, and give each slot a pipeline — `tweak -·` removes the middle dot at the end of the head, then `suffix @some-particle`, `suffix @some-mood`… in turn (`@` refers to indivisible morphemes in the morpheme list, with allomorphs picked by environment); where another slot follows, a tweak removes the previous slot's marker vowel, and finally `tweak +·` puts the middle dot back. The morpheme list then only holds atomic morphemes, every compound head is derived by the paradigm, and hovering in the corpus breaks it down piece by piece.
+
+</div>

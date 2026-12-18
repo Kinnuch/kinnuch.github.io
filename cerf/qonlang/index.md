@@ -1,25 +1,46 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/index.html
 title: Qonlang 千语集 · 使用指南
 description: 千语集（Qonlang）是给所有造语者的桌面工作台：词库、语素、音变、音系、文字、构形、语料 gloss、短语、文档、词典导出。这里是完整的分模块指南。
+lang: zh
+section: overview
+slug: index
 ---
 
-<style>
-  .qonlang-logo { text-align: center; margin: 0.5em 0 1.5em; }
-  .qonlang-logo img { width: 360px; max-width: 80%; height: auto; }
-  .qonlang-logo .on-dark { display: none; }
-  [data-theme="dark"] .qonlang-logo .on-light { display: none; }
-  [data-theme="dark"] .qonlang-logo .on-dark { display: inline; }
-</style>
-<p class="qonlang-logo">
-  <img class="on-light" src="/cerf/qonlang/assets/lockup-full-teal.svg" alt="Qonlang · 千语集">
-  <img class="on-dark" src="/cerf/qonlang/assets/lockup-full-white.svg" alt="Qonlang · 千语集">
-</p>
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Qonlang 千语集 · 交互图解使用指南 <span class="q-badge q-badge-accent">v1.4.0</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-nav">左侧导航</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-search">高级搜索</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-lang">当前语言</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ov-insp">右侧检视器</button>
+      <a class="q-btn q-primary q-sm" href="/cerf/qonlang/faq/">常见问题 FAQ</a>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>欢迎使用软件镜像式指南：</strong>本页面完全按千语集桌面端的三栏工作台排布。点击左侧图标栏切换到任意模块，点击顶栏按钮、上方控件或下方截图中的编号箭头，右侧检视器会立刻给出操作步骤与真实示例。</div>
+</div>
+
+<section class="q-stage" id="stage-overview-shell" data-stage-title="三栏工作台解剖图：认识千语集的每一块区域">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 三栏工作台解剖图：认识千语集的每一块区域</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="overview-shell" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/overview-shell.webp" alt="三栏工作台解剖图：认识千语集的每一块区域" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
 
 # Qonlang 千语集 · 使用指南
-
-[English version](/cerf/qonlang/en/)
 
 千语集是一个**面向所有造语者**的桌面应用（Windows、macOS、Linux 都有安装包，同一套代码也能跑在浏览器里）。它不内置任何一门语言的术语：词类、格、维度、缩写、方言、文字全部由你在项目里定义，软件只负责把它们串起来——录入词汇与词根、制订音变规则、按音系自动标音、自动 gloss 例句、自定义文字、导出词典。
 
@@ -30,6 +51,26 @@ description: 千语集（Qonlang）是给所有造语者的桌面工作台：词
 软件里每个页面标题旁都有「使用指南」按钮：先在界面上做一遍**图文引导**——高亮要点、箭头加说明，（1/N）一步步往下，讲完弹窗问要不要来本站看对应章节。引导会**带着你走**：该讲哪个子页、哪张表、要不要打开检视器，它自己先切过去再讲；中途跳过或讲完，界面回到你进来时的样子。每个模块默认只自动讲一次，之后再点就直接打开本站；想每次都先讲，勾上弹窗里的选项，或在[设置](/cerf/qonlang/settings/)里打开。首页左栏的「使用指南」跳到本页；界面切到 English 时，这些按钮打开[英文版指南](/cerf/qonlang/en/)。
 
 ## 各模块指南
+
+<div class="q-mod-grid">
+  <a class="q-mod-card" href="/cerf/qonlang/getting-started/"><div class="q-mod-card-head"><span>首页 / 开始使用</span><span>→</span></div><p>安装启动、每日一句画廊、四种起步模板、示例工程与四款小游戏</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/languages/"><div class="q-mod-card-head"><span>语言</span><span>→</span></div><p>语系树拖拽、树状图、语系分组统计、双语对比与历时阶段</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/phonology/"><div class="q-mod-card-head"><span>音系</span><span>→</span></div><p>IPA 音位表、通用音类特征、多正字法标音、音节重音与自然造词</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/script/"><div class="q-mod-card-head"><span>文字</span><span>→</span></div><p>手写画字、图片描轮廓、附标偏移、字偶距、音节拼合、竖排与导出 TTF</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/sound-changes/"><div class="q-mod-card-head"><span>音变</span><span>→</span></div><p>规则列表与同时组、音变链图与双向对应表、分阶段测试台与整库演化</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/morphemes/"><div class="q-mod-card-head"><span>语素</span><span>→</span></div><p>词根词缀表、拼写/IPA 异体形环境、按维度取值挑选与对重音影响</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/lexicon/"><div class="q-mod-card-head"><span>词库</span><span>→</span></div><p>词条卡、词条录音、词类维度、自定义模块、关系图、CSV 导入与词典导出</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/paradigms/"><div class="q-mod-card-head"><span>构形</span><span>→</span></div><p>维度槽位流水线、条件分支、发音步骤、变体继承、表格/树形与一致性检查</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/corpus/"><div class="q-mod-card-head"><span>语料</span><span>→</span></div><p>自动 Gloss、悬浮词卡、行间编辑器、译文工作台与附着台、批量导出 ZIP</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/phrasebook/"><div class="q-mod-card-head"><span>短语</span><span>→</span></div><p>层级分类短语簿、自动标音、变体管理、多种浏览与共享目录</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/docs/"><div class="q-mod-card-head"><span>文档</span><span>→</span></div><p>Markdown/HTML/LaTeX、17 项工具栏、11 类原位新增嵌入、6 套模板与 ZIP</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/skin/"><div class="q-mod-card-head"><span>主题</span><span>→</span></div><p>10 套明暗预设、背景图、7 大字体槽、词条卡定制与 31 款免费字体库</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/chars/"><div class="q-mod-card-head"><span>字符面板</span><span>→</span></div><p>Ctrl+I 浮动不抢焦点、IPA 特征搜、星标收藏、附标组合与项目字符</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/settings/"><div class="q-mod-card-head"><span>设置</span><span>→</span></div><p>六大分区设置、GPU/外部 LLM、Excel 田野调查表、纯欣赏与 Qonsona 学习包</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/extending/"><div class="q-mod-card-head"><span>插件与 MCP</span><span>→</span></div><p>界面翻译、1.4.0 发声支持、JS 插件 API 与 128 个本机 MCP 工具</p></a>
+  <a class="q-mod-card" href="/cerf/qonlang/faq/"><div class="q-mod-card-head"><span>常见问题 FAQ</span><span>→</span></div><p>「什么功能在哪、怎么用？」一站式快速定位入口与操作解答</p></a>
+</div>
+
 
 按导航栏从上到下的顺序：
 
@@ -123,3 +164,5 @@ description: 千语集（Qonlang）是给所有造语者的桌面工作台：词
 ## 反馈
 
 问题与建议请到 [GitHub Issues](https://github.com/Kinnuch/Qonlang/issues) 或站内友链联系作者。
+
+</div>

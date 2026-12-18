@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/getting-started/index.html
 title: Qonlang · Getting started
 description: Installing Qonlang, the start page, starter templates, the project file, and how saving and backups work.
+lang: en
+section: getting-started
+slug: getting-started
 ---
 
-# Getting started
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Getting Started · Start Page <span class="q-badge">Setup</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-welcome-home">Start Overview</button>
+      <button type="button" data-stage-jump="stage-welcome-examples">Example Projects</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="wl-gallery">Daily Gallery</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="wl-games">4 Mini-Games</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="wl-actions">+ New Project</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Start Page Mirror:</strong> Click any mirrored button above or numbered arrow below to learn about starter templates, Daily Gallery, mini-games, and Example Projects.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/getting-started/)
+<section class="q-stage" id="stage-welcome-home" data-stage-title="Start Page: Templates, Daily Gallery, Recent Projects & Mini-Games">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Start Page: Templates, Daily Gallery, Recent Projects & Mini-Games</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="welcome-home" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/welcome-home.webp" alt="Start Page: Templates, Daily Gallery, Recent Projects & Mini-Games" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Getting started
 
 ## 1. Installing and launching {#1-installing-and-launching}
 
@@ -66,6 +101,23 @@ Three more sit at the bottom left: **Language** (the interface language), **Them
 
 ## 3. The project file
 
+<section class="q-stage" id="stage-welcome-examples" data-stage-title="Example Projects Panel: Try or Fork Aelith & Tsahun">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Example Projects Panel: Try or Fork Aelith & Tsahun</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="welcome-examples" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/welcome-examples.webp" alt="Example Projects Panel: Try or Fork Aelith & Tsahun" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 - One project = one `*.laim.json` file, containing all languages, rule sets, parts of speech and dimensions, morphemes, entries, paradigms, sentences, phrases, abbreviations, doc pages and project settings. Fonts embedded in scripts are stored inside it too (as data URLs), so the project still displays correctly on another computer.
 - **Settings → Project settings → Export → Export as folder**: one JSON per collection, rule sets additionally as plain text, and doc pages as `.md` — convenient for keeping in git and reading diffs.
 - **Autosave**: the interval set in Settings (in seconds; 0 turns it off). Independently, a snapshot is written to the data folder every 5 seconds, so after a crash the app offers to restore it on the next start.
@@ -113,3 +165,5 @@ If two windows change the same field before synchronization completes, the editi
 ## 6. The web version
 
 The same code can be built into a static site with `npm run build:web`. In the browser it reads and writes local project files through the File System Access API and keeps snapshots and fonts in IndexedDB. Everything works the same, except that PDF export goes through the browser's print dialog.
+
+</div>

@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/languages/index.html
 title: Qonlang · Languages
 description: The Languages page in Qonlang — the family tree and dragging cards around, the tree diagram, family / branch / sub-branch groups with statistics and comparison, comparing two languages, language properties, historical stages and merging languages into stages, dialect and register labels, and what the current language does.
+lang: en
+section: languages
+slug: languages
 ---
 
-# Languages
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Languages <span class="q-badge">Nav #1</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-languages-tree">List View</button>
+      <button type="button" data-stage-jump="stage-languages-graph">Tree Diagram</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="lg-add">Add Group</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="lg-tree">Compare Two</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="lg-insp">Stages &amp; Properties</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Cross-Module Link:</strong> Languages and historical stages feed Sound Change bindings, Lexicon etymology/history chains, and Docs scoping.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/languages/) · first item in the navigation bar
+<section class="q-stage" id="stage-languages-tree" data-stage-title="List View: Family Tree, Groups, Historical Stages & Inspector">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> List View: Family Tree, Groups, Historical Stages & Inspector</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="languages-tree" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/languages-tree.webp" alt="List View: Family Tree, Groups, Historical Stages & Inspector" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Languages
 
 The **Languages** page manages every language in the project and how they are related. A project can have a single language or a whole family.
 
@@ -64,6 +99,23 @@ To compare two languages directly, you don't need a group: with one selected, `C
 
 ## 2. Language properties (inspector)
 
+<section class="q-stage" id="stage-languages-graph" data-stage-title="Tree Diagram: Zoomable Genealogy & Collapsible Branches">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tree Diagram: Zoomable Genealogy & Collapsible Branches</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="languages-graph" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/languages-graph.webp" alt="Tree Diagram: Zoomable Genealogy & Collapsible Branches" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 | Field | Description |
 |---|---|
 | Name | The name shown everywhere |
@@ -118,3 +170,5 @@ When you open the Languages page, the tree selects the current language automati
 - Etymology sources in the **Lexicon** can point to an entry in another language (inheritance, loanwords).
 - A **Docs** page can belong to one language or to the whole project.
 - When the **Lexicon**'s relation graph or the **etymology** editor searches for a source in a language, forms are compared using that language's "characters ignored in fuzzy matching".
+
+</div>

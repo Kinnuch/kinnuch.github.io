@@ -1,13 +1,69 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/script/index.html
 title: Qonlang · 文字
 description: 千语集「文字」页：自定义书写系统的字形表、从字体文件导入、内嵌字体、手写板与导出字体、转写到文字的映射规则，以及在词库、语料、导出里的联动。
+lang: zh
+section: script
+slug: script
 ---
 
-# 文字
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">文字 <span class="q-badge q-badge-accent">Aelith 刻文 / Tsahun</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-script-glyphs">字形表</button>
+      <button type="button" data-stage-jump="stage-script-pad">手写板</button>
+      <button type="button" data-stage-jump="stage-script-rules">映射规则 &amp; 拼合</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="sc-tools">导入 / 导出字体</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="sc-insp">附标与字偶距</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="scp-tools">手写字形画板</button>
+    </div>
+  </div>
+  <div class="q-booktabs">
+    <button type="button" class="q-booktab active" data-stage-jump="stage-script-glyphs">Aelith 刻文（字母 + 附标 + 字偶）</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-script-rules">Tsahun 音节文字（音节拼合 + 竖排）</button>
+  </div>
+  <div class="q-mod-hint"><strong>全链路自造文字：</strong>支持手写画字、图片描轮廓、导入 TTF/OTF/WOFF2、粘贴 RIME 码表、附标定位、字偶群组、音节拼合、竖排显示以及直接导出 TTF/OTF 字体文件！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/script/) · 导航栏第三项，位于音系与音变之间
+<section class="q-stage" id="stage-script-glyphs" data-stage-title="子页 1 · 字形表：多源建字、分类筛选、附标定位与字偶群组">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 1 · 字形表：多源建字、分类筛选、附标定位与字偶群组</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="script-glyphs" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/script-glyphs.webp" alt="子页 1 · 字形表：多源建字、分类筛选、附标定位与字偶群组" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<section class="q-stage" id="stage-script-pad" data-stage-title="内置矢量手写板：临摹底图、贝塞尔、偏旁部件与基线字宽">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 内置矢量手写板：临摹底图、贝塞尔、偏旁部件与基线字宽</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="script-pad" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/script-pad.webp" alt="内置矢量手写板：临摹底图、贝塞尔、偏旁部件与基线字宽" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 文字
 
 「文字」页管理语言的**自定义书写系统**：你自己设计的字母、音节文字、附标文字，或者借用 Unicode 里现成的文字块（卢恩、腾格瓦私用区、天城文……）。定义好之后，词库会多一列「文字」，语料与短语会多一行文字，词典导出也会带上，全部按规则自动生成。
 
@@ -142,6 +198,23 @@ Ctrl+Z 撤销、Ctrl+Y 或 Ctrl+Shift+Z 重做，只管画板里的操作；垃�
 
 ## 4. 映射规则
 
+<section class="q-stage" id="stage-script-rules" data-stage-title="子页 2 · 映射规则与音节拼合（Tsahun 音节文字与竖排示例）">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 子页 2 · 映射规则与音节拼合（Tsahun 音节文字与竖排示例）</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="script-rules" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/script-rules.webp" alt="子页 2 · 映射规则与音节拼合（Tsahun 音节文字与竖排示例）" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 规则语言与音变页相同（见[规则语言](/cerf/qonlang/sound-changes/#rule-language)），有列表视图与源代码视图。
 
 列表把字形表映射显示为一个高亮条目。将普通规则移到它的上方，就能在查表前改转写；移到下方，则处理查表后的字形。源代码使用 `@glyphs`，也接受 `@glyph`。旧规则未写标记时，字形表放在规则末尾。
@@ -258,7 +331,7 @@ RIME 码表的原始格式见 [Rime 官方方案说明](https://github.com/rime/
 | 词库列表 | 「列」里勾选「文字: 名称」，多出一列，用该文字的字体显示 |
 | 词库录入模式 | 「文字写法」字段可手工覆盖自动结果（语素文字、不规则写法用） |
 | 词条卡 / 悬浮词卡 | 词头下方一行文字 |
-| 语料 | 编辑器与列表卡片顶部一行文字；导出（莱比锡、Markdown、HTML、LaTeX）都带文字行；自定义模板用 `{{script}}` |
+| 语料 | 编辑器与列表卡片顶部一行文字；导出（莱比锡、Markdown、HTML、LaTeX）都带文字行；自定义模板用 `&#123;&#123;script&#125;&#125;` |
 | 短语 | 卡片顶部一行文字 |
 | 词典导出 | 词头后跟文字（可关闭） |
 | 字符面板 | 「项目字符」页列出当前语言全部字形，点击即插入 |
@@ -270,3 +343,5 @@ RIME 码表的原始格式见 [Rime 官方方案说明](https://github.com/rime/
 - 私用区（PUA）字形没有系统字体能显示，务必内嵌字体；主题里给文字指定的字体只在本机生效，发给别人的项目要靠内嵌。
 - 字体文件较大（数 MB）时项目文件也会变大，这是有意的取舍：项目自带一切。
 - 手写的字存的是笔画（几十到几百个点）和轮廓，项目文件里自带，换机器打开照样显示，不用另外带字体。想在别的软件里用，就[导出字体](#export-font)。
+
+</div>

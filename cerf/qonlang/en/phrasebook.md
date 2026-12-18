@@ -1,13 +1,44 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/phrasebook/index.html
 title: Qonlang · Phrasebook
 description: The Phrasebook page in Qonlang — common phrases organised by category, translations, pronunciation derived from orthography rules, variants and tags, and how it differs from corpus sentences.
+lang: en
+section: phrasebook
+slug: phrasebook
 ---
 
-# Phrasebook
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Phrasebook <span class="q-badge">Nav #9</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="pb-head">List / Gallery / Masonry</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="pb-cards">Hover Lookup</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="pb-insp">Variants &amp; Workbench</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Everyday Expressions:</strong> Categorize dialogues with `/` hierarchy, auto-IPA, register variants, hover lookup, Translation Workbench, and shared project folders.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/phrasebook/) · ninth item in the navigation bar
+<section class="q-stage" id="stage-phrasebook-main" data-stage-title="Phrasebook Main View: Categories, Auto-IPA, Variants & Folder Inspector">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Phrasebook Main View: Categories, Auto-IPA, Variants & Folder Inspector</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="phrasebook-main" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/phrasebook-main.webp" alt="Phrasebook Main View: Categories, Auto-IPA, Variants & Folder Inspector" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Phrasebook
 
 The phrasebook collects **common expressions**: greetings, numbers, travel-guide style dialogues, fixed patterns from lessons. The division of labour with the Corpus page: sentences are for gloss analysis, phrases are for organising and presenting. A Lexicanter Phrasebook ends up here after import.
 
@@ -84,3 +115,5 @@ Deletion can be undone.
 | `发音`, `ipa`, or an orthography's name | The pronunciation in that orthography (use "发音" / `ipa` for the primary orthography and the orthography's name for the others) |
 
 Exported CSV files have exactly these columns and can be imported back directly; phrases whose text already exists are skipped. **Format help** at the top right of the import panel opens this section.
+
+</div>

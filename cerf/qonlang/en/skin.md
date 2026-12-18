@@ -1,13 +1,44 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/skin/index.html
 title: Qonlang · Theme
 description: The Theme page in Qonlang — ten colour presets and your own presets, a background image, individual colours, seven font slots, downloading free-for-commercial-use fonts and importing local fonts.
+lang: en
+section: skin
+slug: skin
 ---
 
-# Theme
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Theme <span class="q-badge">App-Level Skin</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="sk-presets">10 Presets &amp; Share</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="sk-bg">Fonts / Card / 31-Font Library</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="sk-prev">Live Real Preview</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>Personalize Your Desk:</strong> Stored per computer without touching project files; the right inspector previews live using actual sentences and entries from your project.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/skin/) · the T-shirt icon at the bottom left of the navigation bar
+<section class="q-stage" id="stage-skin-main" data-stage-title="Theme Studio: 10 Presets, Background, Colors, Font Slots, Entry Card & Live Preview">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Theme Studio: 10 Presets, Background, Colors, Font Slots, Entry Card & Live Preview</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="skin-main" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/skin-main.webp" alt="Theme Studio: 10 Presets, Background, Colors, Font Slots, Entry Card & Live Preview" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Theme
 
 The theme is an **application setting** (stored in the preferences in the data folder, not in the project file): colours, a background image, the fonts used in each place, and the font library. The inspector is a live preview: each of the fifteen colours and seven font slots **has a matching sample** in it (entry card, example sentence, gloss, script, buttons, badges, list, code, plus a row of swatches for every colour at the bottom). The sentence is the first analysed sentence in the current project's corpus (current language first); its text, segmentation, gloss, translation and script line all come from that sentence, and a built-in sample is used when there are none. Changing an item on the left flashes the matching spot on the right, and hovering an item on the left outlines it on the right.
 
@@ -104,3 +135,5 @@ Downloads show their progress; on networks in mainland China you can enter a Git
 - **Script**: a font assigned to a script in the Theme is used for it; otherwise the font set on the Script page (a system font name or an embedded font) is used, and failing both, the **Custom script** slot.
 - **Settings → Project settings → Languages & fonts → Font for language data** is a project setting (it travels with the project), while the Theme's **Language data** slot is an application setting; when both are set, the project setting wins.
 - Dictionary exports use the language data font from the project settings.
+
+</div>

@@ -1,13 +1,54 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/sound-changes/index.html
 title: Qonlang · 音变
 description: 千语集「音变」页：规则集与三种视图、阶段快照与语言绑定、测试台与逐条轨迹、规则语言完整语法（音节边界 σ、重音规则、特征）、导入音变姬 / Lexicanter / SCA²、整库演化。
+lang: zh
+section: sound-changes
+slug: sound-changes
 ---
 
-# 音变
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">音变 <span class="q-badge">导航栏第 4 项</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-sca-rules">规则列表</button>
+      <button type="button" data-stage-jump="stage-sca-chain">音变链图</button>
+      <button type="button" data-stage-jump="stage-sca-evolve">整库演化</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="sca-bench">右侧测试台</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="scc-bi">双向对应表</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="sce-panel">推导词库所有单词</button>
+    </div>
+  </div>
+  <div class="q-booktabs">
+    <button type="button" class="q-booktab active" data-stage-jump="stage-sca-rules">书面语 → 口语</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-sca-chain">Proto → Aelith（链图）</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-sca-evolve">批量演化祖语词库</button>
+  </div>
+  <div class="q-mod-hint"><strong>提示：</strong>点击顶栏右上角翻开的书图标「📖」，可随时在右侧检视器对照完整「规则语法」速查表！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/sound-changes/) · 导航栏第四项
+<section class="q-stage" id="stage-sca-rules" data-stage-title="视图 1 · 规则列表、同时音变组、重音/特征与分阶段测试台">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 1 · 规则列表、同时音变组、重音/特征与分阶段测试台</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="sca-rules" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/sca-rules.webp" alt="视图 1 · 规则列表、同时音变组、重音/特征与分阶段测试台" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 音变
 
 音变页管理**规则集**。一个规则集是一段规则文本：音类声明、多合字母、阶段快照、规则，从上到下依次应用。同一种规则语言也用于正字法转写、文字映射和构形的形态音位规则，所以这一页的语法说明对全软件通用。
 
@@ -45,6 +86,23 @@ description: 千语集「音变」页：规则集与三种视图、阶段快照�
 在列表中选中一条规则，再点该阶段底部的「新增行间注释」，可以在这条规则之后写一行说明。若该阶段没有选中项，注释加在阶段末尾。已有注释可编辑、上下移动或删除，源代码中以 `;` 开头的注释行会原样保存。音变推导会跳过这些行。
 
 ## 2. 阶段快照与语言绑定
+
+<section class="q-stage" id="stage-sca-chain" data-stage-title="视图 2 · 音变链图（分裂/合并曲线）与正反双向音位对应表">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 2 · 音变链图（分裂/合并曲线）与正反双向音位对应表</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="sca-chain" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/sca-chain.webp" alt="视图 2 · 音变链图（分裂/合并曲线）与正反双向音位对应表" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 `-* 名称` 记录**到达该行时**的词形并起名。测试台按阶段分列显示；检视器「阶段对应的语言」把每个阶段绑定到项目里的一门语言。绑的语言分了[历时阶段](/cerf/qonlang/languages/#历时阶段)时，在同一阶段名下的第二个下拉框中选择对应时期，也可保留「（不指定阶段）」。窄窗口中两个选择框会上下排列。绑定的用处：
 
@@ -311,6 +369,23 @@ V > ə / σ(C)(C)_ - ˈ(C)(C)_   ; 非重读元音弱化
 
 ## 7. 整库演化
 
+<section class="q-stage" id="stage-sca-evolve" data-stage-title="整库演化面板：将祖语词库批量演进到目标子语言">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 整库演化面板：将祖语词库批量演进到目标子语言</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="sca-evolve" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/sca-evolve.webp" alt="整库演化面板：将祖语词库批量演进到目标子语言" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 底部「整库演化」按钮展开面板：把**源语言的全部词条**按当前规则集推到**目标语言**，并自动建立词源链接。词头里有空格的，每个词各自演化（跟测试台一样）；规则集里的重音规则标上的 `ˈ` 不会带进新词头。
 
 点击「预览」或「写入目标语言」后，进度条下方的「取消」可以停止本批处理。取消应用后，词库保留这次运行前的内容。
@@ -333,3 +408,5 @@ V > ə / σ(C)(C)_ - ˈ(C)(C)_   ; 非重读元音弱化
 - 阶段绑定语言后，构形的「拼接后跑音变」生成器与整库演化都会用到。
 - 在[词库](/cerf/qonlang/lexicon/)的「新增复合词」面板，连接调整还可选择「**对组合结果执行音变**」及现有规则集。它位于拼接完成后的末尾阶段，可跨越两个来源的连接处匹配；之后新增的删音、增音或连接符调整会自动放在整体音变之前，多条整体音变按顺序执行。功能测试串 `ab` + `pa` 先组合为 `abpa`，规则 `b > p / _p` 得到 `appa`。未选择规则集时不执行；规则错误会提示并阻止创建。最终词头仍可手动修改，两条真实来源保留，原词不改。
 - 正字法规则、文字映射规则用同一套语法，但各自独立存放。
+
+</div>

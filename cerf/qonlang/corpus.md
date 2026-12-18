@@ -1,13 +1,48 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/corpus/index.html
 title: Qonlang · 语料
 description: 千语集「语料」页：例句录入、自动 gloss 分析、行间编辑器、确认与首选、悬浮词卡、四种导出格式与自定义模板、统计与缩写表。
+lang: zh
+section: corpus
+slug: corpus
 ---
 
-# 语料
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">语料 <span class="q-badge">导航栏第 8 项</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-corpus-list">例句列表 &amp; 文件夹</button>
+      <button type="button" data-stage-jump="stage-corpus-editor">行间编辑器</button>
+      <button type="button" data-stage-jump="stage-corpus-workbench">译文工作台 &amp; 附着台</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="cp-tabs">统计 / 缩写表 / 查重</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="cp-dir">1.4.0 批量导出 ZIP</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>智能联动：</strong>自动切分剥离词缀、反推词首音变、悬浮改词、用「译文工作台 + 附着台」从中文/英文译文倒着组造语句，支持多选例句一键导出合并或分文件 ZIP！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/corpus/) · 导航栏第八项
+<section class="q-stage" id="stage-corpus-list" data-stage-title="视图 1 · 例句卡片（刻文 + 逐词 Gloss + 悬浮词卡）与右侧共享文件夹">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 1 · 例句卡片（刻文 + 逐词 Gloss + 悬浮词卡）与右侧共享文件夹</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="corpus-list" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/corpus-list.webp" alt="视图 1 · 例句卡片（刻文 + 逐词 Gloss + 悬浮词卡）与右侧共享文件夹" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 语料
 
 语料页收例句，并给每个词自动做**行间 gloss**（interlinear gloss）。三个子页：**例句**、**统计**、**缩写表**。
 
@@ -70,6 +105,23 @@ description: 千语集「语料」页：例句录入、自动 gloss 分析、行
 **查重合并**：标题旁的「查重合并」找出当前语言里原文相同或相近（≥80%）的例句。只差出处的直接合并，出处写成「A & B」；相近但不完全一样的（或译文冲突的）弹窗列出来，勾选要合并的。合并时保留上面那条的原文与分析，译文、标签、自由行补缺。
 
 ### 译文工作台 {#workbench}
+
+<section class="q-stage" id="stage-corpus-workbench" data-stage-title="视图 3 · 译文工作台与附着台（从译文反查词库、挑格位组造语句）">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 3 · 译文工作台与附着台（从译文反查词库、挑格位组造语句）</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="corpus-workbench" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/corpus-workbench.webp" alt="视图 3 · 译文工作台与附着台（从译文反查词库、挑格位组造语句）" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
 
 意思有了、原文还没想好怎么写的时候，可以从译文倒着组句：
 
@@ -153,6 +205,23 @@ description: 千语集「语料」页：例句录入、自动 gloss 分析、行
 
 ## 3. 行间编辑器
 
+<section class="q-stage" id="stage-corpus-editor" data-stage-title="视图 2 · 逐词行间编辑器（手动切分、AI 辅助重排与批量确认）">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 视图 2 · 逐词行间编辑器（手动切分、AI 辅助重排与批量确认）</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="corpus-editor" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/corpus-editor.webp" alt="视图 2 · 逐词行间编辑器（手动切分、AI 辅助重排与批量确认）" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 每个词一张小卡，从上到下：原文、切分（`kaso-da`）、gloss（`房子-LOC`）、候选下拉、确认 ✓、刷新候选、以及找不到时的「新建词位」按钮。点击后可编辑从原文预填的形式、填写释义，并按需选择关系种类与目标词。确定后才写入词库并关联这个词位，例句原文保留原样。
 
 - 切分与 gloss 两个框都能手改，改完成为一条自定义分析并排第一。分隔符写 `-` 还是 `=` 就照写的显示（没写的按语素类型定：附着词是 `=`）。
@@ -194,7 +263,7 @@ description: 千语集「语料」页：例句录入、自动 gloss 分析、行
 | Markdown | 表格 |
 | HTML | `gloss__row` / `gloss__w` / `gloss__m` / `gloss__g` / `gloss__script` 等 class，贴进网页自己写样式 |
 | LaTeX | `gb4e` 的 `\gll` 格式 |
-| 自定义模板 | `{{text}} {{translation}} {{source}} {{morphs}} {{gloss}} {{script}}`，逐词块 `{{#tokens}}{{sep}}{{surface}} {{morphs}} {{gloss}}{{/tokens}}`；模板可保存进项目 |
+| 自定义模板 | `&#123;&#123;text&#125;&#125; &#123;&#123;translation&#125;&#125; &#123;&#123;source&#125;&#125; &#123;&#123;morphs&#125;&#125; &#123;&#123;gloss&#125;&#125; &#123;&#123;script&#125;&#125;`，逐词块 `&#123;&#123;#tokens&#125;&#125;&#123;&#123;sep&#125;&#125;&#123;&#123;surface&#125;&#125; &#123;&#123;morphs&#125;&#125; &#123;&#123;gloss&#125;&#125;&#123;&#123;/tokens&#125;&#125;`；模板可保存进项目 |
 
 预览的每行自造文字都使用该文字自己的字体，原文分段与 gloss 使用等宽字体。复制或导出纯文本只会保留字符和换行；在其他软件中查看时，需要在那里选择相应字体。
 
@@ -263,3 +332,5 @@ gloss 里的缩写（`PL`、`LOC`……）及其全称（多语言）。「填�
 - 附着台列得准不准，看语料里分析得多不多：确认过的例句越多，哪些语素跟哪类词搭、放前放后、谁在外层就越清楚。还没有语料时，它照构形和维度推测个大概；维度填好「适用词类」、语素的 gloss 用莱比锡缩写（PL、PST 这种），都能帮它分得更准。
 - 同一个词在不同句子里意义不同时，分别选候选并确认即可；首选只是默认排序。给例句填好译文，悬停时要挑的就少很多。
 - 想批量整理，先把词库补全再「重新分析全部」，比逐词手改快。
+
+</div>

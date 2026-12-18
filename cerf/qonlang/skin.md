@@ -1,13 +1,44 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/skin/index.html
 title: Qonlang · 主题
 description: 千语集「主题」页：十套配色预设与自定义预设、背景图、逐项颜色、七个字体槽、可免费商用的字体库下载与本地字体导入。
+lang: zh
+section: skin
+slug: skin
 ---
 
-# 主题
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">主题 <span class="q-badge">应用级外观</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="sk-presets">10 套预设 &amp; 分享</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="sk-bg">字体槽 / 词条卡 / 31 款字体库</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="sk-prev">真实项目实时预览</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>个性化工作台：</strong>主题设置存在本机偏好里不改项目文件；右侧直接拿你当前项目的真词条和真例句做实时预览！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/skin/) · 导航栏左下角的 T 恤图标
+<section class="q-stage" id="stage-skin-main" data-stage-title="主题页：10 套明暗预设、背景图、15 项颜色、字体槽、词条卡定制与实时预览">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 主题页：10 套明暗预设、背景图、15 项颜色、字体槽、词条卡定制与实时预览</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="skin-main" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/skin-main.webp" alt="主题页：10 套明暗预设、背景图、15 项颜色、字体槽、词条卡定制与实时预览" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 主题
 
 主题是**应用级设置**（存在数据目录的偏好里，不进项目文件）：配色、背景图、各处字体、字体库。检视器是实时预览：十五项颜色与七个字体槽在预览里**各有一处对应的样例**（词条卡、例句、gloss、文字、按钮、徽章、列表、代码，底部还有一排全部颜色的色块）。例句取自当前项目语料里第一句分析好的（当前语言优先），原文、切分、gloss、译文、文字行都是这一句的；没有例句时用内置示例。左边改哪一项，右边对应处就闪一下；悬停左边某项时右边描边提示。
 
@@ -104,3 +135,5 @@ description: 千语集「主题」页：十套配色预设与自定义预设、�
 - **文字**：主题里给某套文字指定了字体就用它；没指定时用文字页里设的字体（系统字体名或内嵌字体），都没有再用「自定义文字」槽。
 - **设置 → 项目设置 → 语言与字体 → 语言数据字体**是项目级的（跟项目走），主题的「语言数据」槽是应用级的；两者都填时项目设置优先。
 - 词典导出的字体用项目设置里的语言数据字体。
+
+</div>

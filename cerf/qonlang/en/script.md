@@ -1,13 +1,69 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/en/script/index.html
 title: Qonlang · Script
 description: The Script page in Qonlang — glyph tables for custom writing systems, importing from font files, embedded fonts, the drawing pad and font export, transliteration-to-script mapping rules, and how scripts show up in the lexicon, corpus and exports.
+lang: en
+section: script
+slug: script
 ---
 
-# Script
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">Script <span class="q-badge q-badge-accent">Aelith Runes / Tsahun</span></h1>
+    <div class="q-seg">
+      <button type="button" class="active" data-stage-jump="stage-script-glyphs">Glyphs</button>
+      <button type="button" data-stage-jump="stage-script-pad">Glyph Pad</button>
+      <button type="button" data-stage-jump="stage-script-rules">Mapping &amp; Packing</button>
+    </div>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="sc-tools">Import / Export TTF</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="sc-insp">Marks &amp; Kerning</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="scp-tools">Hand-Draw Pad</button>
+    </div>
+  </div>
+  <div class="q-booktabs">
+    <button type="button" class="q-booktab active" data-stage-jump="stage-script-glyphs">Aelith Runes (Marks + Kerning)</button>
+    <button type="button" class="q-booktab" data-stage-jump="stage-script-rules">Tsahun Syllabary (Packing + Vertical)</button>
+  </div>
+  <div class="q-mod-hint"><strong>Complete Conscript Studio:</strong> Hand-draw, vectorize images, import fonts or RIME tables, configure diacritic offsets &amp; kerning groups, pack syllables, render vertically, and export TTF/OTF.</div>
+</div>
 
-[← Guide index](/cerf/qonlang/en/) · [中文](/cerf/qonlang/script/) · third item in the navigation bar, between Phonology and Sound changes
+<section class="q-stage" id="stage-script-glyphs" data-stage-title="Tab 1 · Glyph Table: Multi-Source Input, Diacritics & Kerning">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tab 1 · Glyph Table: Multi-Source Input, Diacritics & Kerning</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="script-glyphs" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/script-glyphs.webp" alt="Tab 1 · Glyph Table: Multi-Source Input, Diacritics & Kerning" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<section class="q-stage" id="stage-script-pad" data-stage-title="Vector Glyph Pad: Tracing Underlay, Bezier, Components & Metrics">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Vector Glyph Pad: Tracing Underlay, Bezier, Components & Metrics</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="script-pad" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/script-pad.webp" alt="Vector Glyph Pad: Tracing Underlay, Bezier, Components & Metrics" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# Script
 
 The **Script** page manages a language's **custom writing systems**: alphabets, syllabaries or abugidas of your own design, or ready-made Unicode blocks you borrow (runes, Tengwar in the Private Use Area, Devanagari…). Once a script is defined, the lexicon gets a Script column, corpus sentences and phrases get a script line, and dictionary exports include it — all generated automatically from rules.
 
@@ -142,6 +198,23 @@ Click the first glyph and Shift-click the last to select a range. Copy with Ctrl
 
 ## 4. Mapping rules
 
+<section class="q-stage" id="stage-script-rules" data-stage-title="Tab 2 · Mapping Rules & Syllable Packing (Tsahun Vertical Example)">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> Tab 2 · Mapping Rules & Syllable Packing (Tsahun Vertical Example)</div>
+    <span class="q-stage-tip">Click any numbered arrow, dashed box, or card below to inspect steps & examples →</span>
+  </div>
+  <figure class="q-annot" data-shot="script-rules" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/en/script-rules.webp" alt="Tab 2 · Mapping Rules & Syllable Packing (Tsahun Vertical Example)" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+
 The rule language is the same as on the Sound changes page (see [Rule language](/cerf/qonlang/en/sound-changes/#rule-language)), with a list view and a source view.
 
 The list shows the glyph-table mapping as a highlighted block. Place rules above it to change the transcription before lookup, or below it to process the resulting glyphs. Use `@glyphs` in source. The spelling `@glyph` is also accepted. Older rules without a marker apply the glyph table last.
@@ -258,7 +331,7 @@ The **Preview** sub-page shows the first 40 lexicon entries and the first 10 cor
 | Lexicon list | Tick "Script: name" under **Columns** to add a column shown in the script's font |
 | Lexicon Edit mode | The **Script form** field overrides the automatic result by hand (for logographic scripts and irregular spellings) |
 | Entry card / hover card | A script line below the headword |
-| Corpus | A script line at the top of the editor and of list cards; all exports (Leipzig, Markdown, HTML, LaTeX) include the script line; custom templates use `{{script}}` |
+| Corpus | A script line at the top of the editor and of list cards; all exports (Leipzig, Markdown, HTML, LaTeX) include the script line; custom templates use `&#123;&#123;script&#125;&#125;` |
 | Phrasebook | A script line at the top of each card |
 | Dictionary export | The script follows the headword (can be turned off) |
 | Character panel | The **project characters** tab lists every glyph of the current language; click to insert |
@@ -270,3 +343,5 @@ The **Preview** sub-page shows the first 40 lexicon entries and the first 10 cor
 - No system font can display Private Use Area (PUA) glyphs, so embed the font. A font assigned to a script in Theme only applies on your computer; projects you send to others rely on the embedded font.
 - A large font file (several MB) makes the project file larger too. That is a deliberate trade-off: the project carries everything it needs.
 - Hand-drawn glyphs are stored as strokes (tens to hundreds of points) and outlines inside the project file, so they show up on another computer without any extra font. To use them in other software, [export the font](#export-font).
+
+</div>

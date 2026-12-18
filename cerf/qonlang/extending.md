@@ -1,13 +1,43 @@
 ---
-layout: page
+layout: qonlang-guide
 permalink: /cerf/qonlang/extending/index.html
 title: Qonlang · 插件与 MCP
 description: 千语集对外的几块：插件（检视器面板、导航页、命令、导入导出、构形生成器）、自带的「界面翻译」插件（把界面文案逐条翻成自己的语言）、MCP 服务（让 Claude、Cursor 这类 LLM 客户端查词、跑音变、在你确认后改项目）。
+lang: zh
+section: extending
+slug: extending
 ---
 
-# 插件与 MCP
+<div class="q-mod-head">
+  <div class="q-mod-top">
+    <h1 class="q-mod-title">插件与 MCP <span class="q-badge q-badge-accent">128 个 MCP 工具</span></h1>
+    <div class="q-mod-actions">
+      <button type="button" class="q-btn q-sm" data-hotspot="ex-plug">界面翻译 &amp; 1.4.0 发声支持</button>
+      <button type="button" class="q-btn q-primary q-sm" data-hotspot="ex-mcp">连接 Claude / Cursor (MCP)</button>
+    </div>
+  </div>
+  <div class="q-mod-hint"><strong>扩展与 AI 协作中心：</strong>在「设置 → MCP与插件」开启官方内置插件（界面翻译、发声支持）、加载自写 JS 插件，或启动本机 128 工具 HTTP MCP 服务安全协同编辑！</div>
+</div>
 
-[← 指南目录](/cerf/qonlang/) · [English](/cerf/qonlang/en/extending/) · 设置 → MCP与插件
+<section class="q-stage" id="stage-extending-plugins" data-stage-title="设置 → MCP 与插件：128 工具本地 MCP 服务、内置「界面翻译 / 发声支持」与插件管理">
+  <div class="q-stage-head">
+    <div class="q-stage-title"><span class="q-badge q-badge-accent">UI</span> 设置 → MCP 与插件：128 工具本地 MCP 服务、内置「界面翻译 / 发声支持」与插件管理</div>
+    <span class="q-stage-tip">点击图片里的编号箭头、虚线框或下方卡片，在右侧检视器查看步骤与示例 →</span>
+  </div>
+  <figure class="q-annot" data-shot="extending-plugins" data-w="1440" data-h="900">
+    <div class="q-annot-canvas">
+      <img src="/cerf/qonlang/assets/shots/zh/extending-plugins.webp" alt="设置 → MCP 与插件：128 工具本地 MCP 服务、内置「界面翻译 / 发声支持」与插件管理" width="1440" height="900" loading="lazy">
+      <svg class="q-annot-svg" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="q-annot-pins"></div>
+      <button type="button" class="q-annot-zoom">Zoom</button>
+    </div>
+  </figure>
+  <div class="q-callouts"></div>
+</section>
+
+<div class="q-doc-body" markdown="1">
+
+# 插件与 MCP
 
 千语集内置「界面翻译」和「发声支持」两款插件，默认关闭。可以在「设置 → MCP与插件」中启用。桌面版还支持安装 JavaScript 插件和连接 MCP 客户端。
 
@@ -298,3 +328,5 @@ LaTeX 文档使用 `format: "latex"`。`preview_document` 可预览源码，插�
 - 关闭普通写入确认后，删除记录、查看最近工程、打开或保存工程、撤销、重做和修改本机偏好等操作仍需确认。等待确认期间若工程、语言或连接发生变化，旧请求会被拒绝。一次只接受一个待确认的写入请求。
 - 记录修改可以在工程内撤销。保存和导出是独立操作，文件位置通过应用的系统对话框选择。关闭工程不会直接丢弃未保存的内容。只读工程不接受工程写入和受保护的数据导出。
 - 服务仅监听本机。只向信任的客户端提供令牌，切勿把令牌写进公开对话或示例。模型不能通过偏好工具取得令牌、关闭确认、设置外部模型密钥或安装插件。使用远程模型前，请确认你愿意将查询到的工程内容交给该客户端。
+
+</div>

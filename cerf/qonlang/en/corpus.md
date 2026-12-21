@@ -170,6 +170,7 @@ For each word, **confirmed analyses** come first: an analysis of the same word a
 2. **Inflected forms**: the forms stored in entries (the gloss carries the slot abbreviation, e.g. `house.PL`). For entries that were never **Derive**d, slots whose paradigm only adds affixes or reduplicates (no sound changes) are generated on the fly and looked up too.
 3. **Stem slots**.
 4. **Morphemes**: roots, prefixes, suffixes and clitics; particles, infixes and the like only count as whole words. A word that is just a clitic on its own is glossed as that clitic.
+5. **Intermediate forms**. If the entry for `A` records `B` in the chain `C → B → A`, the whole word `B` can match `A` while the sentence still reads `B`. Intermediate forms from a sound change chain also qualify when its final result matches the headword. Confirmed analyses, headwords and inflected forms take priority. For merged entries, each path leads to its associated senses.
 
 A word can be prefixes + stem + suffixes, with affixes stacked several layers deep (`kaso-lar-da`) and more than one stem (two words written together plus affixes: `yvpli-hemelia-xete-s`). The possible segmentations are ranked like this, and the first is selected by default:
 

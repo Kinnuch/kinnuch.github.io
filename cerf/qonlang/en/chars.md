@@ -67,6 +67,8 @@ The existing Latin section includes encoded superscript and subscript letters su
 
 Click anywhere in the search box to search by name or feature, such as “retroflex”, “nasal” or “voiced”. Drag the empty part of the title bar to move the panel. Hover over a symbol to see its name and code point. Qonlang includes a glyph for superscript capital S (`꟱`, U+A7F1) in Latin extended.
 
+**Type a Korean tense consonant.** In **Diacritics**, choose **strong articulation** `◌͈`, or search for `fortis`, `경음`, `紧音`, `U+0348` or the symbol `◌͈` itself. Type `k` and click the mark to get `k͈`. The dotted circle only shows where the mark sits. You can also look up weak articulation, voiceless above and syllabic above.
+
 ## 2. Compose
 
 Pick a base character, then click diacritics one after another; the preview shows the combined result live, and several diacritics can be stacked. The **Normalize** switch decides whether the output is NFC-composed (precomposed characters are used where they exist, e.g. `e` + `́` → `é`). When it looks right, click **Insert** or **Copy**.

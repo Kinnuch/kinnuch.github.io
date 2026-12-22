@@ -10,7 +10,7 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
 
 <div class="q-mod-head">
   <div class="q-mod-top">
-    <h1 class="q-mod-title">常见问题 FAQ <span class="q-badge q-badge-accent">v1.4.0 速查</span></h1>
+    <h1 class="q-mod-title">常见问题 FAQ <span class="q-badge q-badge-accent">v1.4.1 速查</span></h1>
     <div class="q-mod-actions">
       <a class="q-btn q-sm" href="/cerf/qonlang/">返回总览</a>
       <a class="q-btn q-primary q-sm" href="/cerf/qonlang/getting-started/">新手起步</a>
@@ -83,11 +83,27 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
 
 ## 音系与音变
 
+<details class="q-faq-card" data-cat="phon" id="faq-fortis">
+  <summary>怎么输入韩语紧音附标？</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">字符面板 → 附标 → 强发音（紧音）</div>
+    <p>先输入 <code>k</code>，再按 <code>Ctrl+I</code>（macOS 用 <code>⌘+I</code>），搜索「紧音」或 <code>U+0348</code>。点击 <code>◌͈</code> 即可得到 <code>k͈</code>。虚线圈只标记附标的位置，不会插入正文。 <a href="/cerf/qonlang/chars/">字符面板</a></p>
+  </div>
+</details>
+
 <details class="q-faq-card" data-cat="phon" id="faq-auto-ipa">
   <summary>怎么让词库和语料自动标出 IPA 国际音标（含重音）？</summary>
   <div class="q-faq-ans">
     <div class="q-faq-path">入口：音系 → 正字法 → 编写「正字法 → IPA」规则 → 点击「为全部词条重新标音」</div>
     <p>先在「音系 → 音位」给多合字母音位（如 <code>ŋ</code>）填好正字法写法（<code>ng</code>），再到「正字法」用 <code>@phonemes</code> 自动生成规则并补充条件变音和重音规则（如 <code>ˈ = -2</code>）。在右侧测试框验证无误后，点「为全部词条重新标音」即可；手改过的不规则读音会被自动保护不覆盖。详见<a href="/cerf/qonlang/phonology/#3-正字法">音系 · 正字法</a>。</p>
+  </div>
+</details>
+
+<details class="q-faq-card" data-cat="phon" id="faq-rule-preview">
+  <summary>正字法规则的示例为什么没匹配到预期的词？</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">音系 → 正字法 → 选择规则</div>
+    <p>请先检查 <code>@phonemes</code> 的位置。若它把 <code>sh</code> 转成 <code>ʃ</code>，映射前的规则要匹配 <code>sh</code>，映射后的规则要匹配 <code>ʃ</code>。多词词条会逐词处理。如果提示示例加载失败，可以重新选择该规则。 <a href="/cerf/qonlang/phonology/">正字法规则</a></p>
   </div>
 </details>
 
@@ -165,6 +181,14 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
   </div>
 </details>
 
+<details class="q-faq-card" data-cat="lex" id="faq-merge-paths">
+  <summary>两个同形词的演化路径不同，合并后能都保留吗？</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">词库 → 录入 → 尝试合并</div>
+    <p>可以。先核对中间态和义项，再点击「保留全部路径并合并」。例如 <code>bei → bek</code> 和 <code>blek → bek</code> 会分别保留，可在录入模式中逐条编辑。旧版合并时已经丢失的路径需要从合并前的备份找回。 <a href="/cerf/qonlang/lexicon/">词库</a></p>
+  </div>
+</details>
+
 <details class="q-faq-card" data-cat="lex" id="faq-voice">
   <summary>怎么给词条添加和播放自己的录音？（1.4.0 新增）</summary>
   <div class="q-faq-ans">
@@ -209,6 +233,14 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
   </div>
 </details>
 
+<details class="q-faq-card" data-cat="corpus" id="faq-intermediate-forms">
+  <summary>怎样让语料识别词源里的中间态？</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">词库 → 录入 → 词源 → 中间态</div>
+    <p>例如在 <code>A</code> 的词源链 <code>C → B → A</code> 里登记 <code>B</code>，再分析含有 <code>B</code> 的例句，就能匹配到 <code>A</code>，原句仍写作 <code>B</code>。已确认的分析、现有词头和屈折形优先。 <a href="/cerf/qonlang/corpus/">语料分析</a></p>
+  </div>
+</details>
+
 <details class="q-faq-card" data-cat="corpus" id="faq-workbench">
   <summary>想把一句中文/英文翻译成我的造语，软件能辅助找词和选变格吗？</summary>
   <div class="q-faq-ans">
@@ -230,6 +262,14 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
   <div class="q-faq-ans">
     <div class="q-faq-path">入口：文档 → 工具栏点击「嵌入」图标（或手写 <code>[[词头]]</code> / <code>[[例句:…]]</code>）</div>
     <p>支持嵌入词条、语素、语言、音位、正字法、文字、音变规则集/试算、构形、例句、短语和其他文档共 11 类内容。1.4.0 起搜索不到目标时，直接点结果下方的「新增」按钮原位建好并嵌入光标处，按一次 <code>Ctrl+Z</code> 可同时撤回新建与嵌入。详见<a href="/cerf/qonlang/docs/#links">文档 · 嵌入与项目链接</a>。</p>
+  </div>
+</details>
+
+<details class="q-faq-card" data-cat="corpus" id="faq-doc-lookup">
+  <summary>在文档里查不到词，能直接补进词库吗？</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">文档 → 选中正文里的词，或悬停在未匹配的词条链接上</div>
+    <p>点击词卡上的「新增」按钮，核对拼写和语言，填写释义后保存。新词卡会在原处打开，正文和选区保持原样。只读工程中不显示这个按钮。 <a href="/cerf/qonlang/docs/#editing-modes">文档查词</a></p>
   </div>
 </details>
 

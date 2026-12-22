@@ -5,12 +5,12 @@ section: faq
 slug: faq
 permalink: /cerf/qonlang/en/faq/index.html
 title: Qonlang · FAQ
-description: Frequently asked questions for Qonlang v1.4.0 — where every feature lives and how to use it fast.
+description: Frequently asked questions for Qonlang v1.4.1 — where every feature lives and how to use it fast.
 ---
 
 <div class="q-mod-head">
   <div class="q-mod-top">
-    <h1 class="q-mod-title">Frequently Asked Questions <span class="q-badge q-badge-accent">v1.4.0 Quick Finder</span></h1>
+    <h1 class="q-mod-title">Frequently Asked Questions <span class="q-badge q-badge-accent">v1.4.1 Quick Finder</span></h1>
     <div class="q-mod-actions">
       <a class="q-btn q-sm" href="/cerf/qonlang/en/">Overview</a>
       <a class="q-btn q-primary q-sm" href="/cerf/qonlang/en/getting-started/">Getting Started</a>
@@ -83,11 +83,27 @@ description: Frequently asked questions for Qonlang v1.4.0 — where every featu
 
 ## Phonology &amp; Sound Changes
 
+<details class="q-faq-card" data-cat="phon" id="faq-fortis">
+  <summary>How do I type the Korean fortis mark?</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">Character panel → Diacritics → strong articulation</div>
+    <p>Type <code>k</code>, press <code>Ctrl+I</code> (<code>⌘+I</code> on macOS) and search for <code>fortis</code> or <code>U+0348</code>. Click <code>◌͈</code> to get <code>k͈</code>. The dotted circle shows the position of the mark and stays out of the text. <a href="/cerf/qonlang/en/chars/">Character panel</a></p>
+  </div>
+</details>
+
 <details class="q-faq-card" data-cat="phon" id="faq-auto-ipa">
   <summary>How do I auto-generate IPA pronunciations (with stress) for my entire Lexicon?</summary>
   <div class="q-faq-ans">
     <div class="q-faq-path">Path: Phonology → Orthography → Write Spelling→IPA rules → Re-derive all entries</div>
     <p>Fill orthography spellings on digraph phonemes in Phonemes, use <code>@phonemes</code> plus contextual &amp; stress rules (e.g. <code>ˈ = -2</code>) in Orthography, test in the right inspector, then click Re-derive all entries. Manually overridden irregular pronunciations are preserved. See <a href="/cerf/qonlang/en/phonology/#3-orthography">Phonology · Orthography</a>.</p>
+  </div>
+</details>
+
+<details class="q-faq-card" data-cat="phon" id="faq-rule-preview">
+  <summary>Why does a spelling rule miss the word I expected in its preview?</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">Phonology → Orthography → Select a rule</div>
+    <p>Check where <code>@phonemes</code> occurs. If it maps <code>sh</code> to <code>ʃ</code>, match <code>sh</code> before the mapping and <code>ʃ</code> after it. The preview processes multiword entries one word at a time. If it fails to load, select the rule again. <a href="/cerf/qonlang/en/phonology/">Orthography rules</a></p>
   </div>
 </details>
 
@@ -165,6 +181,14 @@ description: Frequently asked questions for Qonlang v1.4.0 — where every featu
   </div>
 </details>
 
+<details class="q-faq-card" data-cat="lex" id="faq-merge-paths">
+  <summary>Can I keep both histories when I merge homographs?</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">Lexicon → Edit → Merge duplicates</div>
+    <p>Yes. Compare the intermediate forms and senses, then confirm the merge. For example, <code>bei → bek</code> and <code>blek → bek</code> remain separate paths you can edit individually. If a previous version already discarded a path, recover it from a backup made before the merge. <a href="/cerf/qonlang/en/lexicon/">Lexicon</a></p>
+  </div>
+</details>
+
 <details class="q-faq-card" data-cat="lex" id="faq-voice">
   <summary>How do I attach and play audio recordings on Lexicon entries? (New in 1.4.0)</summary>
   <div class="q-faq-ans">
@@ -209,6 +233,14 @@ description: Frequently asked questions for Qonlang v1.4.0 — where every featu
   </div>
 </details>
 
+<details class="q-faq-card" data-cat="corpus" id="faq-intermediate-forms">
+  <summary>Can the corpus recognize intermediate forms?</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">Lexicon → Edit → Etymology</div>
+    <p>Record <code>B</code> in the history <code>C → B → A</code> of the entry <code>A</code>. Analyze a sentence containing <code>B</code> to match it to <code>A</code> without changing the original spelling. Confirmed analyses, headwords and inflected forms take priority. <a href="/cerf/qonlang/en/corpus/">Corpus analysis</a></p>
+  </div>
+</details>
+
 <details class="q-faq-card" data-cat="corpus" id="faq-workbench">
   <summary>How do I compose a new conlang sentence starting from an English/Chinese translation?</summary>
   <div class="q-faq-ans">
@@ -230,6 +262,14 @@ description: Frequently asked questions for Qonlang v1.4.0 — where every featu
   <div class="q-faq-ans">
     <div class="q-faq-path">Path: Docs → Toolbar → Embed icon (or type <code>[[lemma]]</code>)</div>
     <p>Embed any of 11 record types (lexemes, morphemes, languages, phonemes, orthographies, scripts, sound rules, paradigms, sentences, phrases, docs). When a search returns no match, click Create below the results to coin and embed right at your cursor in one undoable step. See <a href="/cerf/qonlang/en/docs/#links">Docs · Links &amp; Embeds</a>.</p>
+  </div>
+</details>
+
+<details class="q-faq-card" data-cat="corpus" id="faq-doc-lookup">
+  <summary>Can I add a missing word without leaving my document?</summary>
+  <div class="q-faq-ans">
+    <div class="q-faq-path">Docs → Select a word or hover over an unresolved entry link</div>
+    <p>Use the add button on the card, check the spelling and language, then enter a definition and save. The new card opens in place. The text and selection stay intact. The button is hidden in read-only projects. <a href="/cerf/qonlang/en/docs/#editing-modes">Document lookup</a></p>
   </div>
 </details>
 

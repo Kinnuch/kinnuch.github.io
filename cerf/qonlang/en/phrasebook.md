@@ -76,6 +76,8 @@ Words in the text that can be found in the lexicon (including inflected forms an
 
 **Add an entry after recording a phrase.** When you add a headword, intermediate form, stem or inflected form to the same language, unconfirmed words in existing phrases can match it too. Hover over the word to check the match. Manual annotations and confirmed choices are preserved.
 
+If Qonlang finds new matches as you browse phrases in an older project, the top bar may show **Unsaved**. Check the matches and save the project to keep them.
+
 **Fix** on the card is the same code as in the [corpus](/cerf/qonlang/en/corpus/): a phrase stores its own analysis, so whichever piece of the segmentation is selected is the piece **Fix** changes (two occurrences of the same entry in one word are told apart), and picking a sense or a segmentation works here too. Search for an entry or a morpheme and click it and **only what the word points at changes — the text itself is left untouched**; to rewrite the text as well, tick **Also rewrite the word in the text** (off by default, and only offered when the whole word is being changed), after which the pronunciation and script line are recomputed from the rules (anything you marked irregular is left alone). Either way the whole thing undoes in one step. A piece that isn't recognised says "Not found" on hover, and the same search box fills it in. Editing the text re-runs the analysis, keeping the words you have already confirmed.
 
 ## 2. Phrase fields

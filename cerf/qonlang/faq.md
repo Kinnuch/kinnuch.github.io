@@ -10,7 +10,7 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
 
 <div class="q-mod-head">
   <div class="q-mod-top">
-    <h1 class="q-mod-title">常见问题 FAQ <span class="q-badge q-badge-accent">v1.4.1 速查</span></h1>
+    <h1 class="q-mod-title">常见问题 FAQ <span class="q-badge q-badge-accent">v1.4.2 速查</span></h1>
     <div class="q-mod-actions">
       <a class="q-btn q-sm" href="/cerf/qonlang/">返回总览</a>
       <a class="q-btn q-primary q-sm" href="/cerf/qonlang/getting-started/">新手起步</a>
@@ -240,6 +240,7 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
     <div class="q-faq-path">词库 → 录入 → 词源 → 中间态</div>
     <p>例如在 <code>A</code> 的词源链 <code>C → B → A</code> 里登记 <code>B</code>，再分析含有 <code>B</code> 的例句，就能匹配到 <code>A</code>，原句仍写作 <code>B</code>。已确认的分析、现有词头和屈折形优先。 <a href="/cerf/qonlang/corpus/">语料分析</a></p>
     <p>先录入例句或短语，再补中间态也可以。自动更新会保留手工标注和已确认的结果。如需手动检查例句中未确认的词，请点击「自动分析」。</p>
+    <p>浏览旧工程的语料或短语时，千语集会尝试补齐之前缺失的匹配。如果顶栏因此显示「未保存」，请核对新匹配并保存工程。原文不会改动。</p>
   </div>
 </details>
 

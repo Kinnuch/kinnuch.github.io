@@ -5,12 +5,12 @@ section: faq
 slug: faq
 permalink: /cerf/qonlang/en/faq/index.html
 title: Qonlang · FAQ
-description: Frequently asked questions for Qonlang v1.4.1 — where every feature lives and how to use it fast.
+description: Frequently asked questions for Qonlang v1.4.2 — where every feature lives and how to use it fast.
 ---
 
 <div class="q-mod-head">
   <div class="q-mod-top">
-    <h1 class="q-mod-title">Frequently Asked Questions <span class="q-badge q-badge-accent">v1.4.1 Quick Finder</span></h1>
+    <h1 class="q-mod-title">Frequently Asked Questions <span class="q-badge q-badge-accent">v1.4.2 Quick Finder</span></h1>
     <div class="q-mod-actions">
       <a class="q-btn q-sm" href="/cerf/qonlang/en/">Overview</a>
       <a class="q-btn q-primary q-sm" href="/cerf/qonlang/en/getting-started/">Getting Started</a>
@@ -240,6 +240,7 @@ description: Frequently asked questions for Qonlang v1.4.1 — where every featu
     <div class="q-faq-path">Lexicon → Edit → Etymology</div>
     <p>Record <code>B</code> in the history <code>C → B → A</code> of the entry <code>A</code>. Analyze a sentence containing <code>B</code> to match it to <code>A</code> without changing the original spelling. Confirmed analyses, headwords and inflected forms take priority. <a href="/cerf/qonlang/en/corpus/">Corpus analysis</a></p>
     <p>You can record a sentence or phrase first and add the intermediate form later. Automatic updates keep manual annotations and confirmed choices. To check unconfirmed words in the sentence manually, click <strong>Analyze</strong>.</p>
+    <p>While you browse an older project, Qonlang checks previously unmatched words in sentences and phrases. If new matches make the top bar show <strong>Unsaved</strong>, review the matches and save the project. The original text stays unchanged.</p>
   </div>
 </details>
 

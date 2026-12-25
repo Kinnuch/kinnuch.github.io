@@ -166,6 +166,8 @@ Selecting a sentence runs its first analysis. To check unconfirmed words manuall
 
 **Add an entry after recording a sentence.** Suppose a sentence contains an unrecognized `bei`. In the same language, add an entry for `bek` and record `bei` as an intermediate form. When you return to the sentence, `bei` can match `bek` without retyping the text. New headwords, stems and inflected forms also count. Automatic updates preserve manual annotations and confirmed choices.
 
+As you browse the corpus in an older project, Qonlang checks previously unmatched words in batches. If it finds new matches, the top bar may show **Unsaved**. Review the analyses and save the project to keep them. The original sentences stay unchanged.
+
 For each word, **confirmed analyses** come first: an analysis of the same word already confirmed in another sentence of the project. Then the word is cut into pieces, and each piece is looked up in:
 
 1. **Headwords**: lexemes in the lexicon.

@@ -10,7 +10,7 @@ slug: index
 
 <div class="q-mod-head">
   <div class="q-mod-top">
-    <h1 class="q-mod-title">Qonlang · Interactive Visual Guide <span class="q-badge q-badge-accent">v1.4.1</span></h1>
+    <h1 class="q-mod-title">Qonlang · Interactive Visual Guide <span class="q-badge q-badge-accent">v1.4.2</span></h1>
     <div class="q-mod-actions">
       <button type="button" class="q-btn q-sm" data-hotspot="ov-nav">Left Rail</button>
       <button type="button" class="q-btn q-sm" data-hotspot="ov-search">Smart Search</button>

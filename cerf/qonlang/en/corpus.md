@@ -162,7 +162,9 @@ Different languages can favour different splits. To try particular affixes first
 
 You can start a new sentence with an opening parenthesis, type the word, then close the parenthesis. A punctuation-only source can be saved. Automatic analysis produces tokens once the source contains tokenizable text.
 
-A sentence that hasn't been analysed yet is analysed when you select it; you can also click **Analyze** (fills in unconfirmed words only) or **Re-analyze all**.
+Selecting a sentence runs its first analysis. To check unconfirmed words manually, click **Analyze**. **Re-analyze all** also resets confirmed words.
+
+**Add an entry after recording a sentence.** Suppose a sentence contains an unrecognized `bei`. In the same language, add an entry for `bek` and record `bei` as an intermediate form. When you return to the sentence, `bei` can match `bek` without retyping the text. New headwords, stems and inflected forms also count. Automatic updates preserve manual annotations and confirmed choices.
 
 For each word, **confirmed analyses** come first: an analysis of the same word already confirmed in another sentence of the project. Then the word is cut into pieces, and each piece is looked up in:
 
@@ -332,6 +334,6 @@ The abbreviations used in glosses (`PL`, `LOC`…) and their full names (in seve
 - Punctuation in sentences is stripped during tokenisation and doesn't affect matching; the list still shows it as written.
 - How well the attachment deck sorts things depends on how much of the corpus is analysed: the more confirmed sentences there are, the clearer it is which morphemes go with which kind of word, on which side, and in what order. With no corpus yet it makes a rough guess from paradigms and dimensions; filling in a dimension's **For parts of speech** and glossing morphemes with Leipzig abbreviations (PL, PST…) both help it sort more accurately.
 - When the same word means different things in different sentences, just pick and confirm the right candidate in each; the first choice is only the default order. Filling in translations greatly reduces how often you have to pick.
-- To tidy up in bulk, complete the lexicon first and then **Re-analyze all** — faster than fixing words one by one.
+- After filling gaps in the lexicon, review the updated candidates before clicking **Confirm all**.
 
 </div>

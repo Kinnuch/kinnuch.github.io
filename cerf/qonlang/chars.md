@@ -12,7 +12,7 @@ slug: chars
   <div class="q-mod-top">
     <h1 class="q-mod-title">字符面板 <span class="q-badge">Ctrl+I 随处唤出</span></h1>
     <div class="q-mod-actions">
-      <button type="button" class="q-btn q-sm" data-hotspot="ch-search">按特征搜索 &amp; 12 页签</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ch-search">搜索音标与项目字符</button>
       <button type="button" class="q-btn q-primary q-sm" data-hotspot="ch-grid">不抢焦点插入 &amp; 星标收藏</button>
     </div>
   </div>
@@ -66,6 +66,10 @@ slug: chars
 | 项目字符 | 当前语言的**音位**和各套**文字的字形**，字形按该文字的字体显示 |
 
 点击顶部搜索框的任意位置，即可按名称或特征搜索（「卷舌」「nasal」「voiced」）。移动面板时，拖动标题栏的空白处。悬停符号可查看名称与码位。例如「拉丁扩展」中的大写上标 S 是 `꟱`（U+A7F1），千语集内置了它的显示字形。
+
+**查找项目里的字形。** 无论当前打开哪个页签，都可以在顶部搜索框查找工程中各个语言的文字。可以输入字符本身、字形名称、转写值或 Unicode 编号。一个字有多个读音时，输入其中一个即可。按分类或文字查找时，请输入完整的分类名或文字名。结果会标明语言和文字，匹配程度相同时，当前语言排在前面。结果较多时，点击「显示更多项目字符」继续查看。内置字符在下方单独列出。
+
+打开 Aelith 示例，搜索 `ansuz` 或 `U+16A8`，点击 `ᚨ` 即可插入。也可以搜索 `vowel` 查看同一分类的字形。
 
 **输入韩语紧音。** 在「附标」中选择「强发音（紧音）」`◌͈`，也可以搜索 `紧音`、`경음`、`fortis`、`U+0348` 或直接粘贴 `◌͈`。例如先输入 `k` 再点这个附标，就会得到 `k͈`。虚线圈只标出附标的位置。还可搜索弱发音、上置清化、上置成音节等附标。
 

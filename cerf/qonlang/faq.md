@@ -62,6 +62,7 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
   <div class="q-faq-ans">
     <div class="q-faq-path">入口：任意输入框按 Ctrl+I（macOS 为 ⌘+I），或点击左侧底部键盘图标</div>
     <p>浮动字符面板打开后<strong>不会让输入框失焦</strong>，点一下直接插入光标处。支持按中文/英文特征搜索（如「卷舌」「nasal」）、悬浮点星标收藏（按 Ctrl+I 直达「收藏」页签）、在「组合」页签叠加多个附标，以及在「项目字符」页签一键输入当前语言的音位与自造字形。详见<a href="/cerf/qonlang/chars/">字符面板</a>。</p>
+    <p>从任意页签都能搜索整个工程的字形。试着在 Aelith 示例中搜索 <code>ansuz</code>，查看结果标明的语言和文字，再点击 <code>ᚨ</code> 插入。</p>
   </div>
 </details>
 
@@ -238,6 +239,7 @@ description: 千语集（Qonlang）高频常见问题速查：每个常用功能
   <div class="q-faq-ans">
     <div class="q-faq-path">词库 → 录入 → 词源 → 中间态</div>
     <p>例如在 <code>A</code> 的词源链 <code>C → B → A</code> 里登记 <code>B</code>，再分析含有 <code>B</code> 的例句，就能匹配到 <code>A</code>，原句仍写作 <code>B</code>。已确认的分析、现有词头和屈折形优先。 <a href="/cerf/qonlang/corpus/">语料分析</a></p>
+    <p>先录入例句或短语，再补中间态也可以。自动更新会保留手工标注和已确认的结果。如需手动检查例句中未确认的词，请点击「自动分析」。</p>
   </div>
 </details>
 

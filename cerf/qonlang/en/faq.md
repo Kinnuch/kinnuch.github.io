@@ -61,7 +61,8 @@ description: Frequently asked questions for Qonlang v1.4.1 — where every featu
   <summary>How do I type IPA symbols, diacritics, or my custom script characters anywhere?</summary>
   <div class="q-faq-ans">
     <div class="q-faq-path">Path: Press Ctrl+I (Cmd+I on macOS) in any input, or click the keyboard icon on the bottom-left</div>
-    <p>The floating Character Panel inserts at your cursor <strong>without stealing focus</strong>. Search by phonetic feature ("retroflex", "nasal"), hover to star favorites (Ctrl+I jumps straight to Favorites), stack diacritics in Compose, or click Project characters for your language’s phonemes and custom glyphs. See <a href="/cerf/qonlang/en/chars/">Character panel</a>.</p>
+    <p>The floating Character Panel inserts at your cursor <strong>without stealing focus</strong>. Search by phonetic feature ("retroflex", "nasal"), hover to star favorites (Ctrl+I opens Saved), stack diacritics in Compose, or click Project for your language’s phonemes and custom glyphs. See <a href="/cerf/qonlang/en/chars/">Character panel</a>.</p>
+    <p>Search for glyphs across the project from any tab. In the Aelith example, search for <code>ansuz</code>, check the language and script in the results and click <code>ᚨ</code> to insert it.</p>
   </div>
 </details>
 
@@ -238,6 +239,7 @@ description: Frequently asked questions for Qonlang v1.4.1 — where every featu
   <div class="q-faq-ans">
     <div class="q-faq-path">Lexicon → Edit → Etymology</div>
     <p>Record <code>B</code> in the history <code>C → B → A</code> of the entry <code>A</code>. Analyze a sentence containing <code>B</code> to match it to <code>A</code> without changing the original spelling. Confirmed analyses, headwords and inflected forms take priority. <a href="/cerf/qonlang/en/corpus/">Corpus analysis</a></p>
+    <p>You can record a sentence or phrase first and add the intermediate form later. Automatic updates keep manual annotations and confirmed choices. To check unconfirmed words in the sentence manually, click <strong>Analyze</strong>.</p>
   </div>
 </details>
 

@@ -12,11 +12,11 @@ slug: chars
   <div class="q-mod-top">
     <h1 class="q-mod-title">Character Panel <span class="q-badge">Ctrl+I Anywhere</span></h1>
     <div class="q-mod-actions">
-      <button type="button" class="q-btn q-sm" data-hotspot="ch-search">Feature Search &amp; 12 Tabs</button>
+      <button type="button" class="q-btn q-sm" data-hotspot="ch-search">Search IPA and project glyphs</button>
       <button type="button" class="q-btn q-primary q-sm" data-hotspot="ch-grid">Click-Insert &amp; Star Favorites</button>
     </div>
   </div>
-  <div class="q-mod-hint"><strong>Always at Hand:</strong> Press <code>Ctrl+I</code> in any text box to jump to Favorites without stealing focus; stack diacritics in Compose or click custom glyphs in Project characters.</div>
+  <div class="q-mod-hint"><strong>Always at Hand:</strong> Press <code>Ctrl+I</code> in any text box to open Saved. Stack diacritics in Compose or browse your current language’s glyphs in Project.</div>
 </div>
 
 <section class="q-stage" id="stage-chars-panel" data-stage-title="Floating Character Panel: IPA Tables, Feature Search, Favorites & Project Glyphs">
@@ -43,7 +43,7 @@ The character panel is a floating window (movable and resizable). Clicking a sym
 
 Press `Ctrl+I` (`⌘+I` on macOS) to open **Saved** with the previous search cleared. Press the shortcut again to close the panel. The keyboard icon in the navigation bar reopens the last tab you used.
 
-Hover over a character and click the star in its upper right corner to save it. Click the filled star to remove it. Clicking the star leaves your text untouched. This also works in search results, the Compose preview, Recent and Project characters.
+Hover over a character and click the star in its upper right corner to save it. Click the filled star to remove it. Clicking the star leaves your text untouched. This also works in search results, the Compose preview, Recent and Project.
 
 The row and column headings on the consonant and vowel charts and the non-pulmonic group names follow the interface language. Hover over a heading to see the English term.
 
@@ -63,9 +63,13 @@ The existing Latin section includes encoded superscript and subscript letters su
 | Latin extended | Common Latin letters with diacritics |
 | Compose | See below |
 | Recent / Saved | Recently inserted symbols and characters you have starred |
-| Project characters | The current language's **phonemes** and the **glyphs** of each of its scripts, shown in the script's font |
+| Project | The current language's **phonemes** and the **glyphs** of each of its scripts, shown in the script's font |
 
 Click anywhere in the search box to search by name or feature, such as “retroflex”, “nasal” or “voiced”. Drag the empty part of the title bar to move the panel. Hover over a symbol to see its name and code point. Qonlang includes a glyph for superscript capital S (`꟱`, U+A7F1) in Latin extended.
+
+**Find a project glyph.** From any tab, use the search box at the top to find glyphs across all languages in the project. Search by character, glyph name, transliteration value or Unicode code point. For a glyph with multiple readings, any one of them works. To find a whole category or script, enter its full name. Each result identifies its language and script. Equally close matches from the current language appear first. If there are more matches, click **Show more project characters**. Built-in symbols appear in a separate list below.
+
+In the Aelith example, search for `ansuz` or `U+16A8` and click `ᚨ` to insert it. Search for `vowel` to see more glyphs in that category.
 
 **Type a Korean tense consonant.** In **Diacritics**, choose **strong articulation** `◌͈`, or search for `fortis`, `경음`, `紧音`, `U+0348` or the symbol `◌͈` itself. Type `k` and click the mark to get `k͈`. The dotted circle only shows where the mark sits. You can also look up weak articulation, voiceless above and syllabic above.
 
